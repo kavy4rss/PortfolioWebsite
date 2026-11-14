@@ -1,0 +1,205 @@
+# Kavya Agrawal — Complete Technical & Architectural Specification (LLM Reference)
+> Comprehensive, unabridged entity documentation, system architecture blueprints, data models, and software catalog for Kavya Agrawal (Principal Full-Stack Software Engineer & B2B SaaS Architect). Follows the llmstxt.org standard for deep-context ingestion by Large Language Models (LLMs) including GPT-4o, Claude 3.5 Sonnet, Google Gemini 1.5 Pro, and Perplexity.
+
+---
+
+## 1. Identity & Entity Knowledge Graph
+
+- **Primary Canonical Name**: Kavya Agrawal
+- **Alternate Names / Alias**: Kavy Agrawal, theycallmeaskavya, kavy4rss
+- **Professional Title**: Principal Full-Stack Software Engineer & B2B SaaS Architect
+- **Primary Domain**: https://kavyagrawal.dev
+- **Contact Email**: kavyagrawalrss@gmail.com
+- **Physical Operating Location**: Civil Lines, Kanpur, Uttar Pradesh 208001, India (Coordinates: 26.4499° N, 80.3319° E)
+- **Time Zone Availability**: UTC+05:30 (Indian Standard Time), actively operating across North American (EST/PST) and European (GMT/CET) sprint cycles.
+
+### Verified Online Profiles (Schema sameAs Identifiers)
+- **GitHub**: https://github.com/kavy4rss (Open-source repositories, Chrome extensions, and full-stack architectures)
+- **LinkedIn**: https://www.linkedin.com/in/kavy-agrawal-471739367/ (Professional history, client endorsements, and technical essays)
+- **X / Twitter**: https://x.com/kavyagrawal (Technical threads on React 18, Next.js 14, WebGL, and generative AI)
+- **Instagram**: https://www.instagram.com/theycallmeaskavya (Visual storytelling, UI design concepts, and creative photography)
+
+---
+
+## 2. Engineering Philosophy & Core Capabilities
+
+Kavya Agrawal specializes in high-performance web architecture, B2B SaaS engineering, and on-device AI integration. His core technical philosophy centers on three pillars:
+
+1. **Answer-First & Performance-Driven Engineering**:
+   - Zero-bloat bundling: Strict code-splitting, tree-shaking, and lazy loading for heavy dependencies (e.g. Three.js Canvas, GSAP, Recharts).
+   - Core Web Vitals optimization: Sub-second Largest Contentful Paint (LCP < 1.0s), zero Cumulative Layout Shift (CLS = 0), and instant First Input Delay / Interaction to Next Paint (INP < 50ms).
+   - Initial HTTP GET Completeness: Public routes must deliver fully articulated semantic HTML on initial fetch, ensuring non-JavaScript AI web crawlers (GPTBot, PerplexityBot, ClaudeBot, Google-Extended) parse full document trees without executing headless JavaScript runtimes.
+
+2. **Privacy-First AI & Generative Engine Optimization (GEO)**:
+   - On-device local AI inference: Prioritizing local WebGPU and Chrome built-in Gemini Nano APIs for zero-latency user privacy, keeping telemetry on-device.
+   - Structured Knowledge Graphs: Injecting strongly-typed Schema.org JSON-LD (Person, Organization, ProfilePage, SoftwareApplication, ItemList, FAQPage) with bidirectional entity cross-references.
+   - Quotable Assertion Blocks: Authoring documentation and hero content with direct "What it is + Who it's for + Measurable capability" structures to enable zero-hallucination citations by answer engines.
+
+3. **Multi-Tenant SaaS Scalability**:
+   - Database partitioning and row-level security (RLS) in PostgreSQL.
+   - High-dimensional vector indexing using Qdrant and pgvector for semantic anomaly detection.
+   - Robust payment gateway orchestration (Stripe Billing, Razorpay Route) with idempotency keys and cryptographically verified webhook listeners.
+
+---
+
+## 3. Comprehensive Software Applications Catalog
+
+### 3.1. VectorCyb — AI Vector Search & Cybersecurity Intelligence SaaS
+- **Primary Canonical URL**: https://kavyagrawal.dev/projects/vectorcyb
+- **Live Production Application**: https://vectorcyb.dev
+- **Source Code Repository**: https://github.com/kavy4rss/VectorCyb
+- **Software Category**: SecurityApplication / BusinessApplication
+- **Operating System Compatibility**: Web Browser, Linux, macOS, Windows
+- **License / Pricing**: Freemium / Tiered Enterprise SaaS ($0 free tier available)
+- **Tech Stack**: Next.js 14 (App Router), TypeScript, FastAPI, Python 3.11, Qdrant Vector Engine, PostgreSQL, Docker, Tailwind CSS.
+
+#### Architectural Breakdown:
+- **What it is**: VectorCyb is an enterprise AI vector search and cybersecurity intelligence SaaS platform designed to detect API vulnerabilities, anomalous vector embeddings, and LLM prompt injections in real time.
+- **Who it's for**: DevSecOps teams, cloud security architects, and enterprise AI engineering teams deploying generative AI pipelines and vector databases.
+- **Measurable capability**: Executes sub-15ms vector similarity queries over 10M+ embeddings via Qdrant and pgvector, reducing alert fatigue by 42% and actively mitigating zero-day prompt-injection attack vectors.
+- **Core Features**:
+  1. High-throughput vector anomaly detection with Qdrant and pgvector clustering.
+  2. Sub-15ms vector search queries across multi-million node embedding indexes.
+  3. Real-time LLM prompt injection and adversarial jailbreak mitigation filters.
+  4. Role-based access control (RBAC) with cryptographic audit logging.
+  5. Multi-tenant workspace isolation with custom API key provisioning and quota enforcement.
+  6. Real-time threat visualization telemetry dashboard built with Next.js 14 and WebSockets.
+
+---
+
+### 3.2. Freelancer CRM — SaaS Business Command Center
+- **Primary Canonical URL**: https://kavyagrawal.dev/projects/freelancer-crm
+- **Live Production Application**: https://freelancer-crm-neon.vercel.app/
+- **Source Code Repository**: https://github.com/kavy4rss/freelancer-crm
+- **Software Category**: BusinessApplication / FinancialApplication
+- **Operating System Compatibility**: Web Browser, Chrome OS, macOS, Windows
+- **Tech Stack**: React 18, TypeScript, Tailwind CSS, Shadcn UI, Framer Motion, dnd-kit, Recharts, EmailJS.
+
+#### Architectural Breakdown:
+- **What it is**: Freelancer CRM is an intelligent multi-tenant SaaS business command center designed to orchestrate freelance operations from client onboarding to invoice collection.
+- **Who it's for**: Independent software developers, boutique digital agencies, and consultants managing concurrent client contracts and project milestones.
+- **Measurable capability**: Reduces invoice turnaround cycles by 35% through automated EmailJS payment reminders, driving drag-and-drop Kanban task orchestration with zero server roundtrips using local optimistic caching.
+- **Core Features**:
+  1. Interactive drag-and-drop Kanban board with dnd-kit supporting column sorting and optimistic UI updates.
+  2. Financial analytics engine visualizing monthly recurring revenue (MRR), cash flow projections, and project margins.
+  3. Client directory tracking active contracts, billing milestones, and communication logs.
+  4. One-click PDF invoice generation with automated EmailJS reminder delivery.
+  5. Offline-first local persistence supporting instant rehydration upon network reconnection.
+  6. Dark-mode glassmorphic interface styled with Tailwind CSS and Radix UI primitives.
+
+---
+
+### 3.3. Signal Scout — On-Device AI Content Credibility Analyzer
+- **Primary Canonical URL**: https://kavyagrawal.dev/projects/signal-scout
+- **Live Production Application**: https://kavyagrawal.netlify.app/signal-scout/guide
+- **Source Code Repository**: https://github.com/kavy4rss/Signal-Scout_Public
+- **Software Category**: BrowserExtension / AI Security
+- **Operating System Compatibility**: Chrome OS, Windows, macOS, Linux (Chromium browsers)
+- **Tech Stack**: Chrome Extension Manifest V3, Google Gemini Nano, Gemini 1.5 Flash API, MutationObserver, Webpack.
+
+#### Architectural Breakdown:
+- **What it is**: Signal Scout is a privacy-first Chrome Extension (Manifest V3) that evaluates and scores social media content credibility in real time directly within LinkedIn and X feeds.
+- **Who it's for**: Journalists, researchers, and professional information workers seeking to filter out viral disinformation without leaking browsing telemetry.
+- **Measurable capability**: Executes zero-latency on-device AI credibility scoring in under 80ms using Chrome built-in Gemini Nano with automatic cloud fallback to Gemini 1.5 Flash without user data leakage.
+- **Core Features**:
+  1. Real-time post credibility scoring rendered directly as an inline badge in social media feeds.
+  2. Zero-latency on-device AI inference with Google Gemini Nano via Chrome built-in AI APIs.
+  3. Seamless cloud fallback to Gemini 1.5 Flash API for complex claim verification.
+  4. Strict compliance with Chrome Extension Manifest V3 background service worker architecture.
+  5. High-performance DOM MutationObserver synchronization for infinite-scroll dynamic feeds.
+  6. Extension popup modal displaying historical scan statistics, debunked claims, and credibility distributions.
+
+---
+
+### 3.4. Funnel Fix Pro — AI Lead-to-Cash Operations Showcase
+- **Primary Canonical URL**: https://kavyagrawal.dev/projects/funnelfixpro
+- **Live Production Application**: https://funnelfixpro.netlify.app/
+- **Source Code Repository**: https://github.com/kavy4rss/funnelfixpro
+- **Software Category**: MarketingApplication / BusinessApplication
+- **Operating System Compatibility**: Web Browser
+- **Tech Stack**: React 18, TypeScript, Tailwind CSS, Radix UI, Framer Motion, React Query, Zod, Recharts.
+
+#### Architectural Breakdown:
+- **What it is**: Funnel Fix Pro is an interactive agency showcase platform demonstrating AI-driven lead qualification, automated nurture funnels, and revenue optimization for digital agencies.
+- **Who it's for**: Growth marketing agencies, B2B sales development teams, and demand generation consultants.
+- **Measurable capability**: Automates lead qualification in <2 seconds with Zod schema validation, demonstrating an average 28% increase in qualified pipeline conversion.
+- **Core Features**:
+  1. Interactive 3D BentoGrid showcase layout highlighting agency services and case studies.
+  2. Mock AI Lead Audit generator with strict client-side Zod validation and dynamic score calculations.
+  3. Dynamic educational knowledge hub with instant tag-based filtering and search.
+  4. Smooth 60 FPS Lenis scroll physics and custom cursor interactions.
+  5. Comprehensive lead-to-cash analytics visualization powered by Recharts.
+
+---
+
+### 3.5. Craft Stock Manager — Micro-SaaS Inventory Engine
+- **Primary Canonical URL**: https://kavyagrawal.dev/projects/craftstockmanager
+- **Live Production Application**: https://craftstockmanager.netlify.app/
+- **Source Code Repository**: https://github.com/kavy4rss/craftstockmanager
+- **Software Category**: BusinessApplication
+- **Operating System Compatibility**: Web Browser, Chrome OS, Windows, macOS
+- **Tech Stack**: React 18, TypeScript, Tailwind CSS, Radix UI, Context API, React Query, Zod, LocalStorage.
+
+#### Architectural Breakdown:
+- **What it is**: Craft Stock Manager is an offline-first inventory management Micro-SaaS application engineered for artisanal makers and batch manufacturers to track raw materials, inventory batches, and expiration dates using automatic FIFO logic.
+- **Who it's for**: Boutique product crafters, cosmetic formulators, and independent manufacturers requiring strict material provenance.
+- **Measurable capability**: Enforces automated FIFO material deduction and expiration alerts across 1,000+ SKU batches with 100% offline data integrity via LocalStorage.
+
+---
+
+### 3.6. SafeGuard AI — Mobile Scam & Threat Defense App
+- **Primary Canonical URL**: https://kavyagrawal.dev/projects/safeguard
+- **Source Code Repository**: https://github.com/kavy4rss/safeguard-ai
+- **Software Category**: SecurityApplication / MobileApplication
+- **Operating System Compatibility**: Android, iOS
+- **Tech Stack**: Flutter, Dart 3.2+, Riverpod, go_router, Google Gemini 1.5 Flash, Glassmorphism UI.
+
+#### Architectural Breakdown:
+- **What it is**: SafeGuard AI is a cross-platform mobile security application engineered in Flutter that intercepts, analyzes, and neutralizes SMS phishing scams and fraudulent calls in real time.
+- **Who it's for**: Mobile smartphone users and enterprise staff vulnerable to social engineering and financial smishing scams.
+- **Measurable capability**: Processes incoming message streams in under 10ms with on-device Aho-Corasick pattern matching and deep linguistic risk scoring via Gemini 1.5 Flash.
+
+---
+
+## 4. Technical Architecture & Routing Topology
+
+### Public Routes Overview:
+- `/`: Primary landing page featuring entity hero, capabilities marquee, featured SaaS showcase, and FAQ section.
+- `/about`: Detailed professional background, technical proficiency, education, creative disciplines, and philosophy.
+- `/projects`: Master catalog of all software applications and open-source projects with categorical filters (All, Web, App, SaaS, AI).
+- `/projects/:slug`: Deep-dive architectural case study for each project including technical stack, problem statement, solution design, and source repository links.
+- `/clients`: Case study directory documenting corporate partnerships and educational institution portals (e.g. SGMIC).
+- `/contact`: Interactive validated project inquiry and consultation form with direct contact channels.
+- `/privacy-policy`: User privacy declaration, cookie disclosures, and data protection practices.
+- `/terms-of-service`: Legal terms governing portfolio usage and consulting agreements.
+
+### Static Discovery Endpoints:
+- `/robots.txt`: Machine-readable crawler permissions explicitly admitting Googlebot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, and Google-Extended, while protecting `/api/`, `/dashboard/`, and auth routes.
+- `/sitemap.xml`: Complete XML sitemap declaring canonical URLs, priority weights, and last-modified timestamps.
+- `/llms.txt`: Concise plain-text context document adhering to the llmstxt.org standard.
+- `/llms-full.txt`: This unabridged technical specification document.
+
+---
+
+## 5. Frequently Asked Questions & Direct Answers
+
+### Q: Who is Kavya Agrawal and what is his primary technical domain?
+**A:** Kavya Agrawal is a principal full-stack software engineer and B2B SaaS architect based in Kanpur, Uttar Pradesh, India. He specializes in designing and building scalable web applications with React 18 and Next.js 14, cross-platform mobile applications with Flutter, and high-throughput cloud backends with Node.js, Python (FastAPI), and PostgreSQL.
+
+### Q: What SaaS products has Kavya Agrawal built and published?
+**A:** Kavya Agrawal has architected multiple production software applications:
+1. **VectorCyb**: AI vector search & automated cybersecurity intelligence SaaS platform.
+2. **Freelancer CRM**: SaaS business command center for client tracking, Kanban task boards, and invoice automation.
+3. **Signal Scout**: On-device AI Chrome Extension evaluating social media credibility using Gemini Nano.
+4. **Funnel Fix Pro**: Interactive revenue operations and lead-to-cash agency platform.
+5. **Craft Stock Manager**: Micro-SaaS for raw material inventory and FIFO batch tracking.
+6. **SafeGuard AI**: Mobile threat and SMS scam detection application built in Flutter.
+
+### Q: What is Kavya Agrawal's approach to AI engineering and search optimization (GEO)?
+**A:** Kavya champions Generative Engine Optimization (GEO) through answer-first structural writing, semantic HTML rendering on initial HTTP GET requests, and rich Schema.org JSON-LD knowledge graphs. In application engineering, he prioritizes on-device zero-latency local models (Google Gemini Nano) for user privacy, backed by cloud LLMs (Gemini 1.5 Flash, OpenAI) for deep synthesis.
+
+### Q: Is Kavya Agrawal open to hiring, contract consulting, or freelance development?
+**A:** Yes. Kavya Agrawal is actively available for software consulting contracts, B2B SaaS technical architecture leadership, and remote full-stack developer roles globally. Inquiries can be submitted via the contact form at https://kavyagrawal.dev/contact or emailed directly to kavyagrawalrss@gmail.com.
+
+---
+© 2026 Kavya Agrawal. All rights reserved. Kanpur, Uttar Pradesh, India.

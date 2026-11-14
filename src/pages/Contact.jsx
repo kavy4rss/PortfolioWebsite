@@ -8,6 +8,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { socialLinks, contactInfo } from '../data/social';
 import Badge from '../components/ui/Badge';
 import { SITE_URL, OG_IMAGE } from '../seo.config';
+import { breadcrumbSchema, personSchema } from '../lib/schema';
 
 const contactSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -98,18 +99,24 @@ export default function Contact() {
   return (
     <>
       <Helmet>
-        <title>Contact Kavy Agrawal | Hire a Full Stack Developer in India</title>
-        <meta name="description" content="Hire Kavy Agrawal for freelance web development, SaaS architecture, Flutter apps, or payment gateway integration. Based in India — available globally." />
+        <title>Contact Kavya Agrawal | Hire Principal Full Stack & SaaS Architect</title>
+        <meta name="description" content="Get in touch with Kavya Agrawal for B2B SaaS architecture, high-performance web applications, Flutter mobile apps, or enterprise consulting. Based in Kanpur, India — available worldwide." />
         <link rel="canonical" href={`${SITE_URL}/contact`} />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/contact`} />
-        <meta property="og:title" content="Contact Kavy Agrawal | Hire a Full Stack Developer" />
-        <meta property="og:description" content="Hire Kavy Agrawal for freelance web development, SaaS architecture, Flutter apps, or payment gateway integration." />
+        <meta property="og:title" content="Contact Kavya Agrawal | Hire Principal Full Stack & SaaS Architect" />
+        <meta property="og:description" content="Consult Kavya Agrawal for full-stack engineering, B2B SaaS architecture, Flutter mobile apps, or AI integrations." />
         <meta property="og:image" content={OG_IMAGE} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Contact Kavy Agrawal | Hire a Full Stack Developer" />
+        <meta name="twitter:title" content="Contact Kavya Agrawal | Hire Principal Full Stack & SaaS Architect" />
+        <meta name="twitter:description" content="Consult Kavya Agrawal for full-stack engineering, B2B SaaS architecture, Flutter mobile apps, or AI integrations." />
         <meta name="twitter:image" content={OG_IMAGE} />
+        <script type="application/ld+json">{JSON.stringify(personSchema())}</script>
+        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema([
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'Contact', url: `${SITE_URL}/contact` },
+        ]))}</script>
       </Helmet>
 
       <main id="main-content" className="pt-28 pb-20">

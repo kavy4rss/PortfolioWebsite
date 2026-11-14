@@ -4,43 +4,50 @@ import SkillsMarquee from '../components/sections/SkillsMarquee';
 import FeaturedProjects from '../components/sections/FeaturedProjects';
 import FAQSection from '../components/sections/FAQSection';
 import CTASection from '../components/sections/CTASection';
-import { personSchema, websiteSchema, profilePageSchema, faqSchema } from '../lib/schema';
-import { SITE_URL, OG_IMAGE } from '../seo.config';
+import {
+  personSchema,
+  organizationSchema,
+  websiteSchema,
+  profilePageSchema,
+  projectItemListSchema,
+  faqSchema,
+} from '../lib/schema';
+import { SITE_URL, OG_IMAGE, DEFAULT_TITLE, DEFAULT_DESCRIPTION } from '../seo.config';
+import { projects } from '../data/projects';
 import { faqs } from '../data/faqs';
-
-const TITLE = 'Kavy Agrawal | Full Stack, SaaS & React Developer India';
-const DESCRIPTION =
-  'Kavy Agrawal is a full-stack developer and SaaS architect based in India. ' +
-  'He builds scalable React web apps, Flutter mobile apps, and SaaS platforms ' +
-  'with Node.js, Python, and custom payment gateway integrations.';
 
 export default function Home() {
   return (
     <>
       <Helmet>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESCRIPTION} />
+        <title>{DEFAULT_TITLE}</title>
+        <meta name="description" content={DEFAULT_DESCRIPTION} />
         <link rel="canonical" href={`${SITE_URL}/`} />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 
         {/* Open Graph */}
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/`} />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
+        <meta property="og:title" content={DEFAULT_TITLE} />
+        <meta property="og:description" content={DEFAULT_DESCRIPTION} />
         <meta property="og:image" content={OG_IMAGE} />
-        <meta property="og:site_name" content="Kavy Agrawal Portfolio" />
+        <meta property="og:site_name" content="Kavya Agrawal Portfolio" />
+        <meta property="og:locale" content="en_IN" />
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={TITLE} />
-        <meta name="twitter:description" content={DESCRIPTION} />
+        <meta name="twitter:site" content="@kavyagrawal" />
+        <meta name="twitter:creator" content="@kavyagrawal" />
+        <meta name="twitter:title" content={DEFAULT_TITLE} />
+        <meta name="twitter:description" content={DEFAULT_DESCRIPTION} />
         <meta name="twitter:image" content={OG_IMAGE} />
 
-        {/* JSON-LD */}
+        {/* JSON-LD Schemas */}
         <script type="application/ld+json">{JSON.stringify(personSchema())}</script>
+        <script type="application/ld+json">{JSON.stringify(organizationSchema())}</script>
         <script type="application/ld+json">{JSON.stringify(websiteSchema())}</script>
         <script type="application/ld+json">{JSON.stringify(profilePageSchema())}</script>
+        <script type="application/ld+json">{JSON.stringify(projectItemListSchema(projects))}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema(faqs))}</script>
       </Helmet>
 
@@ -54,4 +61,3 @@ export default function Home() {
     </>
   );
 }
-

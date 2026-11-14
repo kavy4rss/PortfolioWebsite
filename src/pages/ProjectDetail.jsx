@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ExternalLink, Github, CheckCircle2 } from 'lucide-react';
 import { projects } from '../data/projects';
 import Tag from '../components/ui/Tag';
-import { softwareProjectSchema, breadcrumbSchema } from '../lib/schema';
+import { softwareApplicationSchema, organizationSchema, breadcrumbSchema } from '../lib/schema';
 import { SITE_URL, OG_IMAGE } from '../seo.config';
 
 const tagColors = {
@@ -33,20 +33,21 @@ export default function ProjectDetail() {
   return (
     <>
       <Helmet>
-        <title>{project.title} — Kavy Agrawal | {project.category} Project</title>
-        <meta name="description" content={`${project.tagline}. ${project.description.slice(0, 100)}...`} />
+        <title>{`${project.title} — Kavya Agrawal | ${project.category} Architecture`}</title>
+        <meta name="description" content={`${project.whatItIs || project.tagline} ${project.measurableCapability || ''}`} />
         <link rel="canonical" href={`${SITE_URL}/projects/${project.slug}`} />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={`${SITE_URL}/projects/${project.slug}`} />
-        <meta property="og:title" content={`${project.title} — Kavy Agrawal`} />
-        <meta property="og:description" content={project.tagline} />
+        <meta property="og:title" content={`${project.title} — Kavya Agrawal`} />
+        <meta property="og:description" content={project.whatItIs || project.tagline} />
         <meta property="og:image" content={OG_IMAGE} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`${project.title} — Kavy Agrawal`} />
-        <meta name="twitter:description" content={project.tagline} />
+        <meta name="twitter:title" content={`${project.title} — Kavya Agrawal`} />
+        <meta name="twitter:description" content={project.whatItIs || project.tagline} />
         <meta name="twitter:image" content={OG_IMAGE} />
-        <script type="application/ld+json">{JSON.stringify(softwareProjectSchema(project))}</script>
+        <script type="application/ld+json">{JSON.stringify(softwareApplicationSchema(project))}</script>
+        <script type="application/ld+json">{JSON.stringify(organizationSchema())}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema([
           { name: 'Home', url: `${SITE_URL}/` },
           { name: 'Projects', url: `${SITE_URL}/projects` },
@@ -120,6 +121,16 @@ export default function ProjectDetail() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
             {/* Main content */}
             <div className="lg:col-span-2 flex flex-col gap-10">
+              {/* Answer-First Entity Definition Block (for direct AI citations & GEO) */}
+              <section className="p-6 rounded-2xl border" style={{ background: 'rgba(255,255,255,0.02)', borderColor: 'rgba(245,197,24,0.2)' }}>
+                <h2 className="font-display font-bold text-lg mb-4 text-[#F5C518]">Entity Overview &amp; Architecture</h2>
+                <div className="flex flex-col gap-3 text-sm leading-relaxed" style={{ color: '#D4D4D8' }}>
+                  <p><strong className="text-white">What it is:</strong> {project.whatItIs || project.description}</p>
+                  <p><strong className="text-white">Who it's for:</strong> {project.whoItsFor || 'Modern engineering and product teams.'}</p>
+                  <p><strong className="text-white">Measurable capability:</strong> {project.measurableCapability || 'Sub-second performance and production-grade reliability.'}</p>
+                </div>
+              </section>
+
               <section>
                 <h2 className="font-display font-bold text-xl mb-4">Overview</h2>
                 <p className="text-sm leading-7" style={{ color: '#A0A0AA' }}>{project.description}</p>

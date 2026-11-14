@@ -15,10 +15,10 @@ export default function PrivacyPolicy() {
   return (
     <>
       <Helmet>
-        <title>Privacy Policy — Kavy Agrawal</title>
-        <meta name="description" content="Privacy Policy for Kavy Agrawal's portfolio website. Learn how your data is collected and used." />
+        <title>Privacy Policy — Kavya Agrawal</title>
+        <meta name="description" content="Privacy Policy for Kavya Agrawal's portfolio website. Learn how your data is collected, handled, and protected." />
         <link rel="canonical" href="https://kavyagrawal.dev/privacy-policy" />
-        <meta name="robots" content="noindex, follow" />
+        <meta name="robots" content="index, follow" />
       </Helmet>
 
       <main id="main-content" className="pt-28 pb-20">

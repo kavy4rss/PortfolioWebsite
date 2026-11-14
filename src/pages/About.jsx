@@ -925,18 +925,18 @@ export default function About() {
   return (
     <>
       <Helmet>
-        <title>About Kavy Agrawal | Full Stack Developer & SaaS Architect, India</title>
-        <meta name="description" content="Kavy Agrawal is a full-stack developer and SaaS architect from Kanpur, India. Learn about his background, tech stack (React, Node.js, Flutter), and approach to building scalable digital products." />
+        <title>About Kavya Agrawal | Principal Full Stack Engineer & SaaS Architect</title>
+        <meta name="description" content="Kavya Agrawal is a principal full-stack software engineer and B2B SaaS architect based in Kanpur, Uttar Pradesh, India. Learn about his engineering philosophy, tech stack (React, Next.js, Flutter, Python, Go), and software portfolio." />
         <link rel="canonical" href={`${SITE_URL}/about`} />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta property="og:type" content="profile" />
         <meta property="og:url" content={`${SITE_URL}/about`} />
-        <meta property="og:title" content="About Kavy Agrawal | Full Stack Developer & SaaS Architect" />
-        <meta property="og:description" content="Kavy Agrawal is a full-stack developer from Kanpur, India, specialising in React, Node.js, Flutter, and SaaS architecture." />
+        <meta property="og:title" content="About Kavya Agrawal | Principal Full Stack Engineer & SaaS Architect" />
+        <meta property="og:description" content="Kavya Agrawal is a principal full-stack developer and B2B SaaS architect based in Kanpur, India, specializing in React, Next.js, Flutter, and distributed cloud systems." />
         <meta property="og:image" content={OG_IMAGE} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="About Kavy Agrawal | Full Stack Developer" />
-        <meta name="twitter:description" content="Kavy Agrawal is a full-stack developer from Kanpur, India, specialising in React, Node.js, Flutter, and SaaS architecture." />
+        <meta name="twitter:title" content="About Kavya Agrawal | Principal Full Stack Engineer" />
+        <meta name="twitter:description" content="Kavya Agrawal is a principal full-stack developer and B2B SaaS architect based in Kanpur, India, specializing in React, Next.js, Flutter, and distributed cloud systems." />
         <meta name="twitter:image" content={OG_IMAGE} />
         <script type="application/ld+json">{JSON.stringify(personSchema())}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema([
@@ -955,7 +955,9 @@ export default function About() {
             className="mb-10"
           >
             <p className="text-xs font-semibold tracking-[0.2em] uppercase mb-3" style={{ color: '#F5C518' }}>Get to know me</p>
-            <h1 className="font-display font-bold" style={{ fontSize: 'clamp(2rem, 4vw, 3rem)' }}>About</h1>
+            <h1 className="font-display font-bold" style={{ fontSize: 'clamp(2rem, 4vw, 3rem)' }}>
+              About <span className="gradient-text">Kavya Agrawal</span>
+            </h1>
           </motion.div>
 
           {/* Tab bar — scrollable on mobile */}

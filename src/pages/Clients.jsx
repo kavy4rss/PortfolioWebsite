@@ -66,20 +66,21 @@ export default function Clients() {
   return (
     <>
       <Helmet>
-        <title>Clients & Partnerships — Kavy Agrawal | Web Development India</title>
+        <title>Clients & Partnerships — Kavya Agrawal | Web Development & SaaS Case Studies</title>
         <meta
           name="description"
-          content="Kavy Agrawal has delivered web solutions for clients including Saraswati Gyan Mandir Inter College (SGMIC). Explore client work and available development services."
+          content="Kavya Agrawal partners with enterprises, schools, and venture-backed startups to deliver high-performance web applications, including Saraswati Gyan Mandir Inter College (SGMIC)."
         />
         <link rel="canonical" href={`${SITE_URL}/clients`} />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/clients`} />
-        <meta property="og:title" content="Clients & Partnerships — Kavy Agrawal" />
-        <meta property="og:description" content="Web solutions delivered for schools, businesses, and enterprises by Kavy Agrawal — Full Stack Developer, India." />
+        <meta property="og:title" content="Clients & Partnerships — Kavya Agrawal" />
+        <meta property="og:description" content="Web solutions and SaaS architectures delivered for schools, businesses, and enterprises by Kavya Agrawal — Principal Full Stack Developer." />
         <meta property="og:image" content={OG_IMAGE} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Clients — Kavy Agrawal" />
+        <meta name="twitter:title" content="Clients & Case Studies — Kavya Agrawal" />
+        <meta name="twitter:description" content="Web solutions and SaaS architectures delivered for schools, businesses, and enterprises by Kavya Agrawal." />
         <meta name="twitter:image" content={OG_IMAGE} />
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema([
           { name: 'Home', url: `${SITE_URL}/` },

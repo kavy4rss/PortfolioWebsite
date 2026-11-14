@@ -15,10 +15,10 @@ export default function TermsOfService() {
   return (
     <>
       <Helmet>
-        <title>Terms of Service — Kavy Agrawal</title>
-        <meta name="description" content="Terms of Service for Kavy Agrawal's portfolio website." />
+        <title>Terms of Service — Kavya Agrawal</title>
+        <meta name="description" content="Terms of Service for Kavya Agrawal's portfolio website and software consulting services." />
         <link rel="canonical" href="https://kavyagrawal.dev/terms-of-service" />
-        <meta name="robots" content="noindex, follow" />
+        <meta name="robots" content="index, follow" />
       </Helmet>
 
       <main id="main-content" className="pt-28 pb-20">

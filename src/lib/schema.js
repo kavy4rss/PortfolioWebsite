@@ -1,30 +1,104 @@
-// ── JSON-LD Schema builders for SEO ─────────────────────────────
+// ─── JSON-LD Structured Data Schema Builders for Google & AI Search (GEO) ───
 import {
-  SITE_URL, SITE_NAME, PERSON_NAME, JOB_TITLE,
-  SOCIAL_PROFILES, EMAIL, LOCATION, OG_IMAGE, KNOWS_ABOUT,
+  SITE_URL,
+  SITE_NAME,
+  PERSON_NAME,
+  ALTERNATE_NAME,
+  JOB_TITLE,
+  SOCIAL_PROFILES,
+  EMAIL,
+  PHONE,
+  LOCATION,
+  OG_IMAGE,
+  KNOWS_ABOUT,
 } from '../seo.config';
 
+/**
+ * Person Schema: Comprehensive entity definition with verified credentials,
+ * geolocation, sameAs profiles, and technical knowledge graph links.
+ */
 export function personSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
     '@id': `${SITE_URL}/#person`,
     name: PERSON_NAME,
+    alternateName: [ALTERNATE_NAME, 'Kavya Agrawal Developer', 'Kavy Agrawal'],
     jobTitle: JOB_TITLE,
     url: SITE_URL,
     image: OG_IMAGE,
     email: EMAIL,
+    telephone: PHONE,
     address: {
       '@type': 'PostalAddress',
+      streetAddress: LOCATION.street,
       addressLocality: LOCATION.city,
       addressRegion: LOCATION.region,
+      postalCode: LOCATION.postalCode,
       addressCountry: LOCATION.country,
     },
-    sameAs: Object.values(SOCIAL_PROFILES),
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: LOCATION.latitude,
+      longitude: LOCATION.longitude,
+    },
+    sameAs: [
+      SOCIAL_PROFILES.github,
+      SOCIAL_PROFILES.linkedin,
+      SOCIAL_PROFILES.twitter,
+      SOCIAL_PROFILES.instagram,
+    ],
     knowsAbout: KNOWS_ABOUT,
+    worksFor: {
+      '@id': `${SITE_URL}/#organization`,
+    },
   };
 }
 
+/**
+ * Organization Schema: Connects the personal brand and engineering practice
+ * to an authoritative entity with contact point, logo, and founder credentials.
+ */
+export function organizationSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${SITE_URL}/#organization`,
+    name: `${PERSON_NAME} Software Engineering`,
+    alternateName: ['Kavya Agrawal SaaS Architecture', 'VectorCyb Labs'],
+    url: SITE_URL,
+    logo: `${SITE_URL}/favicon.svg`,
+    image: OG_IMAGE,
+    founder: {
+      '@id': `${SITE_URL}/#person`,
+    },
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: LOCATION.street,
+      addressLocality: LOCATION.city,
+      addressRegion: LOCATION.region,
+      postalCode: LOCATION.postalCode,
+      addressCountry: LOCATION.country,
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      email: EMAIL,
+      telephone: PHONE,
+      contactType: 'customer support',
+      areaServed: 'Worldwide',
+      availableLanguage: ['English', 'Hindi'],
+    },
+    sameAs: [
+      SOCIAL_PROFILES.github,
+      SOCIAL_PROFILES.linkedin,
+      SOCIAL_PROFILES.twitter,
+    ],
+  };
+}
+
+/**
+ * WebSite Schema: Canonical root site metadata with author reference.
+ */
 export function websiteSchema() {
   return {
     '@context': 'https://schema.org',
@@ -32,41 +106,100 @@ export function websiteSchema() {
     '@id': `${SITE_URL}/#website`,
     name: SITE_NAME,
     url: SITE_URL,
-    description: `Portfolio of ${PERSON_NAME} — Full Stack Developer, SaaS Architect and React Specialist based in India.`,
-    author: { '@id': `${SITE_URL}/#person` },
+    description: `Official Portfolio of ${PERSON_NAME} — Principal Full Stack Developer, B2B SaaS Architect and React Specialist.`,
+    author: {
+      '@id': `${SITE_URL}/#person`,
+    },
+    publisher: {
+      '@id': `${SITE_URL}/#organization`,
+    },
     inLanguage: 'en-IN',
   };
 }
 
+/**
+ * ProfilePage Schema: Represents the portfolio page itself, establishing
+ * Kavya Agrawal as the primary topic entity.
+ */
 export function profilePageSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
     '@id': `${SITE_URL}/#profilepage`,
     url: SITE_URL,
-    name: `${PERSON_NAME} — Developer Portfolio`,
-    about: { '@id': `${SITE_URL}/#person` },
-    mainEntity: { '@id': `${SITE_URL}/#person` },
+    name: `${PERSON_NAME} — Developer Portfolio & SaaS Architecture`,
+    about: {
+      '@id': `${SITE_URL}/#person`,
+    },
+    mainEntity: {
+      '@id': `${SITE_URL}/#person`,
+    },
   };
 }
 
-export function softwareProjectSchema(project) {
+/**
+ * SoftwareApplication Schema: Strongly typed schema for SaaS platforms & Apps
+ * (e.g., VectorCyb, Freelancer CRM, Signal Scout) with category, OS, offers, and featureList.
+ */
+export function softwareApplicationSchema(project) {
+  const projectUrl = project.liveUrl && project.liveUrl !== '#'
+    ? project.liveUrl
+    : `${SITE_URL}/projects/${project.slug}`;
+
   return {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareSourceCode',
+    '@type': 'SoftwareApplication',
+    '@id': `${SITE_URL}/projects/${project.slug}#software`,
     name: project.title,
-    description: project.description || project.tagline,
-    abstract: project.tagline,
+    headline: project.tagline,
+    description: project.description || project.whatItIs,
+    applicationCategory: project.applicationCategory || 'BusinessApplication',
+    operatingSystem: project.operatingSystem || 'Web Browser, Windows, macOS, Linux',
+    url: projectUrl,
+    offers: {
+      '@type': 'Offer',
+      price: project.offers?.price || '0',
+      priceCurrency: project.offers?.priceCurrency || 'USD',
+      availability: project.offers?.availability || 'https://schema.org/OnlineOnly',
+    },
+    featureList: project.features || [],
     author: {
       '@id': `${SITE_URL}/#person`,
     },
-    programmingLanguage: project.tech,
-    ...(project.liveUrl !== '#' ? { url: project.liveUrl } : {}),
-    ...(project.githubUrl !== '#' ? { codeRepository: project.githubUrl } : {}),
-    keywords: project.tech.join(', '),
+    publisher: {
+      '@id': `${SITE_URL}/#organization`,
+    },
+    programmingLanguage: project.tech || [],
+    keywords: (project.tags || []).concat(project.tech || []).join(', '),
+    ...(project.githubUrl && project.githubUrl !== '#' ? { codeRepository: project.githubUrl } : {}),
   };
 }
 
+/**
+ * ItemList Schema: Ordered catalog of software engineering & SaaS projects
+ * for rich snippets, LLM cataloging, and Perplexity/SearchGPT entity resolution.
+ */
+export function projectItemListSchema(projectsList) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': `${SITE_URL}/#project-list`,
+    name: 'Software Engineering & SaaS Projects Portfolio',
+    description: `Curated collection of SaaS products, web platforms, and mobile applications engineered by ${PERSON_NAME}.`,
+    numberOfItems: projectsList.length,
+    itemListElement: projectsList.map((project, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: project.title,
+      url: `${SITE_URL}/projects/${project.slug}`,
+      item: softwareApplicationSchema(project),
+    })),
+  };
+}
+
+/**
+ * BreadcrumbList Schema: Structural hierarchy for Google Search navigation snippets.
+ */
 export function breadcrumbSchema(items) {
   return {
     '@context': 'https://schema.org',
@@ -80,11 +213,15 @@ export function breadcrumbSchema(items) {
   };
 }
 
-export function faqSchema(faqs) {
+/**
+ * FAQPage Schema: Q&A markup for answer engines (Perplexity, SearchGPT, Claude, Gemini).
+ */
+export function faqSchema(faqsList) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: faqs.map(({ question, answer }) => ({
+    '@id': `${SITE_URL}/#faq`,
+    mainEntity: faqsList.map(({ question, answer }) => ({
       '@type': 'Question',
       name: question,
       acceptedAnswer: {
@@ -95,3 +232,20 @@ export function faqSchema(faqs) {
   };
 }
 
+/**
+ * Master Graph Schema: Unifies Person, Organization, WebSite, ProfilePage,
+ * ItemList of Projects, and FAQPage into a single linked Knowledge Graph.
+ */
+export function masterGraphSchema(projectsList = [], faqsList = []) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      personSchema(),
+      organizationSchema(),
+      websiteSchema(),
+      profilePageSchema(),
+      ...(projectsList.length > 0 ? [projectItemListSchema(projectsList)] : []),
+      ...(faqsList.length > 0 ? [faqSchema(faqsList)] : []),
+    ],
+  };
+}

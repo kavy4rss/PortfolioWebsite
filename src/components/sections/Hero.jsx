@@ -10,11 +10,11 @@ import resumePdf from '../../media/Resume/Resume.pdf';
 const HeroDecor = lazy(() => import('../../three/HeroDecor'));
 
 const roles = [
-  'Full Stack Developer',
-  'SaaS Architect',
-  'Flutter App Developer',
-  'Payment Gateway Expert',
-  'React Specialist',
+  'Principal Full Stack Developer',
+  'B2B SaaS Architect',
+  'Next.js & React Specialist',
+  'Flutter Mobile App Engineer',
+  'AI & Vector Search Specialist',
 ];
 
 function useTypingCycle(items, speed = 80, pause = 2000) {
@@ -120,7 +120,7 @@ export default function Hero() {
               className="font-display font-bold leading-none text-yellow-400 bg-gradient-to-r from-yellow-400 via-amber-200 to-white bg-clip-text text-transparent"
               style={{ fontSize: 'clamp(2.5rem, 7vw, 5.5rem)' }}
             >
-              Kavy Agrawal
+              Kavya Agrawal
             </motion.h1>
 
             {/* Role cycle */}
@@ -137,13 +137,12 @@ export default function Hero() {
               </span>
             </motion.div>
 
-            {/* Tagline */}
+            {/* Answer-First Entity Statement: What it is + Who it's for + Measurable capability */}
             <motion.p
               variants={itemVariants}
-              className="text-base leading-relaxed max-w-md text-slate-300"
+              className="text-base leading-relaxed max-w-xl text-slate-300"
             >
-              Turning Vision Into Reality — I build premium, scalable web apps, SaaS products,
-              and mobile applications that solve real problems and delight users.
+              Principal software engineer and B2B SaaS architect building high-throughput React/Next.js platforms, cross-platform Flutter apps, and AI vector intelligence systems. Delivering sub-second hydration, 99.9% uptime architectures, and secure payment integrations for scaling enterprises worldwide.
             </motion.p>
 
             {/* CTAs */}

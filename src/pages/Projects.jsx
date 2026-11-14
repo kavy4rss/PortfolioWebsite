@@ -7,7 +7,7 @@ import { projects, projectCategories } from '../data/projects';
 import Card from '../components/ui/Card';
 import Tag from '../components/ui/Tag';
 import { SITE_URL, OG_IMAGE } from '../seo.config';
-import { breadcrumbSchema } from '../lib/schema';
+import { breadcrumbSchema, projectItemListSchema } from '../lib/schema';
 
 const tagColors = {
   'Web': '#FFFFFF',
@@ -99,22 +99,24 @@ export default function Projects() {
   return (
     <>
       <Helmet>
-        <title>Projects — Kavy Agrawal | React, SaaS & Flutter Portfolio</title>
-        <meta name="description" content="Browse Kavy Agrawal's portfolio: Signal Scout AI Chrome extension, Freelancer CRM SaaS, Flutter apps, and web platforms built with React, Node.js, and TypeScript." />
+        <title>Projects — Kavya Agrawal | SaaS Architecture, AI & Web Applications</title>
+        <meta name="description" content="Explore software projects and SaaS applications engineered by Kavya Agrawal: VectorCyb cybersecurity AI, Freelancer CRM, Signal Scout Chrome extension, and Flutter mobile apps." />
         <link rel="canonical" href={`${SITE_URL}/projects`} />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/projects`} />
-        <meta property="og:title" content="Projects — Kavy Agrawal | React, SaaS & Flutter Portfolio" />
-        <meta property="og:description" content="Browse Kavy Agrawal's portfolio: AI Chrome extensions, SaaS platforms, Flutter apps, and React web applications." />
+        <meta property="og:title" content="Projects — Kavya Agrawal | SaaS Architecture, AI & Web Applications" />
+        <meta property="og:description" content="Explore software projects and SaaS applications engineered by Kavya Agrawal: VectorCyb cybersecurity AI, Freelancer CRM, Signal Scout Chrome extension, and Flutter mobile apps." />
         <meta property="og:image" content={OG_IMAGE} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Projects — Kavy Agrawal | React, SaaS & Flutter Portfolio" />
+        <meta name="twitter:title" content="Projects — Kavya Agrawal | SaaS Architecture, AI & Web Applications" />
+        <meta name="twitter:description" content="Explore software projects and SaaS applications engineered by Kavya Agrawal: VectorCyb cybersecurity AI, Freelancer CRM, Signal Scout Chrome extension, and Flutter mobile apps." />
         <meta name="twitter:image" content={OG_IMAGE} />
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema([
           { name: 'Home', url: `${SITE_URL}/` },
           { name: 'Projects', url: `${SITE_URL}/projects` },
         ]))}</script>
+        <script type="application/ld+json">{JSON.stringify(projectItemListSchema(projects))}</script>
       </Helmet>
 
       <main id="main-content" className="pt-28 pb-20">

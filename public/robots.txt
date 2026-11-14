@@ -1,55 +1,116 @@
+# Robots.txt for https://kavyagrawal.dev
+# Configured for maximum Google Search indexing and AI engine citability (GEO)
+
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /auth/
+Disallow: /admin/
+Disallow: /_next/
 
-# ── AI & Search Crawlers — explicitly allowed ─────────────────────────────
-# OpenAI
-User-agent: GPTBot
+# ── Primary Search Crawlers ─────────────────────────────────────
+User-agent: Googlebot
 Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /auth/
+Disallow: /admin/
 
+# ── AI Search & Answer Engine Crawlers (Explicitly Allowed) ─────
+# OpenAI ChatGPT Search & Real-time Browsing
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /auth/
+Disallow: /admin/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /auth/
+Disallow: /admin/
 
-# Anthropic / Claude
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /auth/
+Disallow: /admin/
+
+# Perplexity AI Search
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /auth/
+Disallow: /admin/
+
+# Anthropic Claude & Claude Search
 User-agent: ClaudeBot
 Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /auth/
+Disallow: /admin/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /auth/
+Disallow: /admin/
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /auth/
+Disallow: /admin/
 
-# Perplexity
-User-agent: PerplexityBot
-Allow: /
-
-# Google AI (Gemini / AI Overviews)
+# Google AI (Gemini & Grounding)
 User-agent: Google-Extended
 Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /auth/
+Disallow: /admin/
 
-# Apple
+# Apple Intelligence
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /auth/
+Disallow: /admin/
 
-# Common Crawl (used by many AI training datasets)
+# Common Crawl & Meta
 User-agent: CCBot
 Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /auth/
+Disallow: /admin/
 
-# Meta / Facebook
 User-agent: FacebookBot
 Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /auth/
+Disallow: /admin/
 
-# Bytedance
 User-agent: Bytespider
 Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /auth/
+Disallow: /admin/
 
-# ── Disallow nothing — this is a public portfolio ─────────────────────────
-# No private pages exist. No disallow rules needed.
-
-# ── Sitemap ───────────────────────────────────────────────────────────────
+# ── Sitemaps & LLM Context Documents ────────────────────────────
 Sitemap: https://kavyagrawal.dev/sitemap.xml
 
-# ── AI context document (llms.txt) ───────────────────────────────────────
-# See https://kavyagrawal.dev/llms.txt for a plain-text summary of this site
-# intended for large language models and AI crawlers.
-
+# LLM Context Documents (https://llmstxt.org)
+# llms.txt: https://kavyagrawal.dev/llms.txt
+# llms-full.txt: https://kavyagrawal.dev/llms-full.txt

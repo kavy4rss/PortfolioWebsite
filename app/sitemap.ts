@@ -1,7 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { projects } from '../src/data/projects.js';
 
-// Fallback module declaration for TypeScript environments without Next.js types pre-installed
 declare module 'next' {
   export namespace MetadataRoute {
     export type Sitemap = Array<{
@@ -27,8 +26,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://kavyagrawal.dev';
   const currentDate = new Date();
 
-  // Core static routes
-  const routes: MetadataRoute.Sitemap = [
+  // Core static public routes
+  const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}`,
       lastModified: currentDate,
@@ -73,13 +72,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  // Dynamic project routes
+  // Dynamic project detail routes generated from source of truth
   const projectRoutes: MetadataRoute.Sitemap = projects.map((project) => ({
     url: `${baseUrl}/projects/${project.slug}`,
     lastModified: currentDate,
     changeFrequency: 'monthly',
-    priority: 0.8,
+    priority: 0.85,
   }));
 
-  return [...routes, ...projectRoutes];
+  return [...staticRoutes, ...projectRoutes];
 }
