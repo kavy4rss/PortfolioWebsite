@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { SITE_URL } from '../seo.config';
 
 function Section({ title, id, children }) {
   return (
@@ -16,8 +17,8 @@ export default function PrivacyPolicy() {
     <>
       <Helmet>
         <title>Privacy Policy — Kavya Agrawal</title>
-        <meta name="description" content="Privacy Policy for Kavya Agrawal's portfolio website. Learn how your data is collected, handled, and protected." />
-        <link rel="canonical" href="https://kavyagrawal.dev/privacy-policy" />
+        <meta name="description" content="Privacy Policy for Kavya Agrawal's portfolio website. Learn how contact inquiries and technical data are handled and protected." />
+        <link rel="canonical" href={`${SITE_URL}/privacy-policy`} />
         <meta name="robots" content="index, follow" />
       </Helmet>
 
@@ -33,7 +34,7 @@ export default function PrivacyPolicy() {
             <p className="text-xs mb-10" style={{ color: '#6B6B7A' }}>Last updated: July 2026</p>
 
             <Section title="1. Introduction" id="intro">
-              <p>Welcome to kavyagrawal.dev (the "Site"), operated by Kavy Agrawal ("I", "me", or "my"). This Privacy Policy explains how I collect, use, and protect your personal information when you visit my portfolio website or contact me through the contact form. I take your privacy seriously and am committed to handling your data responsibly.</p>
+              <p>Welcome to kavyagrawal.netlify.app (the &ldquo;Site&rdquo;), operated by Kavya Agrawal (Kavy Agrawal) (&ldquo;I&rdquo;, &ldquo;me&rdquo;, or &ldquo;my&rdquo;). This Privacy Policy explains how I collect, use, and protect your personal information when you visit my portfolio website or contact me through the contact form. I take your privacy seriously and am committed to handling your data responsibly.</p>
             </Section>
 
             <Section title="2. Information I Collect" id="info-collected">

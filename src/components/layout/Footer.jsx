@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { socialLinks } from '../../data/social';
+import { Phone, Mail, MapPin } from 'lucide-react';
+import { socialLinks, contactInfo } from '../../data/social';
 import { useCopyrightYear } from '../../hooks/useCopyrightYear';
 
 const quickLinks = [
@@ -10,6 +11,12 @@ const quickLinks = [
   { label: 'Client Concepts', to: '/client-concepts' },
   { label: 'Clients', to: '/clients' },
   { label: 'Contact', to: '/contact' },
+];
+
+const serviceLinks = [
+  { label: 'Website Development Kanpur', to: '/services/website-development-kanpur' },
+  { label: 'App Development Kanpur', to: '/services/app-development-kanpur' },
+  { label: 'Software & SaaS Development', to: '/services/saas-development' },
 ];
 
 const utilLinks = [
@@ -42,15 +49,15 @@ export default function Footer() {
         borderColor: 'rgba(245, 197, 24, 0.15)',
       }}
     >
-      {/* 🌟 Distinct Ambient Light Beam behind Footer (No Grid Lines) */}
+      {/* Ambient Light Beam behind Footer */}
       <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-full pointer-events-none opacity-40 blur-3xl select-none"
+        className="hidden md:block absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-full pointer-events-none opacity-40 blur-3xl select-none"
         style={{
           background: 'radial-gradient(ellipse at 50% 0%, rgba(245, 197, 24, 0.18), rgba(245, 158, 11, 0.05), transparent 75%)',
         }}
       />
 
-      {/* ⚡ Glowing Top Accent Line */}
+      {/* Glowing Top Accent Line */}
       <div
         className="absolute top-0 left-0 right-0 h-[1.5px]"
         style={{
@@ -60,36 +67,79 @@ export default function Footer() {
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
-          {/* Brand column */}
-          <div className="md:col-span-2 flex flex-col gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+          {/* Brand & Kanpur NAP column */}
+          <div className="md:col-span-5 flex flex-col gap-4">
             <Link to="/"><KALogoSmall /></Link>
-            <p className="text-sm leading-relaxed max-w-xs" style={{ color: '#A0A0AA' }}>
-              Turning Vision Into Reality — Full Stack Developer, SaaS Architect &amp; App Developer
-              crafting premium digital experiences from India.
+            <p className="text-sm leading-relaxed max-w-sm" style={{ color: '#A0A0AA' }}>
+              <strong className="text-white font-semibold">Kavya Agrawal (Kavy Agrawal)</strong> — Software, Website, Mobile App &amp; B2B SaaS Developer serving Kanpur and global clients.
             </p>
+
+            {/* Visible NAP (Name, Address, Phone) */}
+            <address className="not-italic flex flex-col gap-2 text-xs" style={{ color: '#A0A0AA' }}>
+              <span className="flex items-center gap-2">
+                <MapPin size={13} className="text-[#F5C518] shrink-0" aria-hidden="true" />
+                <span>{contactInfo.location}</span>
+              </span>
+              <a
+                href={contactInfo.phoneHref}
+                className="inline-flex items-center gap-2 hover:text-white transition-colors w-fit py-0.5"
+              >
+                <Phone size={13} className="text-[#F5C518] shrink-0" aria-hidden="true" />
+                <span>{contactInfo.phone}</span>
+              </a>
+              <a
+                href={`mailto:${contactInfo.email}`}
+                className="inline-flex items-center gap-2 hover:text-white transition-colors w-fit py-0.5"
+              >
+                <Mail size={13} className="text-[#F5C518] shrink-0" aria-hidden="true" />
+                <span>{contactInfo.email}</span>
+              </a>
+            </address>
+
             {/* Social icons */}
-            <div className="flex gap-3 mt-2">
-              {socialLinks.map(({ name, href, Icon }) => (
-                <motion.a
-                  key={name}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={name}
-                  whileHover={{ y: -3, scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="w-9 h-9 rounded-xl flex items-center justify-center transition-colors duration-200"
-                  style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}
-                >
-                  <Icon size={16} style={{ color: '#A0A0AA' }} />
-                </motion.a>
-              ))}
+            <div className="flex gap-3 mt-1">
+              {socialLinks.map(({ name, href, Icon }) => {
+                const isExternal = href.startsWith('http');
+                return (
+                  <motion.a
+                    key={name}
+                    href={href}
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noopener noreferrer' : undefined}
+                    aria-label={name}
+                    whileHover={{ y: -3, scale: 1.1 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="w-10 h-10 rounded-xl flex items-center justify-center transition-colors duration-200"
+                    style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}
+                  >
+                    <Icon size={16} style={{ color: '#A0A0AA' }} />
+                  </motion.a>
+                );
+              })}
             </div>
           </div>
 
+          {/* Services links */}
+          <div className="md:col-span-3">
+            <h3 id="footer-services-heading" className="font-display text-sm font-semibold text-white mb-4 tracking-wide uppercase">Services</h3>
+            <ul className="flex flex-col gap-2.5">
+              {serviceLinks.map((l) => (
+                <li key={l.to}>
+                  <Link
+                    to={l.to}
+                    className="text-sm transition-colors duration-200 hover:text-white"
+                    style={{ color: '#A0A0AA' }}
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {/* Quick links */}
-          <div>
+          <div className="md:col-span-2">
             <h3 id="footer-nav-heading" className="font-display text-sm font-semibold text-white mb-4 tracking-wide uppercase">Navigation</h3>
             <ul className="flex flex-col gap-2">
               {quickLinks.map((l) => (
@@ -107,7 +157,7 @@ export default function Footer() {
           </div>
 
           {/* Utility links */}
-          <div>
+          <div className="md:col-span-2">
             <h3 id="footer-legal-heading" className="font-display text-sm font-semibold text-white mb-4 tracking-wide uppercase">Legal</h3>
             <ul className="flex flex-col gap-2">
               {utilLinks.map((l) => (
@@ -140,12 +190,12 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-12 pt-8 border-t" style={{ borderColor: 'rgba(255,255,255,0.05)' }}>
           <p className="text-xs" style={{ color: '#6B6B7A' }}>
-            © {year} Kavy Agrawal. All rights reserved. · Updated{' '}
+            © {year} Kavya Agrawal (Kavy Agrawal). All rights reserved. · Updated{' '}
             <time dateTime="2026-12-18">Dec 2026</time>
           </p>
           <p className="text-xs" style={{ color: '#6B6B7A' }}>
-            Designed &amp; Developed by{' '}
-            <span style={{ color: '#F5C518' }}>Kavy Agrawal</span>
+            Civil Lines, Kanpur ·{' '}
+            <span style={{ color: '#F5C518' }}>Website, App &amp; SaaS Development</span>
           </p>
         </div>
       </div>

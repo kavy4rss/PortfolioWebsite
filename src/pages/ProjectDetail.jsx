@@ -30,21 +30,25 @@ export default function ProjectDetail() {
 
   const related = projects.filter((p) => p.id !== project.id && p.tags.some((t) => project.tags.includes(t))).slice(0, 2);
 
+  const rawDesc = project.whatItIs || project.tagline;
+  const metaDesc = rawDesc.length > 155 ? `${rawDesc.slice(0, 152).replace(/\s+\S*$/, '')}...` : rawDesc;
+  const metaTitle = `${project.title} — Kavya Agrawal | ${project.category}`;
+
   return (
     <>
       <Helmet>
-        <title>{`${project.title} — Kavya Agrawal | ${project.category} Architecture`}</title>
-        <meta name="description" content={`${project.whatItIs || project.tagline} ${project.measurableCapability || ''}`} />
+        <title>{metaTitle.length > 60 ? `${project.title} — Kavya Agrawal` : metaTitle}</title>
+        <meta name="description" content={metaDesc} />
         <link rel="canonical" href={`${SITE_URL}/projects/${project.slug}`} />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={`${SITE_URL}/projects/${project.slug}`} />
         <meta property="og:title" content={`${project.title} — Kavya Agrawal`} />
-        <meta property="og:description" content={project.whatItIs || project.tagline} />
+        <meta property="og:description" content={metaDesc} />
         <meta property="og:image" content={OG_IMAGE} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`${project.title} — Kavya Agrawal`} />
-        <meta name="twitter:description" content={project.whatItIs || project.tagline} />
+        <meta name="twitter:description" content={metaDesc} />
         <meta name="twitter:image" content={OG_IMAGE} />
         <script type="application/ld+json">{JSON.stringify(softwareApplicationSchema(project))}</script>
         <script type="application/ld+json">{JSON.stringify(organizationSchema())}</script>

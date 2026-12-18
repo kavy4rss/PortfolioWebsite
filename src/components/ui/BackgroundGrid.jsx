@@ -24,17 +24,17 @@ export default function BackgroundGrid() {
         }}
       />
 
-      {/* 3. Top Center Golden Glow Mask */}
+      {/* 3. Top Center Golden Glow Mask (desktop only) */}
       <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] blur-[120px] opacity-30"
+        className="hidden md:block absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] blur-[120px] opacity-30"
         style={{
           background: 'radial-gradient(circle at center, #F5C518 0%, rgba(245, 158, 11, 0.4) 40%, transparent 70%)',
         }}
       />
 
-      {/* 4. Bottom Corner Ambient Glow */}
+      {/* 4. Bottom Corner Ambient Glow (desktop only) */}
       <div
-        className="absolute -bottom-32 -right-32 w-[600px] h-[600px] blur-[140px] opacity-20"
+        className="hidden md:block absolute -bottom-32 -right-32 w-[600px] h-[600px] blur-[140px] opacity-20"
         style={{
           background: 'radial-gradient(circle, #F5C518, transparent 70%)',
         }}

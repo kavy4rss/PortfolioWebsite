@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown, Download, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Suspense, lazy } from 'react';
 import Badge from '../ui/Badge';
-import profilePhoto from '../../media/Kavy/IMG_9062.webp';
+import profilePhoto320 from '../../media/Kavy/IMG_9062-320.webp';
+import profilePhoto640 from '../../media/Kavy/IMG_9062.webp';
 import resumePdf from '../../media/Resume/Resume.pdf';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 const HeroDecor = lazy(() => import('../../three/HeroDecor'));
 
@@ -54,17 +55,39 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  initial: { opacity: 0, y: 30 },
-  enter: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.83, 0, 0.17, 1] } },
+  initial: { opacity: 1, y: 0 },
+  enter: { opacity: 1, y: 0, transition: { duration: 0.35, ease: 'easeOut' } },
 };
 
 export default function Hero() {
   const roleText = useTypingCycle(roles);
+  const reducedMotion = useReducedMotion();
+  const [showDecor, setShowDecor] = useState(false);
+
+  useEffect(() => {
+    if (reducedMotion || window.innerWidth < 768) return;
+    let cancelled = false;
+    const enable = () => {
+      if (!cancelled) setShowDecor(true);
+    };
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(enable, { timeout: 1500 });
+      return () => {
+        cancelled = true;
+        window.cancelIdleCallback(id);
+      };
+    }
+    const timer = setTimeout(enable, 1200);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [reducedMotion]);
 
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden"
+      className="relative min-h-[100svh] flex items-center pt-24 pb-16 overflow-hidden"
       aria-label="Hero section"
     >
       {/* Background mesh gradient — yellow tones */}
@@ -144,10 +167,10 @@ export default function Hero() {
                 id="hero-summary"
                 className="text-base leading-relaxed text-slate-200"
               >
-                Kavya Agrawal is a full-stack software engineer and B2B SaaS architect building fast React, Next.js, Flutter, and AI apps.
+                Kavya Agrawal (Kavy Agrawal) is a software, website, mobile app, and B2B SaaS developer in Kanpur, India.
               </p>
               <p className="text-base leading-relaxed text-slate-300">
-                He builds sub-second web platforms, 99.9% uptime cloud backends, and secure payment flows for growing teams worldwide.
+                He builds fast React &amp; Next.js websites, Flutter apps, and 99.9% uptime SaaS systems for Kanpur and global teams.
               </p>
             </motion.div>
 
@@ -179,24 +202,21 @@ export default function Hero() {
           </motion.div>
 
           {/* ── Right: Photo + 3D Decor ── */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.4, ease: [0.83, 0, 0.17, 1] }}
-            className="relative flex items-center justify-center"
-          >
-            {/* 3D decor shapes (behind) */}
-            <div className="absolute inset-0">
-              <Suspense fallback={null}>
-                <HeroDecor />
-              </Suspense>
-            </div>
+          <div className="relative flex items-center justify-center">
+            {/* 3D decor shapes (desktop idle-loaded only) */}
+            {showDecor && (
+              <div className="hidden md:block absolute inset-0">
+                <Suspense fallback={null}>
+                  <HeroDecor />
+                </Suspense>
+              </div>
+            )}
 
             {/* Photo frame */}
-            <div className="relative z-10 animate-float">
+            <div className="relative z-10 md:animate-float">
               {/* Glow blob — yellow */}
               <div
-                className="absolute -inset-8 rounded-full blur-3xl opacity-25 pointer-events-none"
+                className="hidden sm:block absolute -inset-8 rounded-full blur-3xl opacity-25 pointer-events-none"
                 style={{ background: 'radial-gradient(circle, #F5C518 0%, rgba(255,255,255,0.3) 60%, transparent 100%)' }}
               />
 
@@ -214,7 +234,9 @@ export default function Hero() {
                 >
                   {/* Profile photo — LCP element */}
                   <img
-                    src={profilePhoto}
+                    src={profilePhoto320}
+                    srcSet={`${profilePhoto320} 320w, ${profilePhoto640} 640w`}
+                    sizes="(max-width: 639px) 256px, 320px"
                     alt="Kavy Agrawal — Full Stack Developer and SaaS Architect based in India"
                     className="w-full h-full object-cover object-top"
                     width="320"
@@ -227,7 +249,7 @@ export default function Hero() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* Scroll indicator */}

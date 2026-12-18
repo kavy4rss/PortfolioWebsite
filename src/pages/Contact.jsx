@@ -1,14 +1,15 @@
 import { useState, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, MapPin, Clock, Send, CheckCircle, AlertCircle } from 'lucide-react';
+import { Mail, MapPin, Clock, Phone, Send, CheckCircle, AlertCircle, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { socialLinks, contactInfo } from '../data/social';
 import Badge from '../components/ui/Badge';
 import { SITE_URL, OG_IMAGE } from '../seo.config';
-import { breadcrumbSchema, personSchema } from '../lib/schema';
+import { breadcrumbSchema, personSchema, professionalServiceSchema } from '../lib/schema';
 
 const contactSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -99,20 +100,21 @@ export default function Contact() {
   return (
     <>
       <Helmet>
-        <title>Contact Kavya Agrawal | Hire Principal Full Stack & SaaS Architect</title>
-        <meta name="description" content="Get in touch with Kavya Agrawal for B2B SaaS architecture, high-performance web applications, Flutter mobile apps, or enterprise consulting. Based in Kanpur, India — available worldwide." />
+        <title>Contact Kavya Agrawal | Hire Developer in Kanpur</title>
+        <meta name="description" content="Hire Kavya Agrawal in Kanpur for website development, Flutter mobile apps, or B2B SaaS engineering. Call +91 84670 78545 or send a project brief." />
         <link rel="canonical" href={`${SITE_URL}/contact`} />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/contact`} />
-        <meta property="og:title" content="Contact Kavya Agrawal | Hire Principal Full Stack & SaaS Architect" />
-        <meta property="og:description" content="Consult Kavya Agrawal for full-stack engineering, B2B SaaS architecture, Flutter mobile apps, or AI integrations." />
+        <meta property="og:title" content="Contact Kavya Agrawal | Hire Developer in Kanpur" />
+        <meta property="og:description" content="Hire Kavya Agrawal in Kanpur for website development, Flutter mobile apps, or B2B SaaS engineering. Call +91 84670 78545." />
         <meta property="og:image" content={OG_IMAGE} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Contact Kavya Agrawal | Hire Principal Full Stack & SaaS Architect" />
-        <meta name="twitter:description" content="Consult Kavya Agrawal for full-stack engineering, B2B SaaS architecture, Flutter mobile apps, or AI integrations." />
+        <meta name="twitter:title" content="Contact Kavya Agrawal | Hire Developer in Kanpur" />
+        <meta name="twitter:description" content="Hire Kavya Agrawal in Kanpur for website development, Flutter mobile apps, or B2B SaaS engineering." />
         <meta name="twitter:image" content={OG_IMAGE} />
         <script type="application/ld+json">{JSON.stringify(personSchema())}</script>
+        <script type="application/ld+json">{JSON.stringify(professionalServiceSchema())}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema([
           { name: 'Home', url: `${SITE_URL}/` },
           { name: 'Contact', url: `${SITE_URL}/contact` },
@@ -150,19 +152,43 @@ export default function Contact() {
                 <p className="text-sm" style={{ color: '#A0A0AA' }}>{contactInfo.availability}</p>
                 <div className="flex flex-col gap-3 mt-2">
                   <div className="flex items-center gap-3">
-                    <Mail size={15} style={{ color: '#F5C518' }} />
+                    <Phone size={15} style={{ color: '#F5C518' }} className="shrink-0" />
+                    <a href={contactInfo.phoneHref} className="text-sm font-medium text-white transition-colors hover:text-[#F5C518]">
+                      {contactInfo.phone}
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Mail size={15} style={{ color: '#F5C518' }} className="shrink-0" />
                     <a href={`mailto:${contactInfo.email}`} className="text-sm transition-colors hover:text-white" style={{ color: '#A0A0AA' }}>
                       {contactInfo.email}
                     </a>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <MapPin size={15} style={{ color: '#F5C518' }} />
+                  <div className="flex items-start gap-3">
+                    <MapPin size={15} style={{ color: '#F5C518' }} className="shrink-0 mt-0.5" />
                     <span className="text-sm" style={{ color: '#A0A0AA' }}>{contactInfo.location}</span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Clock size={15} style={{ color: '#F5C518' }} />
-                    <span className="text-sm" style={{ color: '#A0A0AA' }}>IST (UTC+5:30)</span>
+                    <Clock size={15} style={{ color: '#F5C518' }} className="shrink-0" />
+                    <span className="text-sm" style={{ color: '#A0A0AA' }}>{contactInfo.hours}</span>
                   </div>
+                </div>
+              </div>
+
+              <div className="glass-card p-5 sm:p-6 flex flex-col gap-3">
+                <h2 className="font-display font-bold text-base text-white">Kanpur &amp; Global Services</h2>
+                <p className="text-xs leading-relaxed" style={{ color: '#A0A0AA' }}>
+                  Based in Civil Lines, Kanpur, I meet local business owners in person across Kanpur Nagar and collaborate remotely with startup teams worldwide. Every engagement includes transparent milestones, clean source-code ownership, and post-launch technical support.
+                </p>
+                <div className="flex flex-col gap-2 pt-1 text-xs">
+                  <Link to="/services/website-development-kanpur" className="inline-flex items-center gap-1.5 text-[#F5C518] hover:text-white transition-colors">
+                    Website Development in Kanpur <ArrowRight size={12} />
+                  </Link>
+                  <Link to="/services/app-development-kanpur" className="inline-flex items-center gap-1.5 text-[#F5C518] hover:text-white transition-colors">
+                    Mobile App Development in Kanpur <ArrowRight size={12} />
+                  </Link>
+                  <Link to="/services/saas-development" className="inline-flex items-center gap-1.5 text-[#F5C518] hover:text-white transition-colors">
+                    Custom Software &amp; SaaS Engineering <ArrowRight size={12} />
+                  </Link>
                 </div>
               </div>
 

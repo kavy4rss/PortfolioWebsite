@@ -23,7 +23,7 @@ declare module 'next' {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://kavyagrawal.dev';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://kavyagrawal.netlify.app';
   const currentDate = new Date();
 
   // Core static public routes
@@ -33,6 +33,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: currentDate,
       changeFrequency: 'weekly',
       priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/services/website-development-kanpur`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/services/app-development-kanpur`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/services/saas-development`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.95,
     },
     {
       url: `${baseUrl}/about`,

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
@@ -13,6 +13,9 @@ const PAGE_NAMES = {
   '/contact':         'Contact',
   '/privacy-policy':  'Privacy Policy',
   '/terms-of-service':'Terms of Service',
+  '/services/website-development-kanpur': 'Website Development',
+  '/services/app-development-kanpur': 'App Development',
+  '/services/saas-development': 'SaaS Development',
 };
 
 function getPageName(pathname) {
@@ -166,33 +169,33 @@ export default function PageTransition({ children }) {
   const prefersReduced = useReducedMotion();
 
   const [overlay, setOverlay] = useState(null);   // { pageName, key }
-  const [showPage, setShowPage] = useState(true);
-  const prevPathRef = { current: location.pathname };
+  const prevPathRef = useRef(location.pathname);
+  const isRouteChange = prevPathRef.current !== location.pathname;
 
+  // Fire sweep only when navigating between routes (skip initial page load for instant LCP)
   useEffect(() => {
-    // On mount skip; only fire on subsequent navigations
-    return () => {};
-  }, []);
-
-  // Fire sweep every time the route changes
-  useEffect(() => {
+    if (prevPathRef.current === location.pathname) return;
+    prevPathRef.current = location.pathname;
     if (prefersReduced) return;
     const pageName = getPageName(location.pathname);
     setOverlay({ pageName, key: location.pathname + Date.now() });
-  }, [location.pathname]);
+  }, [location.pathname, prefersReduced]);
 
   const handleOverlayComplete = () => setOverlay(null);
 
   return (
     <>
-      {/* The actual page content — just fades normally */}
+      {/* Instant paint on initial load; fade smoothly on subsequent route changes */}
       <motion.div
         key={location.pathname}
-        initial={{ opacity: 0 }}
+        initial={isRouteChange && !prefersReduced ? { opacity: 0 } : false}
         animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.35, delay: 0.55, ease: 'easeOut' }}
-        style={{ willChange: 'opacity' }}
+        exit={prefersReduced ? { opacity: 1 } : { opacity: 0 }}
+        transition={{
+          duration: isRouteChange && !prefersReduced ? 0.35 : 0,
+          delay: isRouteChange && !prefersReduced ? 0.55 : 0,
+          ease: 'easeOut',
+        }}
       >
         {children}
       </motion.div>

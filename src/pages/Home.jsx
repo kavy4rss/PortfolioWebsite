@@ -1,12 +1,14 @@
 import { Helmet } from 'react-helmet-async';
 import Hero from '../components/sections/Hero';
 import SkillsMarquee from '../components/sections/SkillsMarquee';
+import ServicesOverview from '../components/sections/ServicesOverview';
 import FeaturedProjects from '../components/sections/FeaturedProjects';
 import FAQSection from '../components/sections/FAQSection';
 import CTASection from '../components/sections/CTASection';
 import {
   personSchema,
   organizationSchema,
+  professionalServiceSchema,
   websiteSchema,
   profilePageSchema,
   projectItemListSchema,
@@ -45,6 +47,7 @@ export default function Home() {
         {/* JSON-LD Schemas */}
         <script type="application/ld+json">{JSON.stringify(personSchema())}</script>
         <script type="application/ld+json">{JSON.stringify(organizationSchema())}</script>
+        <script type="application/ld+json">{JSON.stringify(professionalServiceSchema())}</script>
         <script type="application/ld+json">{JSON.stringify(websiteSchema())}</script>
         <script type="application/ld+json">{JSON.stringify(profilePageSchema())}</script>
         <script type="application/ld+json">{JSON.stringify(projectItemListSchema(projects))}</script>
@@ -54,6 +57,7 @@ export default function Home() {
       <main id="main-content">
         <Hero />
         <SkillsMarquee />
+        <ServicesOverview />
         <FeaturedProjects />
         <FAQSection />
         <CTASection />

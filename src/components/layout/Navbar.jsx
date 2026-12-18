@@ -556,9 +556,8 @@ export default function Navbar() {
   return (
     <>
       <motion.header
-        initial={reducedMotion ? false : { y: -80, opacity: 0 }}
+        initial={false}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: reducedMotion ? 0 : 0.6, ease: [0.83, 0, 0.17, 1] }}
         className={`fixed top-0 left-0 right-0 z-30 transition-all duration-300 ${
           scrolled ? 'glass-nav py-2.5' : 'py-4 bg-transparent'
         }`}

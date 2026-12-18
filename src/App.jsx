@@ -19,11 +19,9 @@ import NotFound from './pages/NotFound';
 import { useEffect, lazy, Suspense } from 'react';
 import { useLenis } from './hooks/useLenis';
 import BackgroundGrid from './components/ui/BackgroundGrid';
-import { preloadImages } from './utils/imagePreloader';
-import profilePhoto from './media/Kavy/IMG_9062.webp';
-import sgmicLogo from './media/Client/Sgmic.jpg';
 
 const ClientConcepts = lazy(() => import('./pages/ClientConcepts'));
+const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
 
 function AppRoutes() {
   const location = useLocation();
@@ -70,6 +68,16 @@ function AppRoutes() {
               <PageTransition>
                 <Suspense fallback={<div className="min-h-[100svh]" />}>
                   <ClientConcepts />
+                </Suspense>
+              </PageTransition>
+            }
+          />
+          <Route
+            path="/services/:slug"
+            element={
+              <PageTransition>
+                <Suspense fallback={<div className="min-h-[100svh]" />}>
+                  <ServiceDetail />
                 </Suspense>
               </PageTransition>
             }
@@ -122,11 +130,6 @@ function AppRoutes() {
 
 export default function App() {
   useLenis(); // Initialize smooth scroll
-
-  useEffect(() => {
-    // Preload key images in the background during idle time
-    preloadImages([profilePhoto, sgmicLogo]);
-  }, []);
 
   return (
     <HelmetProvider>

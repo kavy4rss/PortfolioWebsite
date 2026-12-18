@@ -1,0 +1,252 @@
+{
+  "url": "https://kavyagrawal.netlify.app/",
+  "canonical_target": "https://kavyagrawal.dev/",
+  "audit_date": "2026-12-18",
+  "summary": {
+    "health_score": 68,
+    "sxo_score_local_commercial": 42,
+    "local_seo_score": 38,
+    "business_type": "Hybrid Personal Engineering Brand & Local Software/Web/App Agency (Kanpur, India)",
+    "top_findings": [
+      "Canonical domain https://kavyagrawal.dev/ does not resolve in DNS (NXDOMAIN), causing 100% of live pages on kavyagrawal.netlify.app to canonicalize to a dead target.",
+      "Pure client-side React SPA returns identical homepage HTML on all routes to non-JS crawlers and duplicates homepage @graph schema on subpages.",
+      "Local Kanpur & commercial service intent mismatch: no dedicated service pages (/website-development-kanpur, /app-development-kanpur, /saas-development), no LocalBusiness/ProfessionalService schema, and placeholder phone (+91-9000000000) with zero tel: links or embedded map.",
+      "Meta title (>60 chars) and meta description (>160 chars) truncation across /about, /projects, /client-concepts, /clients, /contact, and /projects/*; thin main copy on /about (188 words) and /contact (83 words).",
+      "Off-page & local authority gap: zero presence on Kanpur directory/review platforms (Google Business Profile, Clutch, GoodFirms, Justdial, Sulekha, Bing Places) where current #1-#5 Kanpur competitors rank."
+    ],
+    "quick_wins": [
+      "Deploy local performance + llms.txt + .well-known 404 + Hero/FAQ/Schema updates already built in workspace to Netlify.",
+      "Fix canonical mismatch: either connect kavyagrawal.dev DNS + 301 redirect or point SITE_URL to kavyagrawal.netlify.app until custom domain is live.",
+      "Replace placeholder +91-9000000000 phone with real business phone + clickable tel: link and visible Civil Lines, Kanpur NAP in Footer and /contact.",
+      "Trim title tags to <=60 chars and meta descriptions to 120-158 chars on /about, /projects, /client-concepts, /clients, /contact, and project detail pages.",
+      "Claim and verify Google Business Profile ('Kavya Agrawal - Website & App Development', Civil Lines, Kanpur) and Bing Places."
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "weight_pct": 22,
+      "score": 58,
+      "what_works": [
+        "HTTPS served cleanly with X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Referrer-Policy, Permissions-Policy, and Content-Security-Policy (live).",
+        "robots.txt explicitly allows Googlebot, OAI-SearchBot, PerplexityBot, Claude-SearchBot, and Applebot while blocking /api/, /admin/, /dashboard/.",
+        "Clean lowercase hyphenated URLs with zero query parameters."
+      ],
+      "findings": [
+        {
+          "title": "Non-resolving canonical domain (kavyagrawal.dev NXDOMAIN)",
+          "severity": "Critical",
+          "description": "Every route on kavyagrawal.netlify.app sets canonical to https://kavyagrawal.dev/..., which fails DNS lookup. Screaming Frog flagged 16/16 URLs as Non-Indexable Canonical.",
+          "recommendation": "Connect kavyagrawal.dev DNS + enable Netlify 301 redirect immediately, or temporarily set SITE_URL to https://kavyagrawal.netlify.app."
+        },
+        {
+          "title": "Client-side SPA raw HTML identical across all sub-routes",
+          "severity": "High",
+          "description": "HTTP GET on /about, /projects, /client-concepts, /clients, and /contact returns identical 36,517-byte homepage HTML. Non-JS crawlers (GPTBot, PerplexityBot, OAI-SearchBot) never see subpage content.",
+          "recommendation": "Add build-time route prerendering (e.g., vite-react-ssg or post-build Playwright/Puppeteer static HTML snapshot for all routes in sitemap.xml)."
+        },
+        {
+          "title": "Live deployment behind local workspace fixes",
+          "severity": "High",
+          "description": "Live kavyagrawal.netlify.app still returns 200 text/html for /.well-known/agent-card.json and lacks the local Three.js deferral and llms.txt formatting fixes.",
+          "recommendation": "Deploy current workspace build to Netlify and verify /.well-known/agent-card.json returns 404."
+        },
+        {
+          "title": "Dead external project link (vectorcyb.dev NXDOMAIN)",
+          "severity": "Medium",
+          "description": "VectorCyb's liveUrl (https://vectorcyb.dev) fails DNS resolution.",
+          "recommendation": "Update to active demo URL or link to GitHub/case study until domain is live."
+        }
+      ]
+    },
+    {
+      "name": "Content Quality",
+      "weight_pct": 23,
+      "score": 68,
+      "what_works": [
+        "Homepage has 785 rendered words with clear entity definition, tech stack, 4 featured projects, and 9 structured FAQs (40-48 words each locally).",
+        "Authentic portfolio proof including SGMIC Kanpur client portal and 6 live Client Concepts."
+      ],
+      "findings": [
+        {
+          "title": "No dedicated service or Kanpur landing pages",
+          "severity": "Critical",
+          "description": "Target commercial keywords ('website developer in Kanpur', 'application developer in Kanpur', 'SaaS development', 'software development') have zero dedicated landing pages. Whitespark 2026 identifies dedicated service pages as the #1 local organic factor.",
+          "recommendation": "Build 3 substantive (800+ words each) service pages: /services/website-development-kanpur, /services/app-development-kanpur, and /services/saas-development."
+        },
+        {
+          "title": "Thin copy on /contact (83 words) and /about (188 words)",
+          "severity": "High",
+          "description": "Both pages fall below quality-gate minimums (400+ words for About, 500+ for service/contact) and miss local Kanpur context, process details, and pricing/engagement models.",
+          "recommendation": "Expand /about to 450+ words (including Kanpur base, credentials, SGMIC impact, Kavy/Kavya brand alignment) and /contact to 350+ words (service area, consultation process, response SLA, FAQ)."
+        },
+        {
+          "title": "Brand name split: Kavya Agrawal vs Kavy Agrawal",
+          "severity": "Medium",
+          "description": "Navbar/Footer show 'Kavy Agrawal' while H1/Title/Schema use 'Kavya Agrawal'.",
+          "recommendation": "Standardize primary display + schema around 'Kavya Agrawal (Kavy Agrawal)' in hero subheadline, About bio, and Footer so both exact queries rank #1."
+        }
+      ]
+    },
+    {
+      "name": "On-Page SEO",
+      "weight_pct": 20,
+      "score": 66,
+      "what_works": [
+        "Exactly 1 H1 per route across all 7 audited routes.",
+        "Homepage title (63 chars) and description (140 chars) are well-scoped locally, with logical H1->H2->H3 outline and heading IDs."
+      ],
+      "findings": [
+        {
+          "title": "Homepage Title & H1 lack Kanpur and Website/App Developer keywords",
+          "severity": "High",
+          "description": "Homepage title ('Kavya Agrawal | Principal Full Stack & B2B SaaS Architect India') omits 'Kanpur', 'Website Developer', 'Software Developer', and 'App Developer'.",
+          "recommendation": "Update Homepage title to <=60 chars targeting core + geo terms, e.g. 'Kavya Agrawal | Software, Website & SaaS Developer Kanpur' (57 chars), and reflect 'Website, App & SaaS Developer in Kanpur' in hero subheading."
+        },
+        {
+          "title": "Title (>60 chars) and Meta Description (>160 chars) truncation on 6 secondary routes",
+          "severity": "Medium",
+          "description": "Live titles exceed 60 chars on /about (68), /projects (67), /client-concepts (70), /clients (76), /contact (66). Descriptions exceed 160 chars on /about (233), /projects (176), /client-concepts (171), /clients (178), /contact (186), and /projects/vectorcyb (376).",
+          "recommendation": "Trim every route title to 50-60 chars and every meta description to 130-158 chars with unique, non-templated CTAs."
+        },
+        {
+          "title": "Weak hub-and-spoke internal linking for commercial intent",
+          "severity": "Medium",
+          "description": "Homepage and Projects link to project case studies, but lack contextual keyword-rich internal links to Kanpur service offerings and Client Concepts.",
+          "recommendation": "Link homepage 'What I Build' cards and CTAs directly to dedicated service pages and /client-concepts."
+        }
+      ]
+    },
+    {
+      "name": "Schema / Structured Data",
+      "weight_pct": 10,
+      "score": 78,
+      "what_works": [
+        "Rich Person, Organization, WebSite, ProfilePage, ItemList, CollectionPage, FAQPage, and BreadcrumbList JSON-LD with SpeakableSpecification.",
+        "Verified sameAs links across GitHub, LinkedIn, X, Instagram."
+      ],
+      "findings": [
+        {
+          "title": "Missing ProfessionalService / LocalBusiness schema for Kanpur local pack",
+          "severity": "High",
+          "description": "No ProfessionalService schema with GeoCoordinates, PostalAddress, openingHoursSpecification, areaServed (Kanpur, Uttar Pradesh, Worldwide), or OfferCatalog.",
+          "recommendation": "Add ProfessionalService JSON-LD synced with visible NAP (once real phone is set)."
+        },
+        {
+          "title": "Placeholder phone number (+91-9000000000) in schema & static HTML",
+          "severity": "High",
+          "description": "seo.config.js and index.html publish '+91-9000000000' in Organization/Person contactPoint.",
+          "recommendation": "Replace immediately with real business phone matching Google Business Profile."
+        },
+        {
+          "title": "Static index.html @graph duplicated alongside React Helmet subpage schemas",
+          "severity": "Medium",
+          "description": "Subpages like /projects/vectorcyb render both homepage @graph (including ProfilePage/FAQPage) and SoftwareApplication schemas.",
+          "recommendation": "Remove redundant static @graph during hydration or prerender route-specific JSON-LD per HTML file."
+        }
+      ]
+    },
+    {
+      "name": "Performance (CWV)",
+      "weight_pct": 10,
+      "score": 84,
+      "what_works": [
+        "Live PageSpeed Mobile already scores 100 Accessibility, 100 Best Practices, 100 SEO, and 89 Performance (LCP 1.6s, CLS 0.041).",
+        "Local workspace fixes remove blocking Loader, defer 805 KB three-vendor off mobile, remove render-blocking font CSS, and add 320w WebP hero image."
+      ],
+      "findings": [
+        {
+          "title": "Live site not yet updated with Speed Index / Three.js / Font optimizations",
+          "severity": "High",
+          "description": "Live site currently suffers 6.1s mobile Speed Index and 1,270ms render-blocking fonts until local edits are deployed.",
+          "recommendation": "Deploy local build and re-test PageSpeed Insights Mobile (target 95+)."
+        }
+      ]
+    },
+    {
+      "name": "AI Search Readiness (GEO + Agentic)",
+      "weight_pct": 10,
+      "score": 76,
+      "what_works": [
+        "All search AI crawlers (OAI-SearchBot, PerplexityBot, Claude-SearchBot, Googlebot) explicitly allowed in robots.txt.",
+        "100/100 AI View score in SAGE and structured answer-first lead copy."
+      ],
+      "findings": [
+        {
+          "title": "Off-site AI citation & entity footprint underdeveloped",
+          "severity": "High",
+          "description": "For commercial Kanpur queries, AI search engines cite local directories (GoodFirms, Clutch, Verelios, Justdial) and agency profiles. Kavya Agrawal lacks listings on Clutch, GoodFirms, Crunchbase, Bing Places, YouTube, and Reddit/Dev.to.",
+          "recommendation": "Publish profiles on Bing Places, Clutch, GoodFirms, GitHub README/pinned repos, Dev.to/Hashnode case studies, and YouTube project demos."
+        },
+        {
+          "title": "Live llms.txt & .well-known/agent-card.json awaiting deployment",
+          "severity": "Medium",
+          "description": "Live site returned 200 text/html for /.well-known/agent-card.json and older llms.txt format.",
+          "recommendation": "Deploy local netlify.toml (404 for .well-known/*) and reformatted llms.txt."
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "weight_pct": 5,
+      "score": 90,
+      "what_works": [
+        "100% alt coverage on rendered images; explicit width/height attributes prevent CLS.",
+        "Hero portrait converted to 320w/640w WebP (27.4 KB mobile) and all 6 Client Concepts thumbnails are optimized WebPs (21-52 KB)."
+      ],
+      "findings": [
+        {
+          "title": "Photography gallery & project assets in About/Clients still use large JPGs",
+          "severity": "Low",
+          "description": "src/media/Client/Sgmic.jpg (174 KB) and About photography JPGs (up to 705 KB) could be WebP.",
+          "recommendation": "Batch-convert Sgmic.jpg and About photography/graphic design assets to WebP."
+        }
+      ]
+    }
+  ],
+  "action_plan": {
+    "phases": [
+      {
+        "name": "Phase 1: Critical Unblockers (Week 1)",
+        "timeframe": "Days 1-7",
+        "items": [
+          "Fix canonical domain: connect kavyagrawal.dev DNS + 301 redirect, OR set SITE_URL to kavyagrawal.netlify.app until domain purchase/DNS is active.",
+          "Replace placeholder +91-9000000000 phone with real business phone, clickable tel: link, and visible Civil Lines, Kanpur NAP in Footer and /contact.",
+          "Deploy current performance + Agentic + schema fixes to Netlify.",
+          "Claim and verify Google Business Profile ('Kavya Agrawal - Website & App Development', Civil Lines, Kanpur) and Bing Places."
+        ]
+      },
+      {
+        "name": "Phase 2: Commercial & Local Kanpur Intent Alignment (Weeks 2-3)",
+        "timeframe": "Days 8-21",
+        "items": [
+          "Create 3 dedicated service pages (800+ words each): /services/website-development-kanpur, /services/app-development-kanpur, and /services/saas-development.",
+          "Add route-level HTML prerendering (SSG) in Vite build so every route serves unique raw HTML, title, meta, H1, and JSON-LD.",
+          "Update Homepage title/subheadline to integrate 'Software, Website, App & SaaS Developer in Kanpur' alongside 'Kavya Agrawal (Kavy Agrawal)'.",
+          "Trim all secondary route titles (<=60 chars) and meta descriptions (120-158 chars), and add ProfessionalService JSON-LD."
+        ]
+      },
+      {
+        "name": "Phase 3: Local Authority, Reviews & Entity Dominance (Month 2)",
+        "timeframe": "Days 22-60",
+        "items": [
+          "Collect 10+ genuine Google Business Profile reviews mentioning Kanpur website/app/software projects (e.g. SGMIC, local clients) at a steady cadence.",
+          "Create verified profiles on Clutch, GoodFirms, Justdial, Sulekha, IndiaMART, LinkedIn Services, and Crunchbase with identical NAP and URL.",
+          "Publish 3-4 technical case-study articles on Dev.to/Hashnode/blog (e.g. 'How I Built VectorCyb', 'WhatsApp Ordering for Kanpur Restaurants') linking back to service pages."
+        ]
+      },
+      {
+        "name": "Phase 4: Monitoring & Iteration (Ongoing)",
+        "timeframe": "Monthly",
+        "items": [
+          "Monitor Google Search Console impressions/positions for 'Kavya Agrawal', 'Kavy Agrawal', 'website developer in Kanpur', 'application developer in Kanpur', and 'SaaS developer India'.",
+          "Maintain GBP weekly updates/photos and steady review velocity; refresh case studies and sitemap lastmod when launching new client builds."
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "findings_dir": "findings/",
+    "screenshots_dir": "screenshots/"
+  }
+}

@@ -4,6 +4,7 @@ import {
   SITE_NAME,
   PERSON_NAME,
   ALTERNATE_NAME,
+  BUSINESS_NAME,
   JOB_TITLE,
   SOCIAL_PROFILES,
   EMAIL,
@@ -245,6 +246,117 @@ export function faqSchema(faqsList) {
         text: answer,
       },
     })),
+  };
+}
+
+/**
+ * ProfessionalService Schema: Local SEO entity for Kanpur website,
+ * mobile app, and custom software / SaaS development queries.
+ */
+export function professionalServiceSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': `${SITE_URL}/#localbusiness`,
+    name: BUSINESS_NAME,
+    alternateName: [PERSON_NAME, ALTERNATE_NAME, 'Kavya Agrawal Kanpur'],
+    description:
+      'Custom website development, cross-platform Flutter mobile app development, and B2B SaaS engineering in Civil Lines, Kanpur, Uttar Pradesh, India.',
+    url: SITE_URL,
+    image: OG_IMAGE,
+    logo: `${SITE_URL}/favicon.svg`,
+    telephone: PHONE,
+    email: EMAIL,
+    priceRange: '$$',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: LOCATION.street,
+      addressLocality: LOCATION.city,
+      addressRegion: LOCATION.region,
+      postalCode: LOCATION.postalCode,
+      addressCountry: LOCATION.country,
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: LOCATION.latitude,
+      longitude: LOCATION.longitude,
+    },
+    areaServed: [
+      { '@type': 'City', name: 'Kanpur' },
+      { '@type': 'State', name: 'Uttar Pradesh' },
+      { '@type': 'Country', name: 'India' },
+      { '@type': 'Place', name: 'Worldwide' },
+    ],
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        opens: '09:00',
+        closes: '20:00',
+      },
+    ],
+    founder: { '@id': `${SITE_URL}/#person` },
+    sameAs: [
+      SOCIAL_PROFILES.github,
+      SOCIAL_PROFILES.linkedin,
+      SOCIAL_PROFILES.twitter,
+      SOCIAL_PROFILES.instagram,
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Software, Website & App Development Services',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Website Development in Kanpur',
+            url: `${SITE_URL}/services/website-development-kanpur`,
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Mobile App Development in Kanpur',
+            url: `${SITE_URL}/services/app-development-kanpur`,
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Custom Software & B2B SaaS Development',
+            url: `${SITE_URL}/services/saas-development`,
+          },
+        },
+      ],
+    },
+  };
+}
+
+/**
+ * Service Schema: Individual dedicated service landing page markup.
+ */
+export function serviceSchema(service) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${SITE_URL}/services/${service.slug}#service`,
+    name: service.schemaName || service.title,
+    serviceType: service.serviceType,
+    description: service.metaDescription,
+    url: `${SITE_URL}/services/${service.slug}`,
+    provider: {
+      '@id': `${SITE_URL}/#localbusiness`,
+    },
+    areaServed: service.areaServed || ['Kanpur', 'Uttar Pradesh', 'India', 'Worldwide'],
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'INR',
+      availability: 'https://schema.org/InStock',
+      url: `${SITE_URL}/contact`,
+    },
   };
 }
 

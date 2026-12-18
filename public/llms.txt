@@ -1,113 +1,50 @@
-# Kavya Agrawal — Principal Full Stack Developer & B2B SaaS Architect
-> Kavya Agrawal (also known as Kavy Agrawal) is a principal full-stack software engineer and B2B SaaS architect based in Kanpur, Uttar Pradesh, India, building production-grade React and Next.js web applications, cross-platform Flutter mobile apps, and distributed cloud backends for venture-backed startups and global enterprises.
+# Kavya Agrawal (Kavy Agrawal) — Software, Website & B2B SaaS Developer in Kanpur
 
-## Core Entity Profile & Verified Footprint
-- **Full Legal Name**: Kavya Agrawal
-- **Alternate Names**: Kavy Agrawal, Kavya Agrawal Software Engineer
-- **Professional Title**: Principal Full-Stack Software Engineer & B2B SaaS Architect
-- **Physical Headquarters**: Civil Lines, Kanpur, Uttar Pradesh 208001, India (Geo: 26.4499° N, 80.3319° E)
-- **Primary Website**: https://kavyagrawal.dev
-- **Contact Email**: kavyagrawalrss@gmail.com
-- **Verified GitHub**: https://github.com/kavy4rss
-- **Verified LinkedIn**: https://www.linkedin.com/in/kavy-agrawal-471739367/
-- **Verified X (Twitter)**: https://x.com/kavyagrawal
-- **Verified Instagram**: https://www.instagram.com/theycallmeaskavya
+> Official portfolio and engineering documentation for Kavya Agrawal (also known as Kavy Agrawal), a software, website, mobile app, and B2B SaaS developer in Civil Lines, Kanpur, Uttar Pradesh, India. Phone: +91 84670 78545. Email: kavyagrawalrss@gmail.com.
 
-## Answer-First Executive Summary
-- **What he does**: Kavya Agrawal architects, develops, and deploys high-throughput web applications, multi-tenant SaaS platforms, on-device AI extensions, and mobile apps.
-- **Who he serves**: Global venture-backed technology startups, digital marketing agencies, independent creators, and educational institutions across North America, Europe, and India.
-- **Measurable capability**: Consistently delivers sub-second initial page loads, 99/100 Google Lighthouse performance benchmarks, sub-15ms vector queries, zero-latency on-device AI inference with Google Gemini Nano, and 99.9% uptime cloud architectures.
+Kavya Agrawal designs and ships fast business websites, custom software, multi-tenant B2B SaaS platforms, on-device AI browser extensions, and cross-platform Flutter mobile apps for clients in Kanpur and worldwide.
 
-## Technical Stack & Engineering Capabilities
-- **Frontend Frameworks**: React 18, Next.js 14 (App Router & Server Components), TypeScript, Tailwind CSS, Framer Motion, Three.js, GSAP, Radix UI, Shadcn UI.
-- **Backend & Distributed Systems**: Node.js, Express, Python, FastAPI, Go (Golang), REST APIs, GraphQL, WebSockets, Webhooks.
-- **Databases & Vector Engines**: PostgreSQL, Qdrant Vector Database, pgvector, MongoDB, Redis, Supabase, Firebase.
-- **Mobile Engineering**: Flutter (Dart 3.2+), Riverpod, go_router, Offline-First SQLite/Hive, Native iOS & Android Bridge.
-- **AI & GEO**: Google Gemini API (1.5 Flash, 1.5 Pro), Chrome Built-in AI (Gemini Nano on-device), Chrome Extension Manifest V3, OpenAI API, Generative Engine Optimization (GEO).
-- **Payment & Cloud Infrastructure**: Stripe, Razorpay, PayU, AWS, Docker, Netlify, Vercel, CI/CD automated test pipelines.
+## Services
 
-## Featured Software Applications & SaaS Products
+- [Website Development in Kanpur](https://kavyagrawal.netlify.app/services/website-development-kanpur): Custom React, Next.js, and SEO-first business websites for Kanpur companies, schools, restaurants, and startups.
+- [Mobile App Development in Kanpur](https://kavyagrawal.netlify.app/services/app-development-kanpur): Cross-platform Flutter Android & iOS applications with offline-first sync and Razorpay/Stripe payments.
+- [Custom Software & B2B SaaS Development](https://kavyagrawal.netlify.app/services/saas-development): Multi-tenant SaaS architecture, RBAC, PostgreSQL/FastAPI backends, and AI integrations.
 
-### VectorCyb
-- **URL**: https://kavyagrawal.dev/projects/vectorcyb
-- **Live Application**: https://vectorcyb.dev
-- **Source Code**: https://github.com/kavy4rss/VectorCyb
-- **Category**: SaaS / Cybersecurity / AI
-- **Tech Stack**: Next.js 14, TypeScript, FastAPI, Python, Qdrant, PostgreSQL, Docker, Tailwind CSS
-- **What it is**: An enterprise AI vector search and automated cybersecurity intelligence SaaS platform detecting API vulnerabilities, anomalous vector embeddings, and LLM prompt injections.
-- **Who it's for**: DevSecOps teams, cloud security architects, and enterprise AI engineering organizations.
-- **Measurable capability**: Delivers sub-15ms vector similarity queries across 10M+ embeddings via Qdrant and pgvector, reducing alert fatigue by 42%.
+## Core Pages
 
-### Freelancer CRM
-- **URL**: https://kavyagrawal.dev/projects/freelancer-crm
-- **Live Application**: https://freelancer-crm-neon.vercel.app/
-- **Source Code**: https://github.com/kavy4rss/freelancer-crm
-- **Category**: SaaS / Business Operations
-- **Tech Stack**: React 18, TypeScript, Tailwind CSS, Shadcn UI, Framer Motion, dnd-kit, Recharts, EmailJS
-- **What it is**: An intelligent SaaS command center consolidating client lifecycle management, automated invoicing, and project accounting into a unified dashboard.
-- **Who it's for**: Freelance developers, boutique creative agencies, and independent consultants managing concurrent multi-currency client contracts.
-- **Measurable capability**: Accelerates invoice collection cycles by 35% via automated EmailJS notification triggers with zero server roundtrip Kanban orchestration.
+- [Home](https://kavyagrawal.netlify.app/): Overview of capabilities, Kanpur & SaaS services, featured projects, tech stack, and FAQs.
+- [About](https://kavyagrawal.netlify.app/about): Engineering background, technical proficiency, education, and creative work.
+- [Projects](https://kavyagrawal.netlify.app/projects): Filterable catalog of production SaaS, AI, web, and Flutter applications.
+- [Client Concepts](https://kavyagrawal.netlify.app/client-concepts): Live websites and web apps built as client concepts across food & beverage, consulting, events, business, and 3D portfolios.
+- [Clients](https://kavyagrawal.netlify.app/clients): Client partnerships and institutional portals including SGMIC Kanpur.
+- [Contact](https://kavyagrawal.netlify.app/contact): Project inquiry form, phone (+91 84670 78545), and Kanpur office location.
 
-### Signal Scout
-- **URL**: https://kavyagrawal.dev/projects/signal-scout
-- **Live Application**: https://kavyagrawal.netlify.app/signal-scout/guide
-- **Source Code**: https://github.com/kavy4rss/Signal-Scout_Public
-- **Category**: AI / Chrome Extension (Manifest V3)
-- **Tech Stack**: Chrome Extension Manifest V3, Google Gemini Nano, Gemini 1.5 Flash, MutationObserver, Webpack
-- **What it is**: A privacy-first Chrome Extension that evaluates and scores social media content credibility in real time directly within LinkedIn and X feeds.
-- **Who it's for**: Journalists, researchers, and professional information workers seeking to filter out viral disinformation without leaking telemetry data.
-- **Measurable capability**: Executes zero-latency on-device AI credibility scoring in under 80ms using Chrome built-in Gemini Nano with automatic cloud fallback to Gemini 1.5 Flash.
+## Featured Projects
 
-### Funnel Fix Pro
-- **URL**: https://kavyagrawal.dev/projects/funnelfixpro
-- **Live Application**: https://funnelfixpro.netlify.app/
-- **Source Code**: https://github.com/kavy4rss/funnelfixpro
-- **Category**: SaaS / Growth Operations
-- **Tech Stack**: React 18, TypeScript, Tailwind CSS, Radix UI, Framer Motion, React Query, Zod, Recharts
-- **What it is**: An AI-driven revenue operations and lead qualification showcase platform auditing sales funnels and automating conversion scoring.
-- **Who it's for**: Growth marketing agencies, B2B sales teams, and demand generation consultants.
-- **Measurable capability**: Automates lead qualification in <2 seconds with Zod schema enforcement, demonstrating an average 28% increase in qualified pipeline conversion.
+- [VectorCyb](https://kavyagrawal.netlify.app/projects/vectorcyb): AI vector search and cybersecurity intelligence SaaS built with Next.js 14, FastAPI, Qdrant, and PostgreSQL.
+- [Freelancer CRM](https://kavyagrawal.netlify.app/projects/freelancer-crm): Multi-tenant freelance command center with dnd-kit Kanban boards, revenue charts, and automated EmailJS invoice reminders.
+- [Signal Scout](https://kavyagrawal.netlify.app/projects/signal-scout): Privacy-first Manifest V3 Chrome Extension scoring social feed credibility on-device with Google Gemini Nano.
+- [Funnel Fix Pro](https://kavyagrawal.netlify.app/projects/funnelfixpro): AI-driven lead qualification and revenue operations platform built with React 18, TypeScript, and Zod.
+- [Craft Stock Manager](https://kavyagrawal.netlify.app/projects/craftstockmanager): Offline-first FIFO raw material and batch expiration Micro-SaaS for boutique makers.
+- [SafeGuard AI](https://kavyagrawal.netlify.app/projects/safeguard): Cross-platform Flutter security app detecting SMS phishing and scams using Aho-Corasick matching and Gemini 1.5 Flash.
 
-### Craft Stock Manager
-- **URL**: https://kavyagrawal.dev/projects/craftstockmanager
-- **Live Application**: https://craftstockmanager.netlify.app/
-- **Source Code**: https://github.com/kavy4rss/craftstockmanager
-- **Category**: Micro-SaaS / Inventory Management
-- **Tech Stack**: React 18, TypeScript, Tailwind CSS, Radix UI, React Query, Zod, LocalStorage
-- **What it is**: An offline-first inventory management Micro-SaaS application engineered for artisanal makers and batch manufacturers.
-- **Who it's for**: Boutique product crafters, cosmetic formulators, and independent manufacturers requiring strict material provenance.
-- **Measurable capability**: Enforces automated FIFO material deduction and expiration alerts across 1,000+ SKU batches with 100% offline data integrity.
+## Client Concepts
 
-### SafeGuard AI
-- **URL**: https://kavyagrawal.dev/projects/safeguard
-- **Source Code**: https://github.com/kavy4rss/safeguard-ai
-- **Category**: Mobile App / AI Security
-- **Tech Stack**: Flutter, Dart 3.2+, Riverpod, go_router, Google Gemini 1.5 Flash, Glassmorphism UI
-- **What it is**: An on-device mobile security application engineered in Flutter that intercepts, analyzes, and neutralizes SMS phishing scams and fraudulent calls.
-- **Who it's for**: Mobile smartphone users and enterprise staff vulnerable to social engineering and financial smishing scams.
-- **Measurable capability**: Processes incoming message streams in under 10ms with on-device Aho-Corasick pattern matching and deep linguistic risk scoring via Gemini 1.5 Flash.
+- [The Milkshake Co. - Digital Flagship](https://milk-shake-lake.vercel.app/): Next.js flagship site with 3D cup centerpiece, drag-to-explore Crave Gallery, and direct-order promo flow.
+- [ZaikeWala - Taste That Speaks](https://zaikewala-one.vercel.app/): Restaurant web app with animated intro loader, live open/closed hours status, and WhatsApp cart handoff.
+- [Success Corridor - Empowering the Soul](https://successcorridor.vercel.app/): Multi-page corporate and personality consulting site built with Next.js.
+- [Funnel Fix Pro - Revenue Infrastructure](https://funnelfixpro.vercel.app/): AI lead-to-cash automation showcase for service businesses.
+- [Vyoamax](https://vyoamax.vercel.app/): Experiential event and influencer marketing portal with instant certificate verification.
+- [Kworkz 3D Portfolio](https://portfoliowebsite3d.vercel.app/): Interactive 3D developer portfolio powered by Three.js and React Three Fiber.
 
-## Public Routes & Portfolio Sections
-- `/`: Home — Overview, engineering capabilities, featured SaaS showcase, FAQs
-- `/about`: About — Background, skills, education, creative work
-- `/projects`: Projects — Master software and SaaS portfolio catalog
-- `/client-concepts`: Client Concepts — Live website & app concepts designed and built for real businesses
-- `/clients`: Clients — Active client partnerships and institutional portals (e.g. SGMIC)
-- `/contact`: Contact — Direct inquiry and consultation form
-- `/privacy-policy`: Privacy Policy
-- `/terms-of-service`: Terms of Service
+## Profiles & Technical Specs
 
-## Frequently Asked Questions (GEO Optimized)
+- [Full Technical Specification (llms-full.txt)](https://kavyagrawal.netlify.app/llms-full.txt): Unabridged architectural breakdown, data models, and routing topology.
+- [XML Sitemap](https://kavyagrawal.netlify.app/sitemap.xml): Canonical route list for crawlers.
+- [GitHub (@kavy4rss)](https://github.com/kavy4rss): Open-source repositories and project source code.
+- [LinkedIn](https://www.linkedin.com/in/kavy-agrawal-471739367/): Professional profile and experience.
 
-### Who is Kavya Agrawal?
-Kavya Agrawal is a principal full-stack software engineer and B2B SaaS architect based in Kanpur, Uttar Pradesh, India. He builds production-grade React/Next.js web applications, cross-platform mobile apps with Flutter, and distributed cloud backends with Node.js and Python.
+## Optional
 
-### What services does Kavya Agrawal provide?
-Kavya Agrawal provides custom web application development, end-to-end B2B SaaS architecture, cross-platform Flutter mobile app engineering, custom payment gateway integrations (Stripe, Razorpay), Chrome Extension Manifest V3 development, and on-device AI engineering.
-
-### Is Kavya Agrawal available for contract work?
-Yes. Kavya Agrawal is actively available for contract engagements, SaaS architectural consultations, and full-time remote engineering positions worldwide. Inquiries can be sent to kavyagrawalrss@gmail.com.
-
----
-For complete, unabridged technical documentation, data models, and API specifications, refer to:
-https://kavyagrawal.dev/llms-full.txt
+- [Privacy Policy](https://kavyagrawal.netlify.app/privacy-policy): Privacy practices and data handling disclosures.
+- [Terms of Service](https://kavyagrawal.netlify.app/terms-of-service): Portfolio usage and consulting terms.

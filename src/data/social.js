@@ -1,4 +1,4 @@
-import { Github, Linkedin, Instagram, Mail } from 'lucide-react';
+import { Github, Linkedin, Instagram, Mail, Phone } from 'lucide-react';
 
 export const socialLinks = [
   {
@@ -25,10 +25,20 @@ export const socialLinks = [
     Icon: Mail,
     color: '#F5C518',
   },
+  {
+    name: 'Phone',
+    href: 'tel:+918467078545',
+    Icon: Phone,
+    color: '#F5C518',
+  },
 ];
 
 export const contactInfo = {
   email: 'kavyagrawalrss@gmail.com',
-  location: 'Kanpur, Uttar Pradesh, India',
-  availability: 'Open to freelance & full-time opportunities',
+  phone: '+91 84670 78545',
+  phoneHref: 'tel:+918467078545',
+  location: 'Civil Lines, Kanpur, Uttar Pradesh 208001, India',
+  shortLocation: 'Kanpur, Uttar Pradesh, India',
+  hours: 'Mon–Sat · 9:00 AM – 8:00 PM IST',
+  availability: 'Open to Kanpur local projects, freelance contracts & full-time roles',
 };

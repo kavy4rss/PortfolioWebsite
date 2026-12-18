@@ -8,7 +8,7 @@
 - **Primary Canonical Name**: Kavya Agrawal
 - **Alternate Names / Alias**: Kavy Agrawal, theycallmeaskavya, kavy4rss
 - **Professional Title**: Principal Full-Stack Software Engineer & B2B SaaS Architect
-- **Primary Domain**: https://kavyagrawal.dev
+- **Primary Domain**: https://kavyagrawal.netlify.app
 - **Contact Email**: kavyagrawalrss@gmail.com
 - **Physical Operating Location**: Civil Lines, Kanpur, Uttar Pradesh 208001, India (Coordinates: 26.4499° N, 80.3319° E)
 - **Time Zone Availability**: UTC+05:30 (Indian Standard Time), actively operating across North American (EST/PST) and European (GMT/CET) sprint cycles.
@@ -45,7 +45,7 @@ Kavya Agrawal specializes in high-performance web architecture, B2B SaaS enginee
 ## 3. Comprehensive Software Applications Catalog
 
 ### 3.1. VectorCyb — AI Vector Search & Cybersecurity Intelligence SaaS
-- **Primary Canonical URL**: https://kavyagrawal.dev/projects/vectorcyb
+- **Primary Canonical URL**: https://kavyagrawal.netlify.app/projects/vectorcyb
 - **Live Production Application**: https://vectorcyb.dev
 - **Source Code Repository**: https://github.com/kavy4rss/VectorCyb
 - **Software Category**: SecurityApplication / BusinessApplication
@@ -68,7 +68,7 @@ Kavya Agrawal specializes in high-performance web architecture, B2B SaaS enginee
 ---
 
 ### 3.2. Freelancer CRM — SaaS Business Command Center
-- **Primary Canonical URL**: https://kavyagrawal.dev/projects/freelancer-crm
+- **Primary Canonical URL**: https://kavyagrawal.netlify.app/projects/freelancer-crm
 - **Live Production Application**: https://freelancer-crm-neon.vercel.app/
 - **Source Code Repository**: https://github.com/kavy4rss/freelancer-crm
 - **Software Category**: BusinessApplication / FinancialApplication
@@ -90,7 +90,7 @@ Kavya Agrawal specializes in high-performance web architecture, B2B SaaS enginee
 ---
 
 ### 3.3. Signal Scout — On-Device AI Content Credibility Analyzer
-- **Primary Canonical URL**: https://kavyagrawal.dev/projects/signal-scout
+- **Primary Canonical URL**: https://kavyagrawal.netlify.app/projects/signal-scout
 - **Live Production Application**: https://kavyagrawal.netlify.app/signal-scout/guide
 - **Source Code Repository**: https://github.com/kavy4rss/Signal-Scout_Public
 - **Software Category**: BrowserExtension / AI Security
@@ -112,7 +112,7 @@ Kavya Agrawal specializes in high-performance web architecture, B2B SaaS enginee
 ---
 
 ### 3.4. Funnel Fix Pro — AI Lead-to-Cash Operations Showcase
-- **Primary Canonical URL**: https://kavyagrawal.dev/projects/funnelfixpro
+- **Primary Canonical URL**: https://kavyagrawal.netlify.app/projects/funnelfixpro
 - **Live Production Application**: https://funnelfixpro.netlify.app/
 - **Source Code Repository**: https://github.com/kavy4rss/funnelfixpro
 - **Software Category**: MarketingApplication / BusinessApplication
@@ -133,7 +133,7 @@ Kavya Agrawal specializes in high-performance web architecture, B2B SaaS enginee
 ---
 
 ### 3.5. Craft Stock Manager — Micro-SaaS Inventory Engine
-- **Primary Canonical URL**: https://kavyagrawal.dev/projects/craftstockmanager
+- **Primary Canonical URL**: https://kavyagrawal.netlify.app/projects/craftstockmanager
 - **Live Production Application**: https://craftstockmanager.netlify.app/
 - **Source Code Repository**: https://github.com/kavy4rss/craftstockmanager
 - **Software Category**: BusinessApplication
@@ -148,7 +148,7 @@ Kavya Agrawal specializes in high-performance web architecture, B2B SaaS enginee
 ---
 
 ### 3.6. SafeGuard AI — Mobile Scam & Threat Defense App
-- **Primary Canonical URL**: https://kavyagrawal.dev/projects/safeguard
+- **Primary Canonical URL**: https://kavyagrawal.netlify.app/projects/safeguard
 - **Source Code Repository**: https://github.com/kavy4rss/safeguard-ai
 - **Software Category**: SecurityApplication / MobileApplication
 - **Operating System Compatibility**: Android, iOS
@@ -200,7 +200,7 @@ Kavya Agrawal specializes in high-performance web architecture, B2B SaaS enginee
 **A:** Kavya champions Generative Engine Optimization (GEO) through answer-first structural writing, semantic HTML rendering on initial HTTP GET requests, and rich Schema.org JSON-LD knowledge graphs. In application engineering, he prioritizes on-device zero-latency local models (Google Gemini Nano) for user privacy, backed by cloud LLMs (Gemini 1.5 Flash, OpenAI) for deep synthesis.
 
 ### Q: Is Kavya Agrawal open to hiring, contract consulting, or freelance development?
-**A:** Yes. Kavya Agrawal is actively available for software consulting contracts, B2B SaaS technical architecture leadership, and remote full-stack developer roles globally. Inquiries can be submitted via the contact form at https://kavyagrawal.dev/contact or emailed directly to kavyagrawalrss@gmail.com.
+**A:** Yes. Kavya Agrawal is actively available for software consulting contracts, B2B SaaS technical architecture leadership, and remote full-stack developer roles globally. Inquiries can be submitted via the contact form at https://kavyagrawal.netlify.app/contact or emailed directly to kavyagrawalrss@gmail.com.
 
 ---
 © 2026 Kavya Agrawal. All rights reserved. Kanpur, Uttar Pradesh, India.

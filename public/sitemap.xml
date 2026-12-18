@@ -3,100 +3,118 @@
 
   <!-- Core Static Public Routes -->
   <url>
-    <loc>https://kavyagrawal.dev/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <loc>https://kavyagrawal.netlify.app/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://kavyagrawal.dev/about</loc>
-    <lastmod>2026-11-14</lastmod>
+    <loc>https://kavyagrawal.netlify.app/services/website-development-kanpur</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://kavyagrawal.dev/projects</loc>
+    <loc>https://kavyagrawal.netlify.app/services/app-development-kanpur</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://kavyagrawal.netlify.app/services/saas-development</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://kavyagrawal.netlify.app/projects</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://kavyagrawal.dev/client-concepts</loc>
+    <loc>https://kavyagrawal.netlify.app/client-concepts</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://kavyagrawal.dev/clients</loc>
-    <lastmod>2026-11-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://kavyagrawal.dev/contact</loc>
-    <lastmod>2026-11-14</lastmod>
+    <loc>https://kavyagrawal.netlify.app/about</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kavyagrawal.dev/privacy-policy</loc>
-    <lastmod>2026-11-14</lastmod>
+    <loc>https://kavyagrawal.netlify.app/clients</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kavyagrawal.netlify.app/contact</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kavyagrawal.netlify.app/privacy-policy</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://kavyagrawal.dev/terms-of-service</loc>
-    <lastmod>2026-11-14</lastmod>
+    <loc>https://kavyagrawal.netlify.app/terms-of-service</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
 
   <!-- Project Detail Pages & SaaS Applications -->
   <url>
-    <loc>https://kavyagrawal.dev/projects/vectorcyb</loc>
-    <lastmod>2026-11-14</lastmod>
+    <loc>https://kavyagrawal.netlify.app/projects/vectorcyb</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://kavyagrawal.dev/projects/freelancer-crm</loc>
-    <lastmod>2026-11-14</lastmod>
+    <loc>https://kavyagrawal.netlify.app/projects/freelancer-crm</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://kavyagrawal.dev/projects/signal-scout</loc>
-    <lastmod>2026-11-14</lastmod>
+    <loc>https://kavyagrawal.netlify.app/projects/signal-scout</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://kavyagrawal.dev/projects/funnelfixpro</loc>
-    <lastmod>2026-11-14</lastmod>
+    <loc>https://kavyagrawal.netlify.app/projects/funnelfixpro</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://kavyagrawal.dev/projects/craftstockmanager</loc>
-    <lastmod>2026-11-14</lastmod>
+    <loc>https://kavyagrawal.netlify.app/projects/craftstockmanager</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://kavyagrawal.dev/projects/vyoamax</loc>
-    <lastmod>2026-11-14</lastmod>
+    <loc>https://kavyagrawal.netlify.app/projects/vyoamax</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://kavyagrawal.dev/projects/safeguard</loc>
-    <lastmod>2026-11-14</lastmod>
+    <loc>https://kavyagrawal.netlify.app/projects/safeguard</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://kavyagrawal.dev/projects/karma-navigator</loc>
-    <lastmod>2026-11-14</lastmod>
+    <loc>https://kavyagrawal.netlify.app/projects/karma-navigator</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>

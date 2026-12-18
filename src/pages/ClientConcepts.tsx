@@ -198,9 +198,9 @@ export default function ClientConcepts() {
     }
   }, []);
 
-  const pageTitle = 'Client Concepts — Kavya Agrawal | Business Websites & Web App Concepts';
+  const pageTitle = 'Client Concepts | Business Websites — Kavya Agrawal';
   const pageDesc =
-    'Explore 6 live websites and web applications designed and built by Kavya Agrawal for real businesses—spanning food & beverage, consulting, events, SaaS, and 3D portfolios.';
+    'Explore 6 live business websites and web apps built by Kavya Agrawal across food, consulting, events, SaaS, and 3D portfolios.';
 
   return (
     <>

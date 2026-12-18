@@ -99,18 +99,18 @@ export default function Projects() {
   return (
     <>
       <Helmet>
-        <title>Projects — Kavya Agrawal | SaaS Architecture, AI & Web Applications</title>
-        <meta name="description" content="Explore software projects and SaaS applications engineered by Kavya Agrawal: VectorCyb cybersecurity AI, Freelancer CRM, Signal Scout Chrome extension, and Flutter mobile apps." />
+        <title>Projects | Software, SaaS &amp; Web Apps — Kavya Agrawal</title>
+        <meta name="description" content="Explore production SaaS, AI, web, and Flutter apps engineered by Kavya Agrawal—including VectorCyb, Freelancer CRM, Signal Scout & SafeGuard AI." />
         <link rel="canonical" href={`${SITE_URL}/projects`} />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/projects`} />
-        <meta property="og:title" content="Projects — Kavya Agrawal | SaaS Architecture, AI & Web Applications" />
-        <meta property="og:description" content="Explore software projects and SaaS applications engineered by Kavya Agrawal: VectorCyb cybersecurity AI, Freelancer CRM, Signal Scout Chrome extension, and Flutter mobile apps." />
+        <meta property="og:title" content="Projects | Software, SaaS & Web Apps — Kavya Agrawal" />
+        <meta property="og:description" content="Explore production SaaS, AI, web, and Flutter apps engineered by Kavya Agrawal." />
         <meta property="og:image" content={OG_IMAGE} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Projects — Kavya Agrawal | SaaS Architecture, AI & Web Applications" />
-        <meta name="twitter:description" content="Explore software projects and SaaS applications engineered by Kavya Agrawal: VectorCyb cybersecurity AI, Freelancer CRM, Signal Scout Chrome extension, and Flutter mobile apps." />
+        <meta name="twitter:title" content="Projects | Software, SaaS & Web Apps — Kavya Agrawal" />
+        <meta name="twitter:description" content="Explore production SaaS, AI, web, and Flutter apps engineered by Kavya Agrawal." />
         <meta name="twitter:image" content={OG_IMAGE} />
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema([
           { name: 'Home', url: `${SITE_URL}/` },

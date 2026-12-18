@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { SITE_URL } from '../seo.config';
 
 function Section({ title, id, children }) {
   return (
@@ -16,8 +17,8 @@ export default function TermsOfService() {
     <>
       <Helmet>
         <title>Terms of Service — Kavya Agrawal</title>
-        <meta name="description" content="Terms of Service for Kavya Agrawal's portfolio website and software consulting services." />
-        <link rel="canonical" href="https://kavyagrawal.dev/terms-of-service" />
+        <meta name="description" content="Terms of Service for Kavya Agrawal's portfolio website, software engineering, and web consulting services." />
+        <link rel="canonical" href={`${SITE_URL}/terms-of-service`} />
         <meta name="robots" content="index, follow" />
       </Helmet>
 
@@ -33,7 +34,7 @@ export default function TermsOfService() {
             <p className="text-xs mb-10" style={{ color: '#6B6B7A' }}>Last updated: July 2026</p>
 
             <Section title="1. Acceptance of Terms" id="acceptance">
-              <p>By accessing kavyagrawal.dev (the "Site"), you agree to be bound by these Terms of Service. If you do not agree, please do not use this Site. These terms apply to all visitors, users, and others who access or use the Site.</p>
+              <p>By accessing kavyagrawal.netlify.app (the &ldquo;Site&rdquo;), you agree to be bound by these Terms of Service. If you do not agree, please do not use this Site. These terms apply to all visitors, users, and others who access or use the Site.</p>
             </Section>
 
             <Section title="2. Intellectual Property" id="ip">

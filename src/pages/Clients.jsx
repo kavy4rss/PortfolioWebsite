@@ -66,17 +66,17 @@ export default function Clients() {
   return (
     <>
       <Helmet>
-        <title>Clients & Partnerships — Kavya Agrawal | Web Development & SaaS Case Studies</title>
+        <title>Clients &amp; Case Studies | Kavya Agrawal Kanpur</title>
         <meta
           name="description"
-          content="Kavya Agrawal partners with enterprises, schools, and venture-backed startups to deliver high-performance web applications, including Saraswati Gyan Mandir Inter College (SGMIC)."
+          content="Client websites and school portals engineered by Kavya Agrawal in Kanpur, including Saraswati Gyan Mandir Inter College (SGMIC)."
         />
         <link rel="canonical" href={`${SITE_URL}/clients`} />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/clients`} />
-        <meta property="og:title" content="Clients & Partnerships — Kavya Agrawal" />
-        <meta property="og:description" content="Web solutions and SaaS architectures delivered for schools, businesses, and enterprises by Kavya Agrawal — Principal Full Stack Developer." />
+        <meta property="og:title" content="Clients & Case Studies | Kavya Agrawal Kanpur" />
+        <meta property="og:description" content="Client websites and school portals delivered by Kavya Agrawal in Kanpur, India." />
         <meta property="og:image" content={OG_IMAGE} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Clients & Case Studies — Kavya Agrawal" />
