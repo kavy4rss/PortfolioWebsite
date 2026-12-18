@@ -7,6 +7,7 @@ const quickLinks = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
   { label: 'Projects', to: '/projects' },
+  { label: 'Client Concepts', to: '/client-concepts' },
   { label: 'Clients', to: '/clients' },
   { label: 'Contact', to: '/contact' },
 ];

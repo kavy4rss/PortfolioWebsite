@@ -306,4 +306,38 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* ─── Utility: Hide scrollbars cleanly (mobile filter chips) ─── */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── Horizontal edge fade mask for chip scrollers ───────────── */
+.edge-fade-x {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 16px,
+    #000 calc(100% - 20px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 16px,
+    #000 calc(100% - 20px),
+    transparent 100%
+  );
+}
+@media (min-width: 768px) {
+  .edge-fade-x {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+
 

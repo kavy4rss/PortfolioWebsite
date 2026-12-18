@@ -233,6 +233,50 @@ export function faqSchema(faqsList) {
 }
 
 /**
+ * Client Concepts Schema: CollectionPage + ItemList for /client-concepts
+ */
+export function clientConceptsCollectionSchema(conceptsList = []) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${SITE_URL}/client-concepts#collection`,
+    url: `${SITE_URL}/client-concepts`,
+    name: 'Client Concepts — Kavya Agrawal',
+    description:
+      'Websites and web apps designed and built for real businesses as live portfolio concepts.',
+    isPartOf: {
+      '@id': `${SITE_URL}/#website`,
+    },
+    author: {
+      '@id': `${SITE_URL}/#person`,
+    },
+    mainEntity: {
+      '@type': 'ItemList',
+      '@id': `${SITE_URL}/client-concepts#itemlist`,
+      name: 'Client Concept Websites & Applications',
+      numberOfItems: conceptsList.length,
+      itemListElement: conceptsList.map((concept, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: concept.title,
+        url: concept.liveUrl,
+        item: {
+          '@type': 'CreativeWork',
+          name: concept.title,
+          description: concept.summary,
+          url: concept.liveUrl,
+          image: `${SITE_URL}${concept.thumbnail}`,
+          keywords: [concept.category, ...(concept.tags || [])].join(', '),
+          creator: {
+            '@id': `${SITE_URL}/#person`,
+          },
+        },
+      })),
+    },
+  };
+}
+
+/**
  * Master Graph Schema: Unifies Person, Organization, WebSite, ProfilePage,
  * ItemList of Projects, and FAQPage into a single linked Knowledge Graph.
  */

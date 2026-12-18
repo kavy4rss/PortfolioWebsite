@@ -87,6 +87,16 @@
 - **Who it's for**: Mobile smartphone users and enterprise staff vulnerable to social engineering and financial smishing scams.
 - **Measurable capability**: Processes incoming message streams in under 10ms with on-device Aho-Corasick pattern matching and deep linguistic risk scoring via Gemini 1.5 Flash.
 
+## Public Routes & Portfolio Sections
+- `/`: Home — Overview, engineering capabilities, featured SaaS showcase, FAQs
+- `/about`: About — Background, skills, education, creative work
+- `/projects`: Projects — Master software and SaaS portfolio catalog
+- `/client-concepts`: Client Concepts — Live website & app concepts designed and built for real businesses
+- `/clients`: Clients — Active client partnerships and institutional portals (e.g. SGMIC)
+- `/contact`: Contact — Direct inquiry and consultation form
+- `/privacy-policy`: Privacy Policy
+- `/terms-of-service`: Terms of Service
+
 ## Frequently Asked Questions (GEO Optimized)
 
 ### Who is Kavya Agrawal?

@@ -16,12 +16,14 @@ import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfService from './pages/TermsOfService';
 import NotFound from './pages/NotFound';
 
-import { useEffect } from 'react';
+import { useEffect, lazy, Suspense } from 'react';
 import { useLenis } from './hooks/useLenis';
 import BackgroundGrid from './components/ui/BackgroundGrid';
 import { preloadImages } from './utils/imagePreloader';
 import profilePhoto from './media/Kavy/IMG_9062.JPG';
 import sgmicLogo from './media/Client/Sgmic.jpg';
+
+const ClientConcepts = lazy(() => import('./pages/ClientConcepts'));
 
 function AppRoutes() {
   const location = useLocation();
@@ -59,6 +61,16 @@ function AppRoutes() {
             element={
               <PageTransition>
                 <ProjectDetail />
+              </PageTransition>
+            }
+          />
+          <Route
+            path="/client-concepts"
+            element={
+              <PageTransition>
+                <Suspense fallback={<div className="min-h-[100svh]" />}>
+                  <ClientConcepts />
+                </Suspense>
               </PageTransition>
             }
           />

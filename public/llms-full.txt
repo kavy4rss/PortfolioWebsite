@@ -168,6 +168,7 @@ Kavya Agrawal specializes in high-performance web architecture, B2B SaaS enginee
 - `/about`: Detailed professional background, technical proficiency, education, creative disciplines, and philosophy.
 - `/projects`: Master catalog of all software applications and open-source projects with categorical filters (All, Web, App, SaaS, AI).
 - `/projects/:slug`: Deep-dive architectural case study for each project including technical stack, problem statement, solution design, and source repository links.
+- `/client-concepts`: Curated showcase of live website and web app concepts designed and built for real businesses (The Milkshake Co., ZaikeWala, Success Corridor, Funnel Fix Pro, Vyoamax, and Kworkz 3D Portfolio) with category filtering and interactive previews.
 - `/clients`: Case study directory documenting corporate partnerships and educational institution portals (e.g. SGMIC).
 - `/contact`: Interactive validated project inquiry and consultation form with direct contact channels.
 - `/privacy-policy`: User privacy declaration, cookie disclosures, and data protection practices.

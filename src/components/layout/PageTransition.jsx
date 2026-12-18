@@ -8,6 +8,7 @@ const PAGE_NAMES = {
   '/':                'Home',
   '/about':           'About',
   '/projects':        'Projects',
+  '/client-concepts': 'Client Concepts',
   '/clients':         'Clients',
   '/contact':         'Contact',
   '/privacy-policy':  'Privacy Policy',
