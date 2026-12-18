@@ -138,14 +138,18 @@ export default function Hero() {
               </span>
             </motion.div>
 
-            {/* Answer-First Entity Statement: What it is + Who it's for + Measurable capability */}
-            <motion.p
-              id="hero-summary"
-              variants={itemVariants}
-              className="text-base leading-relaxed max-w-xl text-slate-300"
-            >
-              Kavya Agrawal is a principal full-stack software engineer and B2B SaaS architect building high-throughput React/Next.js platforms, cross-platform Flutter apps, and AI vector intelligence systems. Delivering sub-second hydration, 99.9% uptime architectures, and secure payment integrations for scaling enterprises worldwide.
-            </motion.p>
+            {/* Answer-First Entity Statement: Concise lead + measurable capability */}
+            <motion.div variants={itemVariants} className="flex flex-col gap-3 max-w-xl">
+              <p
+                id="hero-summary"
+                className="text-base leading-relaxed text-slate-200"
+              >
+                Kavya Agrawal is a full-stack software engineer and B2B SaaS architect building fast React, Next.js, Flutter, and AI apps.
+              </p>
+              <p className="text-base leading-relaxed text-slate-300">
+                He builds sub-second web platforms, 99.9% uptime cloud backends, and secure payment flows for growing teams worldwide.
+              </p>
+            </motion.div>
 
             {/* CTAs */}
             <motion.div variants={itemVariants} className="flex flex-col sm:flex-row flex-wrap gap-3.5 pt-2">
