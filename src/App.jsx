@@ -20,7 +20,7 @@ import { useEffect, lazy, Suspense } from 'react';
 import { useLenis } from './hooks/useLenis';
 import BackgroundGrid from './components/ui/BackgroundGrid';
 import { preloadImages } from './utils/imagePreloader';
-import profilePhoto from './media/Kavy/IMG_9062.JPG';
+import profilePhoto from './media/Kavy/IMG_9062.webp';
 import sgmicLogo from './media/Client/Sgmic.jpg';
 
 const ClientConcepts = lazy(() => import('./pages/ClientConcepts'));

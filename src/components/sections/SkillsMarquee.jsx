@@ -47,7 +47,7 @@ export default function SkillsMarquee() {
           <p className="text-xs font-semibold tracking-[0.2em] uppercase mb-3" style={{ color: '#F5C518' }}>
             Tech Stack
           </p>
-          <h2 className="font-display font-bold" style={{ fontSize: 'clamp(1.8rem, 4vw, 2.8rem)' }}>
+          <h2 id="tech-stack-heading" className="font-display font-bold" style={{ fontSize: 'clamp(1.8rem, 4vw, 2.8rem)' }}>
             Tools &amp; Technologies
           </h2>
           <p className="mt-3 text-sm max-w-lg mx-auto" style={{ color: '#A0A0AA' }}>

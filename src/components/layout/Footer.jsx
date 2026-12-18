@@ -90,7 +90,7 @@ export default function Footer() {
 
           {/* Quick links */}
           <div>
-            <h4 className="font-display text-sm font-semibold text-white mb-4 tracking-wide uppercase">Navigation</h4>
+            <h3 id="footer-nav-heading" className="font-display text-sm font-semibold text-white mb-4 tracking-wide uppercase">Navigation</h3>
             <ul className="flex flex-col gap-2">
               {quickLinks.map((l) => (
                 <li key={l.to}>
@@ -108,7 +108,7 @@ export default function Footer() {
 
           {/* Utility links */}
           <div>
-            <h4 className="font-display text-sm font-semibold text-white mb-4 tracking-wide uppercase">Legal</h4>
+            <h3 id="footer-legal-heading" className="font-display text-sm font-semibold text-white mb-4 tracking-wide uppercase">Legal</h3>
             <ul className="flex flex-col gap-2">
               {utilLinks.map((l) => (
                 <li key={l.to}>
@@ -140,7 +140,8 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-12 pt-8 border-t" style={{ borderColor: 'rgba(255,255,255,0.05)' }}>
           <p className="text-xs" style={{ color: '#6B6B7A' }}>
-            © {year} Kavy Agrawal. All rights reserved.
+            © {year} Kavy Agrawal. All rights reserved. · Updated{' '}
+            <time dateTime="2026-12-18">Dec 2026</time>
           </p>
           <p className="text-xs" style={{ color: '#6B6B7A' }}>
             Designed &amp; Developed by{' '}

@@ -66,6 +66,8 @@ export function organizationSchema() {
     '@id': `${SITE_URL}/#organization`,
     name: `${PERSON_NAME} Software Engineering`,
     alternateName: ['Kavya Agrawal SaaS Architecture', 'VectorCyb Labs'],
+    description:
+      'Software engineering and B2B SaaS architecture practice founded by Kavya Agrawal, building production React, Next.js, Flutter, and AI systems.',
     url: SITE_URL,
     logo: `${SITE_URL}/favicon.svg`,
     image: OG_IMAGE,
@@ -113,6 +115,10 @@ export function websiteSchema() {
     publisher: {
       '@id': `${SITE_URL}/#organization`,
     },
+    potentialAction: {
+      '@type': 'ReadAction',
+      target: `${SITE_URL}/projects`,
+    },
     inLanguage: 'en-IN',
   };
 }
@@ -128,6 +134,14 @@ export function profilePageSchema() {
     '@id': `${SITE_URL}/#profilepage`,
     url: SITE_URL,
     name: `${PERSON_NAME} — Developer Portfolio & SaaS Architecture`,
+    description:
+      'Official portfolio of Kavya Agrawal showcasing B2B SaaS platforms, full-stack web apps, Flutter mobile apps, and AI engineering work.',
+    dateCreated: '2024-01-15',
+    dateModified: '2026-12-18',
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['h1', '#hero-summary', '#faq-heading'],
+    },
     about: {
       '@id': `${SITE_URL}/#person`,
     },
@@ -156,6 +170,7 @@ export function softwareApplicationSchema(project) {
     applicationCategory: project.applicationCategory || 'BusinessApplication',
     operatingSystem: project.operatingSystem || 'Web Browser, Windows, macOS, Linux',
     url: projectUrl,
+    screenshot: project.screenshot || OG_IMAGE,
     offers: {
       '@type': 'Offer',
       price: project.offers?.price || '0',
@@ -186,6 +201,7 @@ export function projectItemListSchema(projectsList) {
     '@id': `${SITE_URL}/#project-list`,
     name: 'Software Engineering & SaaS Projects Portfolio',
     description: `Curated collection of SaaS products, web platforms, and mobile applications engineered by ${PERSON_NAME}.`,
+    itemListOrder: 'https://schema.org/ItemListOrderAscending',
     numberOfItems: projectsList.length,
     itemListElement: projectsList.map((project, index) => ({
       '@type': 'ListItem',

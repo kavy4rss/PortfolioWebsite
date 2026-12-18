@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ChevronDown, HelpCircle } from 'lucide-react';
 import { faqs } from '../../data/faqs';
 
@@ -48,47 +48,48 @@ export default function FAQSection() {
                   background: isOpen ? 'rgba(245,197,24,0.03)' : 'rgba(255,255,255,0.02)',
                 }}
               >
-                <button
-                  type="button"
-                  onClick={() => toggle(idx)}
-                  className="w-full flex items-center justify-between p-5 sm:p-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 rounded-2xl"
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-answer-${idx}`}
-                  id={`faq-question-${idx}`}
-                >
-                  <span className="font-display font-semibold text-base sm:text-lg text-white pr-4">
-                    {faq.question}
-                  </span>
-                  <motion.div
-                    animate={{ rotate: isOpen ? 180 : 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="shrink-0 rounded-full p-1.5"
-                    style={{
-                      background: isOpen ? 'rgba(245,197,24,0.2)' : 'rgba(255,255,255,0.05)',
-                      color: isOpen ? '#F5C518' : '#A0A0AA',
-                    }}
+                <h3 id={`faq-heading-${idx}`} className="m-0">
+                  <button
+                    type="button"
+                    onClick={() => toggle(idx)}
+                    className="w-full flex items-center justify-between p-5 sm:p-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 rounded-2xl"
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-answer-${idx}`}
+                    id={`faq-question-${idx}`}
                   >
-                    <ChevronDown size={18} />
-                  </motion.div>
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
+                    <span className="font-display font-semibold text-base sm:text-lg text-white pr-4">
+                      {faq.question}
+                    </span>
                     <motion.div
-                      id={`faq-answer-${idx}`}
-                      role="region"
-                      aria-labelledby={`faq-question-${idx}`}
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.3, ease: 'easeInOut' }}
+                      animate={{ rotate: isOpen ? 180 : 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="shrink-0 rounded-full p-1.5"
+                      style={{
+                        background: isOpen ? 'rgba(245,197,24,0.2)' : 'rgba(255,255,255,0.05)',
+                        color: isOpen ? '#F5C518' : '#A0A0AA',
+                      }}
                     >
-                      <div className="px-5 sm:px-6 pb-6 pt-1 text-sm leading-relaxed" style={{ color: '#A0A0AA' }}>
-                        <p>{faq.answer}</p>
-                      </div>
+                      <ChevronDown size={18} />
                     </motion.div>
-                  )}
-                </AnimatePresence>
+                  </button>
+                </h3>
+
+                <motion.div
+                  id={`faq-answer-${idx}`}
+                  role="region"
+                  aria-labelledby={`faq-question-${idx}`}
+                  initial={false}
+                  animate={{
+                    opacity: isOpen ? 1 : 0,
+                    height: isOpen ? 'auto' : 0,
+                  }}
+                  transition={{ duration: 0.28, ease: 'easeInOut' }}
+                  className="overflow-hidden"
+                >
+                  <div className="px-5 sm:px-6 pb-6 pt-1 text-sm leading-relaxed" style={{ color: '#A0A0AA' }}>
+                    <p>{faq.answer}</p>
+                  </div>
+                </motion.div>
               </div>
             );
           })}

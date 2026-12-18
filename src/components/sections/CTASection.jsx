@@ -33,6 +33,7 @@ export default function CTASection() {
           </p>
 
           <h2
+            id="cta-heading"
             className="font-display font-bold"
             style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)' }}
           >

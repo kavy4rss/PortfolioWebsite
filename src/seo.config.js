@@ -40,9 +40,7 @@ export const OG_IMAGE_ALT = `${PERSON_NAME} — ${JOB_TITLE} based in Kanpur, In
 // ── Default Meta ──────────────────────────────────────────────────
 export const DEFAULT_TITLE = `${PERSON_NAME} | Principal Full Stack & B2B SaaS Architect India`;
 export const DEFAULT_DESCRIPTION =
-  'Kavya Agrawal is a principal full-stack developer and B2B SaaS architect based in Kanpur, Uttar Pradesh, India. ' +
-  'He builds production-grade React/Next.js web applications, Flutter mobile apps, and distributed SaaS systems ' +
-  'with Node.js, Python, PostgreSQL, and custom payment gateway integrations.';
+  'Kavya Agrawal is a principal full-stack developer and B2B SaaS architect in Kanpur, India building React, Next.js, Flutter, and AI web apps.';
 
 // ── Staging URL ───────────────────────────────────────────────────
 export const NETLIFY_URL = 'https://kavyagrawal.netlify.app';

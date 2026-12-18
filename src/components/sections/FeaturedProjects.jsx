@@ -35,7 +35,7 @@ function ProjectCard({ project, index }) {
 
         {/* Title */}
         <div>
-          <h3 className="font-display font-bold text-lg text-white mb-1">{project.title}</h3>
+          <h3 id={`project-${project.slug}-heading`} className="font-display font-bold text-lg text-white mb-1">{project.title}</h3>
           <p className="text-sm leading-relaxed" style={{ color: '#A0A0AA' }}>{project.tagline}</p>
         </div>
 
@@ -98,7 +98,7 @@ export default function FeaturedProjects() {
         >
           <div>
             <p className="text-xs font-semibold tracking-[0.2em] uppercase mb-3" style={{ color: '#F5C518' }}>Portfolio</p>
-            <h2 className="font-display font-bold" style={{ fontSize: 'clamp(1.8rem, 4vw, 2.8rem)' }}>
+            <h2 id="featured-projects-heading" className="font-display font-bold" style={{ fontSize: 'clamp(1.8rem, 4vw, 2.8rem)' }}>
               Featured Projects
             </h2>
             <p className="mt-3 text-sm max-w-md" style={{ color: '#A0A0AA' }}>

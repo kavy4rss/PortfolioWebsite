@@ -4,7 +4,7 @@ import { ArrowDown, Download, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Suspense, lazy } from 'react';
 import Badge from '../ui/Badge';
-import profilePhoto from '../../media/Kavy/IMG_9062.JPG';
+import profilePhoto from '../../media/Kavy/IMG_9062.webp';
 import resumePdf from '../../media/Resume/Resume.pdf';
 
 const HeroDecor = lazy(() => import('../../three/HeroDecor'));
@@ -107,15 +107,16 @@ export default function Hero() {
             </motion.div>
 
             {/* Greeting */}
-            <motion.p
+            <motion.span
               variants={itemVariants}
-              className="text-lg font-body text-slate-300"
+              className="block text-lg font-body text-slate-300"
             >
-              Hi, I'm 👋
-            </motion.p>
+              Hi, I&apos;m 👋
+            </motion.span>
 
             {/* Name — yellow to white gradient */}
             <motion.h1
+              id="hero-heading"
               variants={itemVariants}
               className="font-display font-bold leading-none text-yellow-400 bg-gradient-to-r from-yellow-400 via-amber-200 to-white bg-clip-text text-transparent"
               style={{ fontSize: 'clamp(2.5rem, 7vw, 5.5rem)' }}
@@ -139,10 +140,11 @@ export default function Hero() {
 
             {/* Answer-First Entity Statement: What it is + Who it's for + Measurable capability */}
             <motion.p
+              id="hero-summary"
               variants={itemVariants}
               className="text-base leading-relaxed max-w-xl text-slate-300"
             >
-              Principal software engineer and B2B SaaS architect building high-throughput React/Next.js platforms, cross-platform Flutter apps, and AI vector intelligence systems. Delivering sub-second hydration, 99.9% uptime architectures, and secure payment integrations for scaling enterprises worldwide.
+              Kavya Agrawal is a principal full-stack software engineer and B2B SaaS architect building high-throughput React/Next.js platforms, cross-platform Flutter apps, and AI vector intelligence systems. Delivering sub-second hydration, 99.9% uptime architectures, and secure payment integrations for scaling enterprises worldwide.
             </motion.p>
 
             {/* CTAs */}
@@ -213,8 +215,9 @@ export default function Hero() {
                     className="w-full h-full object-cover object-top"
                     width="320"
                     height="320"
-                    fetchpriority="high"
+                    fetchPriority="high"
                     loading="eager"
+                    decoding="async"
                     draggable={false}
                   />
                 </div>
