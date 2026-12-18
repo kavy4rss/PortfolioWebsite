@@ -34,7 +34,7 @@ export default function PrivacyPolicy() {
             <p className="text-xs mb-10" style={{ color: '#6B6B7A' }}>Last updated: July 2026</p>
 
             <Section title="1. Introduction" id="intro">
-              <p>Welcome to kavyagrawal.netlify.app (the &ldquo;Site&rdquo;), operated by Kavya Agrawal (Kavy Agrawal) (&ldquo;I&rdquo;, &ldquo;me&rdquo;, or &ldquo;my&rdquo;). This Privacy Policy explains how I collect, use, and protect your personal information when you visit my portfolio website or contact me through the contact form. I take your privacy seriously and am committed to handling your data responsibly.</p>
+              <p>Welcome to kavyagrawal.netlify.app (the &ldquo;Site&rdquo;), operated by Kavya Agrawal (&ldquo;I&rdquo;, &ldquo;me&rdquo;, or &ldquo;my&rdquo;). This Privacy Policy explains how I collect, use, and protect your personal information when you visit my portfolio website or contact me through the contact form. I take your privacy seriously and am committed to handling your data responsibly.</p>
             </Section>
 
             <Section title="2. Information I Collect" id="info-collected">

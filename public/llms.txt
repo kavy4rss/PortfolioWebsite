@@ -1,6 +1,6 @@
-# Kavya Agrawal (Kavy Agrawal) — Software, Website & B2B SaaS Developer in Kanpur
+# Kavya Agrawal — Software, Website & B2B SaaS Developer in Kanpur
 
-> Official portfolio and engineering documentation for Kavya Agrawal (also known as Kavy Agrawal), a software, website, mobile app, and B2B SaaS developer in Civil Lines, Kanpur, Uttar Pradesh, India. Phone: +91 84670 78545. Email: kavyagrawalrss@gmail.com.
+> Official portfolio and engineering documentation for Kavya Agrawal, a software, website, mobile app, and B2B SaaS developer in Kanpur, Uttar Pradesh, India. Phone: +91 84670 78545. Email: kavyagrawalrss@gmail.com.
 
 Kavya Agrawal designs and ships fast business websites, custom software, multi-tenant B2B SaaS platforms, on-device AI browser extensions, and cross-platform Flutter mobile apps for clients in Kanpur and worldwide.
 

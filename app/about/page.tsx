@@ -41,7 +41,7 @@ export default function AboutPage() {
 
           <div className="space-y-6 text-gray-300 text-lg leading-relaxed mb-12">
             <p>
-              <strong>What he is:</strong> Kavya Agrawal is a principal full-stack software engineer and B2B SaaS architect headquartered in Civil Lines, Kanpur, Uttar Pradesh, India. He builds scalable digital products combining modern web frameworks (React 18, Next.js 14 App Router), cross-platform mobile engineering (Flutter &amp; Dart), and cloud infrastructure (Node.js, Python, PostgreSQL, Qdrant).
+              <strong>What he is:</strong> Kavya Agrawal is a principal full-stack software engineer and B2B SaaS architect headquartered in Kanpur, Uttar Pradesh, India. He builds scalable digital products combining modern web frameworks (React 18, Next.js 14 App Router), cross-platform mobile engineering (Flutter &amp; Dart), and cloud infrastructure (Node.js, Python, PostgreSQL, Qdrant).
             </p>
             <p>
               <strong>Engineering philosophy:</strong> Software must be fast, resilient, and intuitive. From architecting sub-15ms vector anomaly search engines to zero-latency on-device AI Chrome extensions (Gemini Nano), Kavya ensures systems scale effortlessly under enterprise workloads.
@@ -74,7 +74,7 @@ export default function AboutPage() {
         <section aria-label="Verified Credentials" className="border-t border-white/10 pt-12">
           <h2 className="text-2xl font-bold mb-6 text-white">Location &amp; Global Availability</h2>
           <p className="text-gray-300 leading-relaxed mb-6">
-            Operating from Civil Lines, Kanpur, Uttar Pradesh, India, Kavya works with clients globally across US, UK, and European time zones.
+            Operating from Kanpur, Uttar Pradesh, India, Kavya works with clients globally across US, UK, and European time zones.
           </p>
           <div className="flex flex-wrap gap-4 text-sm font-semibold">
             <Link href="/projects" className="px-6 py-3 rounded-lg bg-[#F5C518] text-black">Explore Projects</Link>

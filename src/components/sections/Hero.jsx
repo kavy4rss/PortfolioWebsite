@@ -167,7 +167,7 @@ export default function Hero() {
                 id="hero-summary"
                 className="text-base leading-relaxed text-slate-200"
               >
-                Kavya Agrawal (Kavy Agrawal) is a software, website, mobile app, and B2B SaaS developer in Kanpur, India.
+                Kavya Agrawal is a software, website, mobile app, and B2B SaaS developer in Kanpur, India.
               </p>
               <p className="text-base leading-relaxed text-slate-300">
                 He builds fast React &amp; Next.js websites, Flutter apps, and 99.9% uptime SaaS systems for Kanpur and global teams.
@@ -192,7 +192,7 @@ export default function Hero() {
                 rel="noopener noreferrer"
                 id="hero-download-resume"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-pill font-semibold text-sm border border-yellow-400/40 text-slate-300 hover:text-white hover:border-yellow-400 bg-transparent transition-all duration-200 hover:scale-105 w-full sm:w-auto"
-                aria-label="Download Kavy Agrawal Resume PDF"
+                aria-label="Download Kavya Agrawal Resume PDF"
                 title="Download Resume PDF"
               >
                 <Download size={15} />
@@ -237,7 +237,7 @@ export default function Hero() {
                     src={profilePhoto320}
                     srcSet={`${profilePhoto320} 320w, ${profilePhoto640} 640w`}
                     sizes="(max-width: 639px) 256px, 320px"
-                    alt="Kavy Agrawal — Full Stack Developer and SaaS Architect based in India"
+                    alt="Kavya Agrawal — Full Stack Developer and SaaS Architect based in India"
                     className="w-full h-full object-cover object-top"
                     width="320"
                     height="320"

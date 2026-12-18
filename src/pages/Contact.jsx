@@ -177,7 +177,7 @@ export default function Contact() {
               <div className="glass-card p-5 sm:p-6 flex flex-col gap-3">
                 <h2 className="font-display font-bold text-base text-white">Kanpur &amp; Global Services</h2>
                 <p className="text-xs leading-relaxed" style={{ color: '#A0A0AA' }}>
-                  Based in Civil Lines, Kanpur, I meet local business owners in person across Kanpur Nagar and collaborate remotely with startup teams worldwide. Every engagement includes transparent milestones, clean source-code ownership, and post-launch technical support.
+                  Based in Kanpur, Uttar Pradesh, I meet local business owners in person across Kanpur Nagar and collaborate remotely with startup teams worldwide. Every engagement includes transparent milestones, clean source-code ownership, and post-launch technical support.
                 </p>
                 <div className="flex flex-col gap-2 pt-1 text-xs">
                   <Link to="/services/website-development-kanpur" className="inline-flex items-center gap-1.5 text-[#F5C518] hover:text-white transition-colors">
@@ -224,7 +224,7 @@ export default function Contact() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <InputField label="Your Name" id="contact-name" error={errors.name?.message}>
-                    <input id="contact-name" type="text" placeholder="Kavy Agrawal" autoComplete="name" className={inputClass} style={inputStyle} {...register('name')} />
+                    <input id="contact-name" type="text" placeholder="Kavya Agrawal" autoComplete="name" className={inputClass} style={inputStyle} {...register('name')} />
                   </InputField>
                   <InputField label="Email Address" id="contact-email" error={errors.email?.message}>
                     <input id="contact-email" type="email" placeholder="hello@example.com" autoComplete="email" className={inputClass} style={inputStyle} {...register('email')} />

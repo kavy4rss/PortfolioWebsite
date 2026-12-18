@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     'Kavya Agrawal is a principal full-stack developer and B2B SaaS architect based in Kanpur, Uttar Pradesh, India. He builds production-grade React/Next.js web apps, Flutter mobile apps, and distributed SaaS systems with Node.js, Python, and PostgreSQL.',
   keywords: [
     'Kavya Agrawal',
-    'Kavy Agrawal',
+    'Kavya Agrawal',
     'Principal Full Stack Developer',
     'B2B SaaS Architect Kanpur',
     'VectorCyb developer',

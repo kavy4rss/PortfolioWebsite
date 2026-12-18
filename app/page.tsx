@@ -42,7 +42,7 @@ export default function HomePage() {
         {/* ── HERO SECTION: Single H1 with Answer-First Entity Definition ── */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-20 flex flex-col items-start gap-6" aria-label="Hero Overview">
           <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full bg-[#F5C518]/10 text-[#F5C518] border border-[#F5C518]/20">
-            Civil Lines, Kanpur &amp; Global SaaS Architecture
+            Kanpur, Uttar Pradesh &amp; Global SaaS Architecture
           </span>
 
           <h1 className="font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.1]">
@@ -51,7 +51,7 @@ export default function HomePage() {
 
           <div className="flex flex-col gap-3 text-lg sm:text-xl text-gray-300 max-w-4xl leading-relaxed">
             <p>
-              <strong className="text-white">What it is:</strong> Kavya Agrawal is a principal full-stack software engineer and B2B SaaS architect based in Civil Lines, Kanpur, Uttar Pradesh, India. He builds production-grade React and Next.js web platforms, cross-platform Flutter mobile applications, and distributed cloud backends with Node.js, Python, and PostgreSQL.
+              <strong className="text-white">What it is:</strong> Kavya Agrawal is a principal full-stack software engineer and B2B SaaS architect based in Kanpur, Uttar Pradesh, India. He builds production-grade React and Next.js web platforms, cross-platform Flutter mobile applications, and distributed cloud backends with Node.js, Python, and PostgreSQL.
             </p>
             <p>
               <strong className="text-white">Who it's for:</strong> Built for venture-backed startup founders, digital marketing agencies, and scaling enterprise engineering teams requiring robust digital infrastructure.
@@ -194,7 +194,7 @@ export default function HomePage() {
                 Who is Kavya Agrawal?
               </summary>
               <p className="mt-3 text-sm text-gray-400 leading-relaxed">
-                Kavya Agrawal (also known as Kavy Agrawal) is a principal full-stack software engineer and B2B SaaS architect based in Kanpur, Uttar Pradesh, India. He builds production-grade React and Next.js web platforms, cross-platform mobile apps with Flutter, and distributed cloud backends with Node.js, Python, and PostgreSQL for global clients.
+                Kavya Agrawal is a principal full-stack software engineer and B2B SaaS architect based in Kanpur, Uttar Pradesh, India. He builds production-grade React and Next.js web platforms, cross-platform mobile apps with Flutter, and distributed cloud backends with Node.js, Python, and PostgreSQL for global clients.
               </p>
             </details>
 
@@ -235,7 +235,7 @@ export default function HomePage() {
                 Empowering the Kanpur Tech Ecosystem &amp; Global Software Standards
               </h2>
               <p className="text-gray-300 leading-relaxed">
-                As a principal full-stack software engineer based in Civil Lines, Kanpur, Uttar Pradesh, Kavya Agrawal specializes in bridging the gap between local enterprise growth and silicon-valley grade tech architecture.
+                As a principal full-stack software engineer based in Kanpur, Uttar Pradesh, Kavya Agrawal specializes in bridging the gap between local enterprise growth and silicon-valley grade tech architecture.
               </p>
               <div className="flex items-center gap-4 pt-2">
                 <Link href="/about" className="text-[#F5C518] text-sm font-semibold hover:underline">Read Complete Bio &amp; Tech Stack →</Link>
@@ -258,7 +258,7 @@ export default function HomePage() {
 
       <footer className="border-t border-white/10 py-12 relative z-10 bg-[#07080B]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
-          <p>© {new Date().getFullYear()} Kavya Agrawal. All rights reserved. Civil Lines, Kanpur, Uttar Pradesh, India.</p>
+          <p>© {new Date().getFullYear()} Kavya Agrawal. All rights reserved. Kanpur, Uttar Pradesh, India.</p>
           <div className="flex items-center gap-6">
             <Link href="/sitemap.xml" className="hover:text-white transition">XML Sitemap</Link>
             <Link href="/llms.txt" className="hover:text-white transition">llms.txt</Link>

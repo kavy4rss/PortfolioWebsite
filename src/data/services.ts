@@ -51,12 +51,12 @@ export const services: ServiceItem[] = [
     h1: 'Custom Website Development in Kanpur',
     metaTitle: 'Website Developer in Kanpur | Kavya Agrawal',
     metaDescription:
-      'Hire Kavya Agrawal (Kavy Agrawal), a website developer in Kanpur building fast React, Next.js & SEO-ready business websites. Call +91 84670 78545.',
+      'Hire Kavya Agrawal, a website developer in Kanpur building fast React, Next.js & SEO-ready business websites. Call +91 84670 78545.',
     schemaName: 'Website Development in Kanpur — Kavya Agrawal',
     serviceType: 'Website Development',
     areaServed: ['Kanpur', 'Kanpur Nagar', 'Lucknow', 'Uttar Pradesh', 'India'],
     leadSummary:
-      'Kavya Agrawal (Kavy Agrawal) designs and develops fast, mobile-first business websites in Civil Lines, Kanpur using React, Next.js, and modern technical SEO so local companies rank higher and convert visitors into phone calls and WhatsApp inquiries.',
+      'Kavya Agrawal designs and develops fast, mobile-first business websites in Kanpur, Uttar Pradesh using React, Next.js, and modern technical SEO so local companies rank higher and convert visitors into phone calls and WhatsApp inquiries.',
     overviewParagraphs: [
       'Most business websites in Kanpur rely on bloated page builders that take five seconds to open on 4G mobile networks, bury contact numbers, and fail basic Google Search Console checks. I engineer every website from clean TypeScript, React, Next.js, or lightweight static HTML/Tailwind CSS so your pages load in under 1.5 seconds, pass Core Web Vitals on mobile, and turn local searches into real inquiries.',
       'From educational institutions like Saraswati Gyan Mandir Inter College (SGMIC) in Azad Nagar to local food brands like ZaikeWala in Kalyanpur and The Milkshake Co. in Swaroop Nagar, every project is built around what Kanpur customers actually do on their phones: check hours, browse offerings, verify credibility, and tap to call or message on WhatsApp immediately.',
@@ -175,12 +175,12 @@ export const services: ServiceItem[] = [
     h1: 'Mobile & Web Application Development in Kanpur',
     metaTitle: 'Application Developer in Kanpur | Kavya Agrawal',
     metaDescription:
-      'Hire Kavya Agrawal (Kavy Agrawal), an application developer in Kanpur building Flutter Android/iOS apps, offline-first tools & AI mobile software.',
+      'Hire Kavya Agrawal, an application developer in Kanpur building Flutter Android/iOS apps, offline-first tools & AI mobile software.',
     schemaName: 'Mobile & Web Application Development in Kanpur — Kavya Agrawal',
     serviceType: 'Mobile Application Development',
     areaServed: ['Kanpur', 'Kanpur Nagar', 'Lucknow', 'Uttar Pradesh', 'India', 'Worldwide'],
     leadSummary:
-      'Kavya Agrawal (Kavy Agrawal) is an application developer in Kanpur building production cross-platform Android and iOS mobile apps with Flutter, Dart, Riverpod, offline-first local storage, and secure Razorpay or Stripe payments.',
+      'Kavya Agrawal is an application developer in Kanpur building production cross-platform Android and iOS mobile apps with Flutter, Dart, Riverpod, offline-first local storage, and secure Razorpay or Stripe payments.',
     overviewParagraphs: [
       'Hiring separate native Android and iOS teams doubles engineering cost and slows every feature release. Using Flutter and Dart with clean layered architecture (Riverpod state management, go_router navigation, and local SQLite/Hive persistence), I deliver smooth 60 FPS mobile applications for both Android and iOS from a single maintainable codebase.',
       'From on-device threat detection in SafeGuard AI (triaging SMS messages in under 10 milliseconds with local pattern matching and Gemini AI) to offline-first inventory workflows in Craft Stock Manager and custom booking or student portals, each app is engineered for real-world Indian network conditions—working gracefully offline and syncing cleanly when connectivity returns.',
@@ -287,7 +287,7 @@ export const services: ServiceItem[] = [
       {
         question: 'Can we meet in Kanpur to discuss a mobile app idea?',
         answer:
-          'Yes. I am based in Civil Lines, Kanpur and available for in-person discovery meetings in Kanpur Nagar as well as Google Meet or phone consultations (+91 84670 78545) for clients anywhere in India or abroad.',
+          'Yes. I am based in Kanpur, Uttar Pradesh and available for in-person discovery meetings in Kanpur Nagar as well as Google Meet or phone consultations (+91 84670 78545) for clients anywhere in India or abroad.',
       },
     ],
   },
@@ -299,12 +299,12 @@ export const services: ServiceItem[] = [
     h1: 'Custom Software & B2B SaaS Development',
     metaTitle: 'Software & SaaS Developer | Kavya Agrawal India',
     metaDescription:
-      'Partner with Kavya Agrawal (Kavy Agrawal) for custom software and B2B SaaS development—multi-tenant React/Next.js, FastAPI, PostgreSQL & AI.',
+      'Partner with Kavya Agrawal for custom software and B2B SaaS development—multi-tenant React/Next.js, FastAPI, PostgreSQL & AI.',
     schemaName: 'Custom Software & B2B SaaS Development — Kavya Agrawal',
     serviceType: 'Software & SaaS Development',
     areaServed: ['Kanpur', 'India', 'North America', 'Europe', 'Worldwide'],
     leadSummary:
-      'Kavya Agrawal (Kavy Agrawal) architects and builds custom business software and multi-tenant B2B SaaS platforms using React 18, Next.js 14, TypeScript, Node.js, Python FastAPI, PostgreSQL, and AI vector search.',
+      'Kavya Agrawal architects and builds custom business software and multi-tenant B2B SaaS platforms using React 18, Next.js 14, TypeScript, Node.js, Python FastAPI, PostgreSQL, and AI vector search.',
     overviewParagraphs: [
       'Off-the-shelf tools break down the moment your business logic gets specific—teams end up stitching five spreadsheets together while paying per-seat fees that grow faster than revenue. I engineer custom web software, internal operations portals, and multi-tenant B2B SaaS products designed around your exact workflows and unit economics.',
       'My SaaS architecture covers the hard parts from day one: clean multi-tenant PostgreSQL data isolation, role-based access control (RBAC), Stripe and Razorpay subscription billing with verified webhooks, interactive dashboards with Recharts and drag-and-drop Kanban boards, and applied AI pipelines using Qdrant vector search or Google Gemini APIs.',
@@ -411,7 +411,7 @@ export const services: ServiceItem[] = [
       {
         question: 'Do you work with international startups as well as businesses in Kanpur?',
         answer:
-          'Yes. While based in Civil Lines, Kanpur, I collaborate across IST, UK/EU, and US time zones with clean GitHub workflows, regular staging previews, and transparent weekly milestones.',
+          'Yes. While based in Kanpur, Uttar Pradesh, I collaborate across IST, UK/EU, and US time zones with clean GitHub workflows, regular staging previews, and transparent weekly milestones.',
       },
     ],
   },

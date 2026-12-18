@@ -20,7 +20,6 @@
 ### Step 1.2: Set Physical Location & NAP (Name, Address, Phone)
 1. Select **"Yes, I want to add a physical location clients can visit"**.
 2. Input Address:
-   - **Street**: Civil Lines
    - **City**: Kanpur
    - **State**: Uttar Pradesh
    - **PIN Code**: 208001
@@ -39,7 +38,7 @@
 4. Upload High-Resolution Photos:
    - Profile Photo (`profile.jpg`)
    - Cover Photo with branded text "Kavya Agrawal — Top Website & App Developer in Kanpur"
-   - Workspace / Office photos in Civil Lines.
+   - Workspace / Office photos in Kanpur, Uttar Pradesh.
 
 ---
 

@@ -39,7 +39,7 @@ function KALogo({ onClick }) {
       to="/"
       onClick={onClick}
       className="flex items-center gap-2 group min-h-[44px] py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0C10] rounded-lg"
-      aria-label="Kavy Agrawal Home"
+      aria-label="Kavya Agrawal Home"
     >
       <span
         className="font-display font-bold text-xl tracking-tight"
@@ -50,7 +50,7 @@ function KALogo({ onClick }) {
           backgroundClip: 'text',
         }}
       >
-        Kavy Agrawal
+        Kavya Agrawal
       </span>
     </Link>
   );

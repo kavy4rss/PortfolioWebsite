@@ -55,7 +55,7 @@ export default function ContactPage() {
               </div>
               <div>
                 <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Location</p>
-                <p className="text-white">Civil Lines, Kanpur, Uttar Pradesh 208001, India</p>
+                <p className="text-white">Kanpur, Uttar Pradesh 208001, India</p>
               </div>
               <div>
                 <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Operating Hours</p>

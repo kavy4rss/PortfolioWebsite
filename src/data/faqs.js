@@ -2,7 +2,7 @@ export const faqs = [
   {
     question: 'Who is Kavya Agrawal?',
     answer:
-      'Kavya Agrawal (also known as Kavy Agrawal) is a full-stack software, website, and B2B SaaS developer based in Civil Lines, Kanpur, Uttar Pradesh, India. He designs and builds fast React and Next.js web apps, cross-platform Flutter mobile apps, and reliable cloud backends for Kanpur and global clients.',
+      'Kavya Agrawal is a full-stack software, website, and B2B SaaS developer based in Kanpur, Uttar Pradesh, India. He designs and builds fast React and Next.js web apps, cross-platform Flutter mobile apps, and reliable cloud backends for Kanpur and global clients.',
   },
   {
     question: 'What technologies and frameworks does Kavya Agrawal specialize in?',
@@ -37,7 +37,7 @@ export const faqs = [
   {
     question: 'Where is Kavya Agrawal located and can he collaborate across time zones?',
     answer:
-      'Kavya is based in Civil Lines, Kanpur, Uttar Pradesh, India (IST, UTC+5:30). He regularly collaborates with distributed engineering teams across US EST/PST and European GMT/CET working hours using clear daily async updates, planned sprint calls, GitHub pull requests, and Slack.',
+      'Kavya is based in Kanpur, Uttar Pradesh, India (IST, UTC+5:30). He regularly collaborates with distributed engineering teams across US EST/PST and European GMT/CET working hours using clear daily async updates, planned sprint calls, GitHub pull requests, and Slack.',
   },
   {
     question: 'How do I contact or hire Kavya Agrawal?',

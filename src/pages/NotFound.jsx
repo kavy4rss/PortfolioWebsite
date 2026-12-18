@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <>
       <Helmet>
-        <title>404 — Page Not Found | Kavy Agrawal</title>
+        <title>404 — Page Not Found | Kavya Agrawal</title>
         <meta name="robots" content="noindex" />
       </Helmet>
 

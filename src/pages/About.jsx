@@ -61,17 +61,17 @@ function AboutTab() {
         <div className="flex items-center gap-3">
           <Badge variant="success">Open to Opportunities</Badge>
           <span className="flex items-center gap-1.5 text-sm" style={{ color: '#A0A0AA' }}>
-            <MapPin size={13} /> Civil Lines, Kanpur, India
+            <MapPin size={13} /> Kanpur, Uttar Pradesh, India
           </span>
         </div>
 
         <h2 className="font-display font-bold" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.5rem)' }}>
-          Hey, I&apos;m <span className="gradient-text">Kavya Agrawal (Kavy Agrawal)</span>
+          Hey, I&apos;m <span className="gradient-text">Kavya Agrawal</span>
         </h2>
 
         <div className="flex flex-col gap-4 text-sm leading-7" style={{ color: '#A0A0AA' }}>
           <p>
-            I&apos;m <strong className="text-white">Kavya Agrawal</strong> (also known professionally as <strong className="text-white">Kavy Agrawal</strong>), a full-stack software, website, and B2B SaaS developer based in Civil Lines, Kanpur, Uttar Pradesh, India. I turn complex business ideas into fast, scalable digital products—ranging from local school and hospitality portals in Kanpur to production SaaS platforms and Flutter mobile applications built to scale from 0 to 100K+ users.
+            I&apos;m <strong className="text-white">Kavya Agrawal</strong> (also known professionally as <strong className="text-white">Kavya Agrawal</strong>), a full-stack software, website, and B2B SaaS developer based in Kanpur, Uttar Pradesh, India. I turn complex business ideas into fast, scalable digital products—ranging from local school and hospitality portals in Kanpur to production SaaS platforms and Flutter mobile applications built to scale from 0 to 100K+ users.
           </p>
           <p>
             My engineering philosophy centers on three pillars: <strong className="text-white">speed</strong> (sub-second page loads and high Lighthouse scores), <strong className="text-white">clean maintainability</strong> (typed TypeScript, modular architecture, and zero-bloat bundles), and <strong className="text-white">measurable business impact</strong> (higher search rankings, qualified leads, and reliable revenue workflows).
@@ -114,7 +114,7 @@ function AboutTab() {
             <div className="w-full h-full rounded-[22px] overflow-hidden" style={{ background: '#13141A' }}>
               <img
                 src={profilePhoto}
-                alt="Kavy Agrawal — Full Stack Developer from India"
+                alt="Kavya Agrawal — Full Stack Developer from India"
                 className="w-full h-full object-cover object-top"
                 width="256"
                 height="288"
@@ -916,17 +916,17 @@ export default function About() {
     <>
       <Helmet>
         <title>About Kavya Agrawal | Full-Stack Developer in Kanpur</title>
-        <meta name="description" content="Meet Kavya Agrawal (Kavy Agrawal), full-stack software, website, and Flutter app developer in Kanpur building React, Next.js & SaaS products." />
+        <meta name="description" content="Meet Kavya Agrawal, full-stack software, website, and Flutter app developer in Kanpur building React, Next.js & SaaS products." />
         <link rel="canonical" href={`${SITE_URL}/about`} />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta property="og:type" content="profile" />
         <meta property="og:url" content={`${SITE_URL}/about`} />
         <meta property="og:title" content="About Kavya Agrawal | Full-Stack Developer in Kanpur" />
-        <meta property="og:description" content="Meet Kavya Agrawal (Kavy Agrawal), full-stack software, website, and Flutter app developer in Kanpur." />
+        <meta property="og:description" content="Meet Kavya Agrawal, full-stack software, website, and Flutter app developer in Kanpur." />
         <meta property="og:image" content={OG_IMAGE} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="About Kavya Agrawal | Full-Stack Developer in Kanpur" />
-        <meta name="twitter:description" content="Meet Kavya Agrawal (Kavy Agrawal), full-stack software, website, and Flutter app developer in Kanpur." />
+        <meta name="twitter:description" content="Meet Kavya Agrawal, full-stack software, website, and Flutter app developer in Kanpur." />
         <meta name="twitter:image" content={OG_IMAGE} />
         <script type="application/ld+json">{JSON.stringify(personSchema())}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema([

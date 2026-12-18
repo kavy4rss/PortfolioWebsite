@@ -38,9 +38,9 @@ export default function TermsOfService() {
             </Section>
 
             <Section title="2. Intellectual Property" id="ip">
-              <p className="mb-3">All content on this Site — including but not limited to text, code snippets, design, graphics, and the overall portfolio presentation — is the intellectual property of Kavy Agrawal unless otherwise stated.</p>
+              <p className="mb-3">All content on this Site — including but not limited to text, code snippets, design, graphics, and the overall portfolio presentation — is the intellectual property of Kavya Agrawal unless otherwise stated.</p>
               <ul className="list-disc pl-6 flex flex-col gap-2">
-                <li>Project screenshots and descriptions are either Kavy's own work or shared with client permission.</li>
+                <li>Project screenshots and descriptions are either Kavya's own work or shared with client permission.</li>
                 <li>You may not reproduce, distribute, or use any content from this Site for commercial purposes without prior written permission.</li>
                 <li>Personal, non-commercial use (e.g., sharing a link to this portfolio) is permitted and encouraged.</li>
               </ul>
@@ -65,7 +65,7 @@ export default function TermsOfService() {
             </Section>
 
             <Section title="6. Limitation of Liability" id="liability">
-              <p>To the fullest extent permitted by applicable law, Kavy Agrawal shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of this Site or inability to access it.</p>
+              <p>To the fullest extent permitted by applicable law, Kavya Agrawal shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of this Site or inability to access it.</p>
             </Section>
 
             <Section title="7. Governing Law" id="law">

@@ -32,7 +32,7 @@ function KALogoSmall() {
         className="font-display font-bold text-lg"
         style={{ background: 'linear-gradient(135deg, #F5C518, #FFFFFF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}
       >
-        Kavy Agrawal
+        Kavya Agrawal
       </span>
     </div>
   );
@@ -72,7 +72,7 @@ export default function Footer() {
           <div className="md:col-span-5 flex flex-col gap-4">
             <Link to="/"><KALogoSmall /></Link>
             <p className="text-sm leading-relaxed max-w-sm" style={{ color: '#A0A0AA' }}>
-              <strong className="text-white font-semibold">Kavya Agrawal (Kavy Agrawal)</strong> — Software, Website, Mobile App &amp; B2B SaaS Developer serving Kanpur and global clients.
+              <strong className="text-white font-semibold">Kavya Agrawal</strong> — Software, Website, Mobile App &amp; B2B SaaS Developer serving Kanpur and global clients.
             </p>
 
             {/* Visible NAP (Name, Address, Phone) */}
@@ -190,11 +190,11 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-12 pt-8 border-t" style={{ borderColor: 'rgba(255,255,255,0.05)' }}>
           <p className="text-xs" style={{ color: '#6B6B7A' }}>
-            © {year} Kavya Agrawal (Kavy Agrawal). All rights reserved. · Updated{' '}
+            © {year} Kavya Agrawal. All rights reserved. · Updated{' '}
             <time dateTime="2026-12-18">Dec 2026</time>
           </p>
           <p className="text-xs" style={{ color: '#6B6B7A' }}>
-            Civil Lines, Kanpur ·{' '}
+            Kanpur, Uttar Pradesh ·{' '}
             <span style={{ color: '#F5C518' }}>Website, App &amp; SaaS Development</span>
           </p>
         </div>

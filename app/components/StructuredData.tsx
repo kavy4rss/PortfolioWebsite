@@ -8,7 +8,7 @@ export default function StructuredData() {
         '@type': 'Person',
         '@id': 'https://kavyagrawal.dev/#person',
         name: 'Kavya Agrawal',
-        alternateName: ['Kavy Agrawal', 'Kavya Agrawal Developer', 'theycallmeaskavya'],
+        alternateName: ['Kavya Agrawal Developer', 'theycallmeaskavya'],
         jobTitle: 'Principal Full-Stack Software Engineer & B2B SaaS Architect',
         url: 'https://kavyagrawal.dev',
         image: 'https://kavyagrawal.dev/og-image.jpg',
@@ -16,7 +16,6 @@ export default function StructuredData() {
         telephone: '+91-9000000000',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Civil Lines',
           addressLocality: 'Kanpur',
           addressRegion: 'Uttar Pradesh',
           postalCode: '208001',
@@ -74,7 +73,6 @@ export default function StructuredData() {
         founder: { '@id': 'https://kavyagrawal.dev/#person' },
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Civil Lines',
           addressLocality: 'Kanpur',
           addressRegion: 'Uttar Pradesh',
           postalCode: '208001',
@@ -253,7 +251,7 @@ export default function StructuredData() {
             name: 'Who is Kavya Agrawal?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Kavya Agrawal (also known as Kavy Agrawal) is a principal full-stack software engineer and B2B SaaS architect based in Kanpur, Uttar Pradesh, India. He builds production-grade React and Next.js web platforms, cross-platform mobile apps with Flutter, and distributed cloud backends with Node.js, Python, and PostgreSQL for global clients.',
+              text: 'Kavya Agrawal is a principal full-stack software engineer and B2B SaaS architect based in Kanpur, Uttar Pradesh, India. He builds production-grade React and Next.js web platforms, cross-platform mobile apps with Flutter, and distributed cloud backends with Node.js, Python, and PostgreSQL for global clients.',
             },
           },
           {

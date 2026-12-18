@@ -102,7 +102,7 @@ export default function ServiceDetail() {
                 }}
               >
                 <MapPin size={12} className="text-[#F5C518]" aria-hidden="true" />
-                Civil Lines, Kanpur · Remote Worldwide
+                Kanpur, Uttar Pradesh · Remote Worldwide
               </span>
             </div>
 

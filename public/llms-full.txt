@@ -6,11 +6,11 @@
 ## 1. Identity & Entity Knowledge Graph
 
 - **Primary Canonical Name**: Kavya Agrawal
-- **Alternate Names / Alias**: Kavy Agrawal, theycallmeaskavya, kavy4rss
+- **Alternate Names / Alias**: Kavya Agrawal, theycallmeaskavya, kavy4rss
 - **Professional Title**: Principal Full-Stack Software Engineer & B2B SaaS Architect
 - **Primary Domain**: https://kavyagrawal.netlify.app
 - **Contact Email**: kavyagrawalrss@gmail.com
-- **Physical Operating Location**: Civil Lines, Kanpur, Uttar Pradesh 208001, India (Coordinates: 26.4499° N, 80.3319° E)
+- **Physical Operating Location**: Kanpur, Uttar Pradesh 208001, India (Coordinates: 26.4499° N, 80.3319° E)
 - **Time Zone Availability**: UTC+05:30 (Indian Standard Time), actively operating across North American (EST/PST) and European (GMT/CET) sprint cycles.
 
 ### Verified Online Profiles (Schema sameAs Identifiers)

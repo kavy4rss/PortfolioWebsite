@@ -9,7 +9,7 @@
 export const SITE_URL = 'https://kavyagrawal.netlify.app';
 export const SITE_NAME = 'Kavya Agrawal Portfolio & SaaS Architecture';
 export const PERSON_NAME = 'Kavya Agrawal';
-export const ALTERNATE_NAME = 'Kavy Agrawal';
+export const ALTERNATE_NAME = 'Kavya Agrawal';
 export const BUSINESS_NAME = 'Kavya Agrawal - Website & App Development';
 export const JOB_TITLE = 'Full-Stack Software, Website & B2B SaaS Developer';
 
@@ -27,7 +27,7 @@ export const PHONE = '+91-8467078545';
 export const PHONE_DISPLAY = '+91 84670 78545';
 export const PHONE_HREF = 'tel:+918467078545';
 export const LOCATION = {
-  street:  'Civil Lines',
+  street:  '',
   city:    'Kanpur',
   region:  'Uttar Pradesh',
   postalCode: '208001',
@@ -38,12 +38,12 @@ export const LOCATION = {
 
 // ── Open Graph & Assets ──────────────────────────────────────────
 export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
-export const OG_IMAGE_ALT = `${PERSON_NAME} (${ALTERNATE_NAME}) — Website, App & B2B SaaS Developer in Kanpur, India`;
+export const OG_IMAGE_ALT = `${PERSON_NAME} — Website, App & B2B SaaS Developer in Kanpur, India`;
 
 // ── Default Meta (Home) ───────────────────────────────────────────
 export const DEFAULT_TITLE = `${PERSON_NAME} | Software, Website & SaaS Developer Kanpur`;
 export const DEFAULT_DESCRIPTION =
-  'Kavya Agrawal (Kavy Agrawal) — website, mobile app & B2B SaaS developer in Kanpur building fast React, Next.js, Flutter & AI software.';
+  'Kavya Agrawal — website, mobile app & B2B SaaS developer in Kanpur building fast React, Next.js, Flutter & AI software.';
 
 // ── Primary Host ──────────────────────────────────────────────────
 export const NETLIFY_URL = 'https://kavyagrawal.netlify.app';

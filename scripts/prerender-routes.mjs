@@ -48,7 +48,7 @@ function escHtml(str = '') {
 const navHtml = `
       <header>
         <nav aria-label="Main navigation">
-          <a href="/" aria-label="Kavya Agrawal Home">Kavya Agrawal (Kavy Agrawal)</a>
+          <a href="/" aria-label="Kavya Agrawal Home">Kavya Agrawal</a>
           <ul>
             <li><a href="/">Home</a></li>
             <li><a href="/about">About</a></li>
@@ -65,7 +65,7 @@ const navHtml = `
 
 const footerHtml = `
       <footer>
-        <p>&copy; 2026 Kavya Agrawal (Kavy Agrawal) — Civil Lines, Kanpur, Uttar Pradesh 208001, India. Phone: <a href="tel:+918467078545">${PHONE_DISPLAY}</a> | Email: <a href="mailto:${EMAIL}">${EMAIL}</a></p>
+        <p>&copy; 2026 Kavya Agrawal — Kanpur, Uttar Pradesh 208001, India. Phone: <a href="tel:+918467078545">${PHONE_DISPLAY}</a> | Email: <a href="mailto:${EMAIL}">${EMAIL}</a></p>
         <nav aria-label="Footer navigation">
           <a href="/services/website-development-kanpur">Website Development Kanpur</a> |
           <a href="/services/app-development-kanpur">App Development Kanpur</a> |
@@ -151,7 +151,7 @@ const routeConfigs = [
     routePath: '/about',
     title: 'About Kavya Agrawal | Full-Stack Developer in Kanpur',
     description:
-      'Meet Kavya Agrawal (Kavy Agrawal), full-stack software, website, and Flutter app developer in Kanpur building React, Next.js & SaaS products.',
+      'Meet Kavya Agrawal, full-stack software, website, and Flutter app developer in Kanpur building React, Next.js & SaaS products.',
     ogType: 'profile',
     schemas: [
       personSchema(),
@@ -162,8 +162,8 @@ const routeConfigs = [
     ],
     mainHtml: `
         <section>
-          <h1>About Kavya Agrawal (Kavy Agrawal)</h1>
-          <p>I am Kavya Agrawal (also known professionally as Kavy Agrawal), a full-stack software, website, and B2B SaaS developer based in Civil Lines, Kanpur, Uttar Pradesh, India.</p>
+          <h1>About Kavya Agrawal</h1>
+          <p>I am Kavya Agrawal, a full-stack software, website, and B2B SaaS developer based in Kanpur, Uttar Pradesh, India.</p>
           <p>I build fast React and Next.js business websites, cross-platform Flutter mobile apps, and multi-tenant SaaS platforms with Node.js, Python FastAPI, PostgreSQL, Stripe, and Razorpay.</p>
           <p>Local Kanpur deliveries include the dual-language portal for Saraswati Gyan Mandir Inter College (SGMIC) and live business concepts for Kanpur brands.</p>
           <p><a href="/services/website-development-kanpur">Website Development in Kanpur</a> | <a href="/services/app-development-kanpur">App Development in Kanpur</a> | <a href="/services/saas-development">SaaS Development</a></p>
@@ -184,7 +184,7 @@ const routeConfigs = [
     mainHtml: `
         <section>
           <h1>My Projects — Software, SaaS &amp; App Portfolio</h1>
-          <p>Production SaaS platforms, web applications, Chrome extensions, and Flutter mobile apps engineered by Kavya Agrawal (Kavy Agrawal) in Kanpur, India.</p>
+          <p>Production SaaS platforms, web applications, Chrome extensions, and Flutter mobile apps engineered by Kavya Agrawal in Kanpur, India.</p>
           ${projects
             .map(
               (p) => `
@@ -282,12 +282,12 @@ const routeConfigs = [
     ],
     mainHtml: `
         <section>
-          <h1>Contact Kavya Agrawal (Kavy Agrawal) — Kanpur</h1>
+          <h1>Contact Kavya Agrawal — Kanpur</h1>
           <p>Need a fast business website, Flutter mobile app, or custom B2B SaaS software? Call directly or send your project brief.</p>
           <ul>
             <li><strong>Phone:</strong> <a href="tel:+918467078545">${PHONE_DISPLAY}</a></li>
             <li><strong>Email:</strong> <a href="mailto:${EMAIL}">${EMAIL}</a></li>
-            <li><strong>Location:</strong> Civil Lines, Kanpur, Uttar Pradesh 208001, India</li>
+            <li><strong>Location:</strong> Kanpur, Uttar Pradesh 208001, India</li>
             <li><strong>Hours:</strong> Mon–Sat · 9:00 AM – 8:00 PM IST</li>
           </ul>
           <h2>Kanpur &amp; Global Development Services</h2>
@@ -308,7 +308,7 @@ const routeConfigs = [
     mainHtml: `
         <section>
           <h1>Privacy Policy</h1>
-          <p>Privacy practices for ${escHtml(SITE_URL)}, operated by Kavya Agrawal (Kavy Agrawal) in Kanpur, India.</p>
+          <p>Privacy practices for ${escHtml(SITE_URL)}, operated by Kavya Agrawal in Kanpur, India.</p>
         </section>`,
   },
   {
@@ -325,7 +325,7 @@ const routeConfigs = [
     mainHtml: `
         <section>
           <h1>Terms of Service</h1>
-          <p>Terms governing use of ${escHtml(SITE_URL)} and consulting inquiries with Kavya Agrawal (Kavy Agrawal).</p>
+          <p>Terms governing use of ${escHtml(SITE_URL)} and consulting inquiries with Kavya Agrawal.</p>
         </section>`,
   },
 ];
