@@ -22,10 +22,10 @@ Kavya Agrawal designs and ships fast business websites, custom software, multi-t
 ## Featured Projects
 
 - [VectorCyb](https://kavyagrawal.netlify.app/projects/vectorcyb): AI vector search and cybersecurity intelligence SaaS built with Next.js 14, FastAPI, Qdrant, and PostgreSQL.
-- [Freelancer CRM](https://kavyagrawal.netlify.app/projects/freelancer-crm): Multi-tenant freelance command center with dnd-kit Kanban boards, revenue charts, and automated EmailJS invoice reminders.
+- [FreelanceCRM](https://kavyagrawal.netlify.app/projects/freelancer-crm): Showcase CRM web app for freelancers to manage clients, projects, tasks, and invoices ([Live](https://freelancercrm-ten.vercel.app/), auth-gated demo).
 - [Signal Scout](https://kavyagrawal.netlify.app/projects/signal-scout): Privacy-first Manifest V3 Chrome Extension scoring social feed credibility on-device with Google Gemini Nano.
 - [Funnel Fix Pro](https://kavyagrawal.netlify.app/projects/funnelfixpro): AI-driven lead qualification and revenue operations platform built with React 18, TypeScript, and Zod.
-- [Craft Stock Manager](https://kavyagrawal.netlify.app/projects/craftstockmanager): Offline-first FIFO raw material and batch expiration Micro-SaaS for boutique makers.
+- [Craft Stock Manager](https://kavyagrawal.netlify.app/projects/craftstockmanager): Offline-first inventory and stock tracker demo for small craft businesses using LocalStorage ([Live](https://craftstockmanager.vercel.app/)).
 - [SafeGuard AI](https://kavyagrawal.netlify.app/projects/safeguard): Cross-platform Flutter security app detecting SMS phishing and scams using Aho-Corasick matching and Gemini 1.5 Flash.
 
 ## Client Concepts

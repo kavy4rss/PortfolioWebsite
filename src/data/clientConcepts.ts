@@ -6,10 +6,12 @@ export type ClientConceptCategory =
   | 'Portfolio / Agency';
 
 export type ClientConceptStatus = 'Concept - not launched';
+export type ProjectKind = 'showcase' | 'client-concept';
 
 export interface ClientConcept {
   slug: string;
   title: string;
+  kind?: ProjectKind;
   category: ClientConceptCategory;
   summary: string;
   description: string;

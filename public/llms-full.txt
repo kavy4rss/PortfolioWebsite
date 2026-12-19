@@ -67,25 +67,18 @@ Kavya Agrawal specializes in high-performance web architecture, B2B SaaS enginee
 
 ---
 
-### 3.2. Freelancer CRM — SaaS Business Command Center
+### 3.2. FreelanceCRM — Showcase CRM for Freelancers
 - **Primary Canonical URL**: https://kavyagrawal.netlify.app/projects/freelancer-crm
-- **Live Production Application**: https://freelancer-crm-neon.vercel.app/
+- **Live Production Application**: https://freelancercrm-ten.vercel.app/
 - **Source Code Repository**: https://github.com/kavy4rss/freelancer-crm
-- **Software Category**: BusinessApplication / FinancialApplication
+- **Software Category**: BusinessApplication / Productivity
 - **Operating System Compatibility**: Web Browser, Chrome OS, macOS, Windows
-- **Tech Stack**: React 18, TypeScript, Tailwind CSS, Shadcn UI, Framer Motion, dnd-kit, Recharts, EmailJS.
+- **Tech Stack**: React, TypeScript, Tailwind CSS, Kanban, Dashboard.
 
 #### Architectural Breakdown:
-- **What it is**: Freelancer CRM is an intelligent multi-tenant SaaS business command center designed to orchestrate freelance operations from client onboarding to invoice collection.
-- **Who it's for**: Independent software developers, boutique digital agencies, and consultants managing concurrent client contracts and project milestones.
-- **Measurable capability**: Reduces invoice turnaround cycles by 35% through automated EmailJS payment reminders, driving drag-and-drop Kanban task orchestration with zero server roundtrips using local optimistic caching.
-- **Core Features**:
-  1. Interactive drag-and-drop Kanban board with dnd-kit supporting column sorting and optimistic UI updates.
-  2. Financial analytics engine visualizing monthly recurring revenue (MRR), cash flow projections, and project margins.
-  3. Client directory tracking active contracts, billing milestones, and communication logs.
-  4. One-click PDF invoice generation with automated EmailJS reminder delivery.
-  5. Offline-first local persistence supporting instant rehydration upon network reconnection.
-  6. Dark-mode glassmorphic interface styled with Tailwind CSS and Radix UI primitives.
+- **What it is**: FreelanceCRM is a showcase CRM web application for freelancers designed to manage clients, projects, tasks, and invoices in one clean dashboard.
+- **Who it's for**: Independent developers, freelancers, and small consultants looking for a single workspace for client and project tracking.
+- **Verified public state**: The live URL opens to an authentication screen (`/auth`) with Google Sign-In and email/password Sign In / Sign Up tabs plus password recovery. Interior workspace views are behind authentication.
 
 ---
 
@@ -132,18 +125,18 @@ Kavya Agrawal specializes in high-performance web architecture, B2B SaaS enginee
 
 ---
 
-### 3.5. Craft Stock Manager — Micro-SaaS Inventory Engine
+### 3.5. Craft Stock Manager — Offline-First Inventory Showcase
 - **Primary Canonical URL**: https://kavyagrawal.netlify.app/projects/craftstockmanager
-- **Live Production Application**: https://craftstockmanager.netlify.app/
+- **Live Production Application**: https://craftstockmanager.vercel.app/
 - **Source Code Repository**: https://github.com/kavy4rss/craftstockmanager
-- **Software Category**: BusinessApplication
+- **Software Category**: BusinessApplication / Inventory
 - **Operating System Compatibility**: Web Browser, Chrome OS, Windows, macOS
-- **Tech Stack**: React 18, TypeScript, Tailwind CSS, Radix UI, Context API, React Query, Zod, LocalStorage.
+- **Tech Stack**: React, TypeScript, Offline-first, LocalStorage, FIFO.
 
 #### Architectural Breakdown:
-- **What it is**: Craft Stock Manager is an offline-first inventory management Micro-SaaS application engineered for artisanal makers and batch manufacturers to track raw materials, inventory batches, and expiration dates using automatic FIFO logic.
-- **Who it's for**: Boutique product crafters, cosmetic formulators, and independent manufacturers requiring strict material provenance.
-- **Measurable capability**: Enforces automated FIFO material deduction and expiration alerts across 1,000+ SKU batches with 100% offline data integrity via LocalStorage.
+- **What it is**: Craft Stock Manager is an offline-first inventory and stock tracker demo for small craft businesses, running fully in the browser with local data storage (LocalStorage) and pre-loaded sample materials.
+- **Who it's for**: Boutique product crafters, small makers, and studio teams wanting lightweight browser-based stock tracking.
+- **Verified features**: Dashboard counters (Materials, Batches, Low Stock, Expiring), Low Stock Alerts and Expiring Soon panels, visual Stock Levels status bars, searchable Inventory catalog with supplier and batch counts, and a Scan In workflow with barcode lookup and Quick Add.
 
 ---
 
@@ -166,7 +159,7 @@ Kavya Agrawal specializes in high-performance web architecture, B2B SaaS enginee
 ### Public Routes Overview:
 - `/`: Primary landing page featuring entity hero, capabilities marquee, featured SaaS showcase, and FAQ section.
 - `/about`: Detailed professional background, technical proficiency, education, creative disciplines, and philosophy.
-- `/projects`: Master catalog of all software applications and open-source projects with categorical filters (All, Web, App, SaaS, AI).
+- `/projects`: Master catalog of all software applications and showcase projects with categorical filters (All, SaaS, Productivity, Inventory, Web, App, AI).
 - `/projects/:slug`: Deep-dive architectural case study for each project including technical stack, problem statement, solution design, and source repository links.
 - `/client-concepts`: Curated showcase of live website and web app concepts designed and built for real businesses (The Milkshake Co., ZaikeWala, Success Corridor, Funnel Fix Pro, Vyoamax, and Kworkz 3D Portfolio) with category filtering and interactive previews.
 - `/clients`: Case study directory documenting corporate partnerships and educational institution portals (e.g. SGMIC).

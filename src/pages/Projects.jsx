@@ -1,179 +1,281 @@
-import { useState } from 'react';
+import { useState, useRef, useCallback, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ExternalLink, Github, ArrowRight } from 'lucide-react';
-import { projects, projectCategories } from '../data/projects';
-import Card from '../components/ui/Card';
-import Tag from '../components/ui/Tag';
+import { ArrowRight, Sparkles } from 'lucide-react';
+import { projects } from '../data/projects';
 import { SITE_URL, OG_IMAGE } from '../seo.config';
 import { breadcrumbSchema, projectItemListSchema } from '../lib/schema';
+import { useReducedMotion } from '../hooks/useReducedMotion';
+import ConceptDetailModal from '../components/concepts/ConceptDetailModal';
+import ProjectShowcaseCard from '../components/concepts/ProjectShowcaseCard';
 
-const tagColors = {
-  'Web': '#FFFFFF',
-  'App': '#F5C518',
-  'SaaS': '#F59E0B',
-  'AI': '#FDE047',
-};
-
-function ProjectCard({ project }) {
-  return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.4 }}
-    >
-      <Card tilt className="p-6 h-full flex flex-col gap-5 group">
-        {/* Color accent top */}
-        <div className="h-1 rounded-full" style={{ background: `linear-gradient(90deg, ${project.color}, transparent)` }} />
-
-        {/* Category + tags + Coming Soon */}
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-2">
-            {project.tags.map((t) => (
-              <Tag key={t} color={tagColors[t] || '#F5C518'}>{t}</Tag>
-            ))}
-          </div>
-          {project.comingSoon && (
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full" style={{ background: 'rgba(245, 158, 11, 0.15)', color: '#F59E0B', border: '1px solid rgba(245, 158, 11, 0.3)' }}>
-              Coming Soon
-            </span>
-          )}
-        </div>
-
-        {/* Title & tagline */}
-        <div className="flex flex-col gap-1 flex-1">
-          <h2 className="font-display font-bold text-lg text-white">{project.title}</h2>
-          <p className="text-sm leading-relaxed" style={{ color: '#A0A0AA' }}>{project.tagline}</p>
-        </div>
-
-        {/* Problem solved */}
-        <p className="text-xs leading-relaxed italic" style={{ color: '#6B6B7A' }}>
-          &ldquo;{project.problem}&rdquo;
-        </p>
-
-        {/* Tech */}
-        <div className="flex flex-wrap gap-1.5">
-          {project.tech.slice(0, 5).map((t) => (
-            <span key={t} className="text-xs px-2.5 py-1 rounded-lg" style={{ background: 'rgba(255,255,255,0.04)', color: '#6B6B7A', border: '1px solid rgba(255,255,255,0.05)' }}>{t}</span>
-          ))}
-          {project.tech.length > 5 && <span className="text-xs px-2.5 py-1 rounded-lg" style={{ background: 'rgba(255,255,255,0.04)', color: '#6B6B7A', border: '1px solid rgba(255,255,255,0.05)' }}>+{project.tech.length - 5}</span>}
-        </div>
-
-        {/* Actions */}
-        <div className="flex items-center gap-3 pt-3 border-t" style={{ borderColor: 'rgba(255,255,255,0.05)' }}>
-          <Link
-            to={`/projects/${project.slug}`}
-            className="flex items-center gap-1.5 text-xs font-semibold transition-colors hover:text-white"
-            style={{ color: project.color }}
-          >
-            View Details <ArrowRight size={12} />
-          </Link>
-          <div className="flex gap-2 ml-auto">
-            {project.githubUrl !== '#' && (
-              <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="p-1.5 rounded-lg hover:bg-white/5 transition-colors" aria-label="GitHub repository">
-                <Github size={14} style={{ color: '#6B6B7A' }} />
-              </a>
-            )}
-            {project.liveUrl !== '#' && (
-              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="p-1.5 rounded-lg hover:bg-white/5 transition-colors" aria-label="Live site">
-                <ExternalLink size={14} style={{ color: '#6B6B7A' }} />
-              </a>
-            )}
-          </div>
-        </div>
-      </Card>
-    </motion.div>
-  );
+function toShowcaseItem(project) {
+  return {
+    slug: project.slug,
+    title: project.title,
+    kind: project.kind || 'showcase',
+    category: project.category,
+    summary: project.tagline,
+    description: project.description || project.whatItIs,
+    liveUrl: project.liveUrl,
+    githubUrl: project.githubUrl,
+    thumbnail: project.thumbnail,
+    thumbnailSrcSet: project.thumbnailSrcSet,
+    thumbnailAlt: project.thumbnailAlt,
+    tags: project.cardTags || project.tech.slice(0, 4),
+    highlights: project.features || [],
+    status: project.status || (project.comingSoon ? 'Coming Soon' : 'Case Study'),
+    accentColor: project.color,
+    detailRoute: `/projects/${project.slug}`,
+    comingSoon: project.comingSoon,
+  };
 }
+
+const visibleProjects = projects.filter((p) => p.kind === 'showcase');
+const visibleCategories = ['All', 'SaaS', 'Productivity', 'Inventory', 'Web'];
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState('All');
+  const [selectedProject, setSelectedProject] = useState(null);
+  const triggerElRef = useRef(null);
+  const reducedMotion = useReducedMotion();
 
-  const filtered = activeFilter === 'All'
-    ? projects
-    : projects.filter((p) => p.tags.includes(activeFilter));
+  const filtered = useMemo(() => {
+    const list =
+      activeFilter === 'All'
+        ? visibleProjects
+        : visibleProjects.filter((p) => p.tags.includes(activeFilter));
+    return list.map(toShowcaseItem);
+  }, [activeFilter]);
+
+  const handleOpenDetails = useCallback((item, triggerEl) => {
+    triggerElRef.current = triggerEl;
+    setSelectedProject(item);
+  }, []);
+
+  const handleCloseDetails = useCallback(() => {
+    setSelectedProject(null);
+    const elToFocus = triggerElRef.current;
+    triggerElRef.current = null;
+    if (elToFocus && typeof elToFocus.focus === 'function') {
+      requestAnimationFrame(() => elToFocus.focus());
+    }
+  }, []);
+
+  const pageTitle = 'Projects | Software, SaaS & Web Apps — Kavya Agrawal';
+  const pageDesc =
+    'Explore showcase SaaS, productivity, and inventory web apps built by Kavya Agrawal—including FreelanceCRM and Craft Stock Manager.';
 
   return (
     <>
       <Helmet>
-        <title>Projects | Software, SaaS &amp; Web Apps — Kavya Agrawal</title>
-        <meta name="description" content="Explore production SaaS, AI, web, and Flutter apps engineered by Kavya Agrawal—including VectorCyb, Freelancer CRM, Signal Scout & SafeGuard AI." />
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDesc} />
         <link rel="canonical" href={`${SITE_URL}/projects`} />
-        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        <meta
+          name="robots"
+          content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+        />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/projects`} />
-        <meta property="og:title" content="Projects | Software, SaaS & Web Apps — Kavya Agrawal" />
-        <meta property="og:description" content="Explore production SaaS, AI, web, and Flutter apps engineered by Kavya Agrawal." />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDesc} />
         <meta property="og:image" content={OG_IMAGE} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Projects | Software, SaaS & Web Apps — Kavya Agrawal" />
-        <meta name="twitter:description" content="Explore production SaaS, AI, web, and Flutter apps engineered by Kavya Agrawal." />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={pageDesc} />
         <meta name="twitter:image" content={OG_IMAGE} />
-        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema([
-          { name: 'Home', url: `${SITE_URL}/` },
-          { name: 'Projects', url: `${SITE_URL}/projects` },
-        ]))}</script>
-        <script type="application/ld+json">{JSON.stringify(projectItemListSchema(projects))}</script>
+        <script type="application/ld+json">
+          {JSON.stringify(
+            breadcrumbSchema([
+              { name: 'Home', url: `${SITE_URL}/` },
+              { name: 'Projects', url: `${SITE_URL}/projects` },
+            ])
+          )}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify(projectItemListSchema(visibleProjects))}
+        </script>
       </Helmet>
 
-      <main id="main-content" className="pt-28 pb-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mb-12"
-          >
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase mb-3" style={{ color: '#F5C518' }}>Portfolio</p>
-            <h1 className="font-display font-bold mb-4" style={{ fontSize: 'clamp(2rem, 4vw, 3rem)' }}>
-              My <span className="gradient-text">Projects</span>
-            </h1>
-            <p className="text-sm max-w-lg" style={{ color: '#A0A0AA' }}>
-              A curated collection of projects spanning full-stack web, mobile apps, SaaS platforms, and AI integrations.
-            </p>
-          </motion.div>
+      <main
+        id="main-content"
+        className="relative min-h-[100svh] pt-28 pb-20 overflow-x-clip"
+        style={{
+          paddingLeft: 'env(safe-area-inset-left)',
+          paddingRight: 'env(safe-area-inset-right)',
+        }}
+      >
+        {/* Subtle hero ambient gradient */}
+        <div
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[420px] opacity-60"
+          style={{
+            background:
+              'radial-gradient(ellipse 75% 60% at 50% 0%, rgba(245, 197, 24, 0.12), transparent 72%)',
+          }}
+          aria-hidden="true"
+        />
 
-          {/* Filter buttons */}
-          <div className="flex flex-wrap gap-2 mb-10">
-            {projectCategories.map((cat) => (
-              <button
-                key={cat}
-                id={`filter-${cat.toLowerCase()}`}
-                onClick={() => setActiveFilter(cat)}
-                className="px-5 py-2.5 rounded-pill text-sm font-medium transition-all duration-200"
-                style={{
-                  background: activeFilter === cat
-                    ? 'linear-gradient(135deg, #F5C518, #FFE57F)'
-                    : 'rgba(255,255,255,0.04)',
-                  color: activeFilter === cat ? '#000' : '#A0A0AA',
-                  border: activeFilter === cat ? 'none' : '1px solid rgba(255,255,255,0.06)',
-                }}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <section aria-labelledby="projects-heading" className="mb-10 sm:mb-12">
+            <motion.div
+              initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reducedMotion ? 0 : 0.45, ease: 'easeOut' }}
+              className="flex flex-col gap-4"
+            >
+              <div className="flex flex-wrap items-center gap-3">
+                <span
+                  className="text-xs font-semibold tracking-[0.2em] uppercase"
+                  style={{ color: '#F5C518' }}
+                >
+                  Portfolio
+                </span>
+                <span
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-pill text-xs font-semibold"
+                  style={{
+                    background: 'rgba(245, 197, 24, 0.12)',
+                    border: '1px solid rgba(245, 197, 24, 0.28)',
+                    color: '#F5C518',
+                  }}
+                >
+                  <Sparkles size={12} aria-hidden="true" />
+                  {visibleProjects.length} projects
+                </span>
+              </div>
+
+              <h1
+                id="projects-heading"
+                className="font-display font-bold tracking-tight"
+                style={{ fontSize: 'clamp(2.2rem, 5vw, 3.6rem)' }}
               >
-                {cat}
-              </button>
-            ))}
-          </div>
+                My <span className="gradient-text">Projects</span>
+              </h1>
+
+              <p
+                className="text-base sm:text-lg leading-relaxed max-w-[65ch]"
+                style={{ color: '#B5B5C0' }}
+              >
+                A curated collection of showcase apps, SaaS platforms, web applications, and AI
+                projects engineered with React, TypeScript, Next.js, and Flutter.
+              </p>
+            </motion.div>
+          </section>
+
+          {/* Filter Chips */}
+          <section aria-label="Filter projects by category" className="mb-8 sm:mb-10">
+            <div className="flex flex-nowrap md:flex-wrap items-center gap-2 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar edge-fade-x -mx-4 px-4 md:mx-0 md:px-0 py-1">
+              {visibleCategories.map((cat) => {
+                const isActive = activeFilter === cat;
+                return (
+                  <button
+                    key={cat}
+                    id={`filter-${cat.toLowerCase()}`}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => setActiveFilter(cat)}
+                    className={`relative shrink-0 snap-start min-h-[44px] px-5 py-2.5 rounded-pill text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518] ${
+                      isActive
+                        ? 'text-black font-semibold'
+                        : 'text-[#B5B5C0] hover:text-white bg-white/[0.04] border border-white/[0.08]'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId={reducedMotion ? undefined : 'projects-filter-pill'}
+                        transition={{ duration: reducedMotion ? 0 : 0.22, ease: 'easeOut' }}
+                        className="absolute inset-0 rounded-pill -z-0"
+                        style={{ background: 'linear-gradient(135deg, #F5C518, #FFE57F)' }}
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="relative z-10 whitespace-nowrap">{cat}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
 
           {/* Grid */}
-          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <AnimatePresence mode="popLayout">
-              {filtered.map((project) => (
-                <ProjectCard key={project.id} project={project} />
-              ))}
-            </AnimatePresence>
-          </motion.div>
+          <section aria-label="Portfolio projects">
+            <motion.div
+              layout={!reducedMotion}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              <AnimatePresence mode="popLayout">
+                {filtered.map((item, idx) => (
+                  <ProjectShowcaseCard
+                    key={item.slug}
+                    item={item}
+                    index={idx}
+                    reducedMotion={reducedMotion}
+                    onSelect={handleOpenDetails}
+                  />
+                ))}
+              </AnimatePresence>
+            </motion.div>
 
-          {filtered.length === 0 && (
-            <div className="text-center py-20">
-              <p style={{ color: '#6B6B7A' }}>No projects in this category yet.</p>
-            </div>
-          )}
+            {filtered.length === 0 && (
+              <div className="text-center py-20">
+                <p className="text-base text-[#A0A0AA]">No projects in this category yet.</p>
+              </div>
+            )}
+          </section>
+
+          {/* Bottom Cross-link to Client Concepts */}
+          <section aria-label="Client Concepts cross-link" className="mt-16 sm:mt-20">
+            <motion.div
+              initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: reducedMotion ? 0 : 0.4 }}
+              className="relative overflow-hidden rounded-[24px] border p-7 sm:p-10 md:p-12 text-center"
+              style={{
+                background:
+                  'linear-gradient(135deg, rgba(245, 197, 24, 0.08) 0%, rgba(19, 20, 26, 0.96) 65%)',
+                borderColor: 'rgba(245, 197, 24, 0.26)',
+              }}
+            >
+              <div className="max-w-2xl mx-auto flex flex-col items-center gap-4 sm:gap-5">
+                <p
+                  className="text-xs font-semibold tracking-[0.2em] uppercase"
+                  style={{ color: '#F5C518' }}
+                >
+                  Client Archive
+                </p>
+                <h2
+                  className="font-display font-bold text-white leading-tight"
+                  style={{ fontSize: 'clamp(1.6rem, 3.6vw, 2.3rem)' }}
+                >
+                  Looking for work built for real businesses?
+                </h2>
+                <p className="text-base leading-relaxed max-w-[65ch]" style={{ color: '#B5B5C0' }}>
+                  Explore live concept websites and apps I designed for local stores, restaurants,
+                  consultants, and event brands.
+                </p>
+                <div className="pt-2">
+                  <Link
+                    to="/client-concepts"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-pill text-sm font-semibold text-black transition-transform [@media(hover:hover)]:hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518]"
+                    style={{ background: 'linear-gradient(135deg, #F5C518, #FFE57F)' }}
+                  >
+                    <span>See Client Concepts</span>
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          </section>
         </div>
       </main>
+
+      <ConceptDetailModal
+        concept={selectedProject}
+        onClose={handleCloseDetails}
+        reducedMotion={reducedMotion}
+      />
     </>
   );
 }

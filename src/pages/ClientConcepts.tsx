@@ -2,177 +2,21 @@ import { useState, useRef, useCallback } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ExternalLink, ArrowRight, ArrowUpRight, Eye, Sparkles } from 'lucide-react';
+import { ExternalLink, ArrowRight, Sparkles } from 'lucide-react';
 import {
   clientConcepts,
   clientConceptCategories,
-  type ClientConcept,
   type ClientConceptCategory,
 } from '../data/clientConcepts';
 import { SITE_URL, OG_IMAGE } from '../seo.config';
 import { breadcrumbSchema, clientConceptsCollectionSchema } from '../lib/schema';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import ConceptDetailModal from '../components/concepts/ConceptDetailModal';
-
-interface ConceptCardProps {
-  concept: ClientConcept;
-  index: number;
-  reducedMotion: boolean;
-  onSelect: (concept: ClientConcept, triggerEl: HTMLElement | null) => void;
-}
-
-function ConceptCard({ concept, index, reducedMotion, onSelect }: ConceptCardProps) {
-  const [imageLoaded, setImageLoaded] = useState(false);
-
-  const handleCardClick = (e: React.MouseEvent<HTMLElement>) => {
-    const target = e.target as HTMLElement;
-    if (target.closest('a, button')) return;
-    onSelect(concept, e.currentTarget);
-  };
-
-  return (
-    <motion.div
-      layout={!reducedMotion}
-      initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      exit={
-        reducedMotion
-          ? { opacity: 0 }
-          : { opacity: 0, scale: 0.96, transition: { duration: 0.15, delay: 0 } }
-      }
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{
-        duration: reducedMotion ? 0 : 0.25,
-        delay: reducedMotion ? 0 : Math.min(index * 0.05, 0.2),
-        ease: 'easeOut',
-      }}
-      className="h-full"
-    >
-      <article
-        onClick={handleCardClick}
-        className="group relative h-full flex flex-col overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#13141A]/90 md:backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.42)] transition-all duration-300 cursor-pointer [@media(hover:hover)]:hover:-translate-y-1.5 [@media(hover:hover)]:hover:border-[#F5C518]/30 [@media(hover:hover)]:hover:shadow-[0_16px_44px_rgba(0,0,0,0.55)]"
-      >
-        {/* 16:10 Thumbnail with skeleton placeholder */}
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0E0F14] border-b border-white/[0.06]">
-          {!imageLoaded && (
-            <div
-              className={`absolute inset-0 bg-white/[0.04] ${
-                reducedMotion ? '' : 'animate-pulse'
-              }`}
-              aria-hidden="true"
-            />
-          )}
-          <img
-            src={concept.thumbnail}
-            srcSet={concept.thumbnailSrcSet}
-            sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
-            width={1200}
-            height={750}
-            loading="lazy"
-            decoding="async"
-            alt={concept.thumbnailAlt}
-            onLoad={() => setImageLoaded(true)}
-            className={`w-full h-full object-cover transition-all duration-300 [@media(hover:hover)]:group-hover:scale-[1.04] ${
-              imageLoaded ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#13141A]/75 to-transparent"
-            aria-hidden="true"
-          />
-        </div>
-
-        {/* Body */}
-        <div className="flex flex-col flex-1 gap-4 p-5 sm:p-6">
-          {/* Category + Status */}
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#F5C518]">
-              {concept.category}
-            </span>
-            <span
-              className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full"
-              style={{
-                background: 'rgba(255, 255, 255, 0.04)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
-                color: '#A8A8B3',
-              }}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#A8A8B3]" aria-hidden="true" />
-              {concept.status}
-            </span>
-          </div>
-
-          {/* Title & Summary */}
-          <div className="flex flex-col gap-1.5">
-            <h2 className="font-display font-bold text-lg sm:text-xl text-white leading-snug">
-              {concept.title}
-            </h2>
-            <p className="text-base leading-relaxed text-[#A0A0AA] line-clamp-2 max-w-[65ch]">
-              {concept.summary}
-            </p>
-          </div>
-
-          {/* Cross-reference for Funnel Fix Pro & Vyoamax */}
-          {concept.featuredProjectSlug && (
-            <div>
-              <Link
-                to={`/projects/${concept.featuredProjectSlug}`}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F5C518] hover:text-white transition-colors py-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518]"
-              >
-                <span>Also featured in Projects</span>
-                <ArrowUpRight size={13} aria-hidden="true" />
-              </Link>
-            </div>
-          )}
-
-          {/* 3-4 Tech/Feature Tags */}
-          <div className="flex flex-wrap gap-1.5 mt-auto pt-1">
-            {concept.tags.slice(0, 4).map((tag) => (
-              <span
-                key={tag}
-                className="text-xs px-2.5 py-1 rounded-lg"
-                style={{
-                  background: 'rgba(255, 255, 255, 0.04)',
-                  color: '#B5B5C0',
-                  border: '1px solid rgba(255, 255, 255, 0.07)',
-                }}
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-
-          {/* Action Buttons */}
-          <div className="grid grid-cols-2 gap-2.5 pt-3 border-t border-white/[0.06]">
-            <a
-              href={concept.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-black transition-transform [@media(hover:hover)]:hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518]"
-              style={{ background: 'linear-gradient(135deg, #F5C518, #FFE57F)' }}
-            >
-              <span>Live Preview</span>
-              <ExternalLink size={14} aria-hidden="true" />
-            </a>
-
-            <button
-              type="button"
-              onClick={(e) => onSelect(concept, e.currentTarget)}
-              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-white bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.1] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518]"
-            >
-              <Eye size={14} aria-hidden="true" />
-              <span>Details</span>
-            </button>
-          </div>
-        </div>
-      </article>
-    </motion.div>
-  );
-}
+import ProjectShowcaseCard, { type ShowcaseItem } from '../components/concepts/ProjectShowcaseCard';
 
 export default function ClientConcepts() {
   const [activeFilter, setActiveFilter] = useState<'All' | ClientConceptCategory>('All');
-  const [selectedConcept, setSelectedConcept] = useState<ClientConcept | null>(null);
+  const [selectedConcept, setSelectedConcept] = useState<ShowcaseItem | null>(null);
   const triggerElRef = useRef<HTMLElement | null>(null);
   const reducedMotion = useReducedMotion();
 
@@ -182,7 +26,7 @@ export default function ClientConcepts() {
       : clientConcepts.filter((c) => c.category === activeFilter);
 
   const handleOpenDetails = useCallback(
-    (concept: ClientConcept, triggerEl: HTMLElement | null) => {
+    (concept: ShowcaseItem, triggerEl: HTMLElement | null) => {
       triggerElRef.current = triggerEl;
       setSelectedConcept(concept);
     },
@@ -342,9 +186,9 @@ export default function ClientConcepts() {
             >
               <AnimatePresence mode="popLayout">
                 {filtered.map((concept, idx) => (
-                  <ConceptCard
+                  <ProjectShowcaseCard
                     key={concept.slug}
-                    concept={concept}
+                    item={{ ...concept, kind: 'client-concept' }}
                     index={idx}
                     reducedMotion={reducedMotion}
                     onSelect={handleOpenDetails}

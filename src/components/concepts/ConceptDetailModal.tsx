@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink, CheckCircle2, ArrowUpRight, Layers } from 'lucide-react';
-import type { ClientConcept } from '../../data/clientConcepts';
+import { X, ExternalLink, CheckCircle2, ArrowUpRight, Layers, Github, Sparkles } from 'lucide-react';
+import type { ShowcaseItem } from './ProjectShowcaseCard';
 
 interface ConceptDetailModalProps {
-  concept: ClientConcept | null;
+  concept: ShowcaseItem | null;
   onClose: () => void;
   reducedMotion: boolean;
 }
@@ -176,16 +176,37 @@ export default function ConceptDetailModal({
             <div className="overflow-y-auto overscroll-contain p-5 sm:p-6 flex flex-col gap-5">
               {/* Thumbnail */}
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B0C10]">
-                <img
-                  src={concept.thumbnail}
-                  srcSet={concept.thumbnailSrcSet}
-                  sizes="(max-width: 640px) 100vw, 640px"
-                  width={1200}
-                  height={750}
-                  decoding="async"
-                  alt={concept.thumbnailAlt}
-                  className="w-full h-full object-cover"
-                />
+                {concept.thumbnail ? (
+                  <img
+                    src={concept.thumbnail}
+                    srcSet={concept.thumbnailSrcSet}
+                    sizes="(max-width: 640px) 100vw, 640px"
+                    width={1200}
+                    height={750}
+                    decoding="async"
+                    alt={concept.thumbnailAlt || `${concept.title} preview screenshot`}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div
+                    className="w-full h-full flex flex-col items-center justify-center p-6 text-center"
+                    style={{
+                      background: `radial-gradient(ellipse 85% 75% at 50% 30%, ${
+                        concept.accentColor || '#F5C518'
+                      }26, #0B0C10 75%)`,
+                    }}
+                  >
+                    <Sparkles
+                      size={28}
+                      style={{ color: concept.accentColor || '#F5C518' }}
+                      aria-hidden="true"
+                    />
+                    <span className="font-display font-bold text-xl text-white mt-3">
+                      {concept.title}
+                    </span>
+                    <span className="text-sm text-[#A0A0AA] mt-1">{concept.category}</span>
+                  </div>
+                )}
               </div>
 
               {/* Title + Description */}
@@ -219,6 +240,25 @@ export default function ConceptDetailModal({
                   <span className="flex items-center gap-2 text-sm font-semibold text-[#F5C518]">
                     <Layers size={16} aria-hidden="true" />
                     Also featured in Projects — read full case study
+                  </span>
+                  <ArrowUpRight size={16} className="text-[#F5C518] shrink-0" aria-hidden="true" />
+                </Link>
+              )}
+
+              {/* Full Case Study Link on /projects items */}
+              {concept.detailRoute && !concept.featuredProjectSlug && (
+                <Link
+                  to={concept.detailRoute}
+                  onClick={onClose}
+                  className="inline-flex items-center justify-between gap-3 px-4 py-3 rounded-xl border transition-colors hover:border-[#F5C518]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518]"
+                  style={{
+                    background: 'rgba(245, 197, 24, 0.08)',
+                    borderColor: 'rgba(245, 197, 24, 0.25)',
+                  }}
+                >
+                  <span className="flex items-center gap-2 text-sm font-semibold text-[#F5C518]">
+                    <Layers size={16} aria-hidden="true" />
+                    Open full project page
                   </span>
                   <ArrowUpRight size={16} className="text-[#F5C518] shrink-0" aria-hidden="true" />
                 </Link>
@@ -275,16 +315,29 @@ export default function ConceptDetailModal({
               >
                 Close
               </button>
-              <a
-                href={concept.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-pill text-sm font-semibold text-black transition-transform [@media(hover:hover)]:hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518]"
-                style={{ background: 'linear-gradient(135deg, #F5C518, #FFE57F)' }}
-              >
-                <span>Open Live Preview</span>
-                <ExternalLink size={15} aria-hidden="true" />
-              </a>
+              {concept.githubUrl && concept.githubUrl !== '#' && (
+                <a
+                  href={concept.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-pill text-sm font-semibold text-white border border-white/15 hover:bg-white/[0.08] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518]"
+                >
+                  <Github size={15} aria-hidden="true" />
+                  <span>Source</span>
+                </a>
+              )}
+              {concept.liveUrl && concept.liveUrl !== '#' && (
+                <a
+                  href={concept.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-pill text-sm font-semibold text-black transition-transform [@media(hover:hover)]:hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518]"
+                  style={{ background: 'linear-gradient(135deg, #F5C518, #FFE57F)' }}
+                >
+                  <span>Open Live Preview</span>
+                  <ExternalLink size={15} aria-hidden="true" />
+                </a>
+              )}
             </div>
           </motion.div>
         </div>
