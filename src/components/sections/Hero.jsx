@@ -137,14 +137,24 @@ export default function Hero() {
               Hi, I&apos;m 👋
             </motion.span>
 
-            {/* Name — yellow to white gradient */}
+            {/* Name + core SEO descriptor inside single semantic H1 */}
             <motion.h1
               id="hero-heading"
               variants={itemVariants}
-              className="font-display font-bold leading-none text-yellow-400 bg-gradient-to-r from-yellow-400 via-amber-200 to-white bg-clip-text text-transparent"
-              style={{ fontSize: 'clamp(2.5rem, 7vw, 5.5rem)' }}
+              className="flex flex-col gap-3"
             >
-              Kavya Agrawal
+              <span
+                className="font-display font-bold leading-none text-yellow-400 bg-gradient-to-r from-yellow-400 via-amber-200 to-white bg-clip-text text-transparent"
+                style={{ fontSize: 'clamp(2.5rem, 7vw, 5.5rem)' }}
+              >
+                Kavya Agrawal
+              </span>
+              <span
+                className="font-display font-semibold text-slate-200 tracking-tight"
+                style={{ fontSize: 'clamp(1.05rem, 2.1vw, 1.4rem)', lineHeight: 1.35 }}
+              >
+                Website and Software Developer in Kanpur
+              </span>
             </motion.h1>
 
             {/* Role cycle */}
@@ -237,7 +247,7 @@ export default function Hero() {
                     src={profilePhoto320}
                     srcSet={`${profilePhoto320} 320w, ${profilePhoto640} 640w`}
                     sizes="(max-width: 639px) 256px, 320px"
-                    alt="Kavya Agrawal — Full Stack Developer and SaaS Architect based in India"
+                    alt="Kavya Agrawal — Website and software developer in Kanpur, Uttar Pradesh"
                     className="w-full h-full object-cover object-top"
                     width="320"
                     height="320"

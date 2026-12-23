@@ -38,12 +38,59 @@ export const LOCATION = {
 
 // ── Open Graph & Assets ──────────────────────────────────────────
 export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
-export const OG_IMAGE_ALT = `${PERSON_NAME} — Website, App & B2B SaaS Developer in Kanpur, India`;
+export const OG_IMAGE_ALT = `${PERSON_NAME} — Website and Software Developer in Kanpur, India`;
+
+export const OG_IMAGES = {
+  home: {
+    url: `${SITE_URL}/og/home.jpg`,
+    alt: 'Kavya Agrawal — Website and Software Developer in Kanpur, Uttar Pradesh',
+  },
+  about: {
+    url: `${SITE_URL}/og/about.jpg`,
+    alt: 'About Kavya Agrawal — Full-Stack Website, App & SaaS Developer in Kanpur',
+  },
+  projects: {
+    url: `${SITE_URL}/og/projects.jpg`,
+    alt: 'Showcase Software Projects by Kavya Agrawal — FreelanceCRM & Craft Stock Manager',
+  },
+  clientConcepts: {
+    url: `${SITE_URL}/og/client-concepts.jpg`,
+    alt: 'Client Concept Websites & Web Apps Built by Kavya Agrawal',
+  },
+  clients: {
+    url: `${SITE_URL}/og/clients.jpg`,
+    alt: 'Client Websites & Case Studies in Kanpur — Including SGMIC',
+  },
+  contact: {
+    url: `${SITE_URL}/og/contact.jpg`,
+    alt: 'Contact Kavya Agrawal — Hire Website & Software Developer in Kanpur (+91 84670 78545)',
+  },
+  'website-development-kanpur': {
+    url: `${SITE_URL}/og/service-website-kanpur.jpg`,
+    alt: 'Custom Website Development in Kanpur by Kavya Agrawal',
+  },
+  'app-development-kanpur': {
+    url: `${SITE_URL}/og/service-app-kanpur.jpg`,
+    alt: 'Flutter Mobile & Web Application Development in Kanpur by Kavya Agrawal',
+  },
+  'saas-development': {
+    url: `${SITE_URL}/og/service-saas.jpg`,
+    alt: 'Custom Software & B2B SaaS Development by Kavya Agrawal',
+  },
+  privacy: {
+    url: `${SITE_URL}/og/home.jpg`,
+    alt: 'Privacy Policy — Kavya Agrawal Portfolio',
+  },
+  terms: {
+    url: `${SITE_URL}/og/home.jpg`,
+    alt: 'Terms of Service — Kavya Agrawal Portfolio',
+  },
+};
 
 // ── Default Meta (Home) ───────────────────────────────────────────
-export const DEFAULT_TITLE = `${PERSON_NAME} | Software, Website & SaaS Developer Kanpur`;
+export const DEFAULT_TITLE = `${PERSON_NAME} | Website & Software Developer in Kanpur`;
 export const DEFAULT_DESCRIPTION =
-  'Kavya Agrawal — website, mobile app & B2B SaaS developer in Kanpur building fast React, Next.js, Flutter & AI software.';
+  'Kavya Agrawal is a website and software developer in Kanpur building fast React, Next.js, Flutter & B2B SaaS apps. Call +91 84670 78545 for a quote.';
 
 // ── Primary Host ──────────────────────────────────────────────────
 export const NETLIFY_URL = 'https://kavyagrawal.netlify.app';

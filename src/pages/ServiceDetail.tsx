@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { getServiceBySlug, services } from '../data/services';
 import { contactInfo } from '../data/social';
-import { SITE_URL, OG_IMAGE } from '../seo.config';
+import { SITE_URL, OG_IMAGES } from '../seo.config';
 import {
   breadcrumbSchema,
   faqSchema,
@@ -42,6 +42,7 @@ export default function ServiceDetail() {
 
   const otherServices = services.filter((s) => s.slug !== service.slug);
   const canonicalUrl = `${SITE_URL}/services/${service.slug}`;
+  const serviceOg = OG_IMAGES[service.slug as keyof typeof OG_IMAGES] || OG_IMAGES.home;
 
   return (
     <>
@@ -57,11 +58,13 @@ export default function ServiceDetail() {
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:title" content={service.metaTitle} />
         <meta property="og:description" content={service.metaDescription} />
-        <meta property="og:image" content={OG_IMAGE} />
+        <meta property="og:image" content={serviceOg.url} />
+        <meta property="og:image:alt" content={serviceOg.alt} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={service.metaTitle} />
         <meta name="twitter:description" content={service.metaDescription} />
-        <meta name="twitter:image" content={OG_IMAGE} />
+        <meta name="twitter:image" content={serviceOg.url} />
+        <meta name="twitter:image:alt" content={serviceOg.alt} />
         <script type="application/ld+json">{JSON.stringify(serviceSchema(service))}</script>
         <script type="application/ld+json">{JSON.stringify(professionalServiceSchema())}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema(service.faqs))}</script>
@@ -390,7 +393,7 @@ export default function ServiceDetail() {
                 <Sparkles size={20} className="text-[#F5C518] mb-2" aria-hidden="true" />
                 <h3 className="font-display font-bold text-lg text-white">Ready to Start?</h3>
                 <p className="text-sm text-[#B5B5C0] mt-1">
-                  Call {contactInfo.phone} or send your project brief for a clear timeline and quote.
+                  Kavya Agrawal · Kanpur, Uttar Pradesh — call {contactInfo.phone} or send your project brief for a clear timeline and quote.
                 </p>
               </div>
               <Link

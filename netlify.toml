@@ -48,16 +48,16 @@
   status = 404
   force = true
 
-# ── TODO: Custom domain 301 redirect ─────────────────────────────────────
-# Once you purchase your custom domain (e.g. kavyagrawal.dev), uncomment
-# the block below and replace YOUR_CUSTOM_DOMAIN with your actual domain.
-# This will redirect the Netlify subdomain to your custom domain (SEO benefit).
-#
-# [[redirects]]
-#   from = "https://kavyagrawal.netlify.app/*"
-#   to = "https://YOUR_CUSTOM_DOMAIN/:splat"
-#   status = 301
-#   force = true
+# ── Static OG images pass-through ───────────────────────────────────────
+[[redirects]]
+  from = "/og/*"
+  to = "/og/:splat"
+  status = 200
+  force = true
+
+# ── Primary Host ─────────────────────────────────────────────────────────
+# Canonical production host is https://kavyagrawal.netlify.app
+# Non-root routes use no trailing slash (served as flat HTML files: /about -> dist/about.html)
 
 # ── SPA fallback (must be last redirect) ─────────────────────────────────
 [[redirects]]
@@ -126,7 +126,12 @@
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
+  for = "/og/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
   for = "/og-image.jpg"
   [headers.values]
-    Cache-Control = "public, max-age=86400"
+    Cache-Control = "public, max-age=604800"
 

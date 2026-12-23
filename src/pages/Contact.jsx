@@ -8,7 +8,7 @@ import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { socialLinks, contactInfo } from '../data/social';
 import Badge from '../components/ui/Badge';
-import { SITE_URL, OG_IMAGE } from '../seo.config';
+import { SITE_URL, OG_IMAGES } from '../seo.config';
 import { breadcrumbSchema, personSchema, professionalServiceSchema } from '../lib/schema';
 
 const contactSchema = z.object({
@@ -108,11 +108,13 @@ export default function Contact() {
         <meta property="og:url" content={`${SITE_URL}/contact`} />
         <meta property="og:title" content="Contact Kavya Agrawal | Hire Developer in Kanpur" />
         <meta property="og:description" content="Hire Kavya Agrawal in Kanpur for website development, Flutter mobile apps, or B2B SaaS engineering. Call +91 84670 78545." />
-        <meta property="og:image" content={OG_IMAGE} />
+        <meta property="og:image" content={OG_IMAGES.contact.url} />
+        <meta property="og:image:alt" content={OG_IMAGES.contact.alt} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Contact Kavya Agrawal | Hire Developer in Kanpur" />
-        <meta name="twitter:description" content="Hire Kavya Agrawal in Kanpur for website development, Flutter mobile apps, or B2B SaaS engineering." />
-        <meta name="twitter:image" content={OG_IMAGE} />
+        <meta name="twitter:description" content="Hire Kavya Agrawal in Kanpur for website development, Flutter mobile apps, or B2B SaaS engineering. Call +91 84670 78545." />
+        <meta name="twitter:image" content={OG_IMAGES.contact.url} />
+        <meta name="twitter:image:alt" content={OG_IMAGES.contact.alt} />
         <script type="application/ld+json">{JSON.stringify(personSchema())}</script>
         <script type="application/ld+json">{JSON.stringify(professionalServiceSchema())}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema([

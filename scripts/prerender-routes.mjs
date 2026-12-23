@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { buildSync } from 'esbuild';
 
@@ -23,19 +24,52 @@ function loadModule(relPath) {
   return import(dataUrl);
 }
 
-const { SITE_URL, EMAIL, PHONE_DISPLAY } = await loadModule('src/seo.config.js');
+function getLastModDate(relFiles = []) {
+  const dates = [];
+  for (const rel of relFiles) {
+    const abs = path.join(ROOT_DIR, rel);
+    try {
+      const gitDate = execFileSync('git', ['log', '-1', '--format=%cs', '--', rel], {
+        cwd: ROOT_DIR,
+        encoding: 'utf-8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(gitDate)) {
+        dates.push(gitDate);
+        continue;
+      }
+    } catch {
+      // Fallback to file mtime
+    }
+    try {
+      const stat = fs.statSync(abs);
+      dates.push(stat.mtime.toISOString().slice(0, 10));
+    } catch {
+      // ignore missing files
+    }
+  }
+  if (dates.length === 0) return new Date().toISOString().slice(0, 10);
+  dates.sort();
+  return dates[dates.length - 1];
+}
+
+const { SITE_URL, EMAIL, PHONE_DISPLAY, OG_IMAGES } = await loadModule('src/seo.config.js');
 const { projects } = await loadModule('src/data/projects.js');
 const {
   breadcrumbSchema,
+  clientConceptsCollectionSchema,
   faqSchema,
   personSchema,
   professionalServiceSchema,
   projectItemListSchema,
+  serviceSchema,
   softwareApplicationSchema,
   organizationSchema,
 } = await loadModule('src/lib/schema.js');
 const { services } = await loadModule('src/data/services.ts');
 const { clientConcepts } = await loadModule('src/data/clientConcepts.ts');
+
+const showcaseProjects = projects.filter((p) => p.kind === 'showcase');
 
 function escHtml(str = '') {
   return String(str)
@@ -43,6 +77,18 @@ function escHtml(str = '') {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+function replaceMeta(html, attrName, attrVal, content) {
+  const re = new RegExp(
+    `<meta[^>]*${attrName}="${attrVal}"[^>]*>`,
+    'i'
+  );
+  const tag = `<meta data-rh="true" ${attrName}="${attrVal}" content="${escHtml(content)}" />`;
+  if (re.test(html)) {
+    return html.replace(re, tag);
+  }
+  return html.replace('</head>', `    ${tag}\n  </head>`);
 }
 
 const navHtml = `
@@ -83,7 +129,17 @@ const footerHtml = `
       </footer>`;
 
 function buildRouteDocument(baseHtml, routeConfig) {
-  const { routePath, title, description, ogType = 'website', schemas = [], mainHtml } = routeConfig;
+  const {
+    routePath,
+    title,
+    description,
+    ogType = 'website',
+    ogImage = OG_IMAGES.home.url,
+    ogImageAlt = OG_IMAGES.home.alt,
+    schemas = [],
+    mainHtml,
+  } = routeConfig;
+
   const canonical = `${SITE_URL}${routePath}`;
   const jsonLdScripts = schemas
     .map((s) => `    <script type="application/ld+json">${JSON.stringify(s)}</script>`)
@@ -91,68 +147,68 @@ function buildRouteDocument(baseHtml, routeConfig) {
 
   let html = baseHtml;
 
-  // Replace head metadata
+  // Head title & canonical
   html = html.replace(
     /<title[^>]*>[\s\S]*?<\/title>/,
     `<title data-rh="true">${escHtml(title)}</title>`
   );
   html = html.replace(
-    /<meta data-rh="true" name="description" content="[^"]*"\s*\/?>/,
-    `<meta data-rh="true" name="description" content="${escHtml(description)}" />`
-  );
-  html = html.replace(
-    /<link data-rh="true" rel="canonical" href="[^"]*"\s*\/?>/,
+    /<link[^>]*rel="canonical"[^>]*>/i,
     `<link data-rh="true" rel="canonical" href="${escHtml(canonical)}" />`
   );
-  html = html.replace(
-    /<meta data-rh="true" property="og:type" content="[^"]*"\s*\/?>/,
-    `<meta data-rh="true" property="og:type" content="${escHtml(ogType)}" />`
-  );
-  html = html.replace(
-    /<meta data-rh="true" property="og:url" content="[^"]*"\s*\/?>/,
-    `<meta data-rh="true" property="og:url" content="${escHtml(canonical)}" />`
-  );
-  html = html.replace(
-    /<meta data-rh="true" property="og:title" content="[^"]*"\s*\/?>/,
-    `<meta data-rh="true" property="og:title" content="${escHtml(title)}" />`
-  );
-  html = html.replace(
-    /<meta data-rh="true" property="og:description" content="[^"]*"\s*\/?>/,
-    `<meta data-rh="true" property="og:description" content="${escHtml(description)}" />`
-  );
-  html = html.replace(
-    /<meta data-rh="true" name="twitter:title" content="[^"]*"\s*\/?>/,
-    `<meta data-rh="true" name="twitter:title" content="${escHtml(title)}" />`
-  );
-  html = html.replace(
-    /<meta data-rh="true" name="twitter:description" content="[^"]*"\s*\/?>/,
-    `<meta data-rh="true" name="twitter:description" content="${escHtml(description)}" />`
-  );
+
+  // Meta tags
+  html = replaceMeta(html, 'name', 'description', description);
+  html = replaceMeta(html, 'property', 'og:type', ogType);
+  html = replaceMeta(html, 'property', 'og:url', canonical);
+  html = replaceMeta(html, 'property', 'og:title', title);
+  html = replaceMeta(html, 'property', 'og:description', description);
+  html = replaceMeta(html, 'property', 'og:image', ogImage);
+  html = replaceMeta(html, 'property', 'og:image:alt', ogImageAlt);
+  html = replaceMeta(html, 'name', 'twitter:title', title);
+  html = replaceMeta(html, 'name', 'twitter:description', description);
+  html = replaceMeta(html, 'name', 'twitter:image', ogImage);
+  html = replaceMeta(html, 'name', 'twitter:image:alt', ogImageAlt);
 
   // Replace static homepage JSON-LD block with route-specific JSON-LD
+  const jsonLdRe = /<!-- ── JSON-LD: Unified Master Knowledge Graph[\s\S]*?<\/script>/;
+  if (!jsonLdRe.test(html)) {
+    throw new Error(`Failed to locate homepage JSON-LD block when building ${routePath}`);
+  }
   html = html.replace(
-    /<!-- ── JSON-LD: Unified Master Knowledge Graph[\s\S]*?<\/script>/,
+    jsonLdRe,
     `<!-- ── JSON-LD: Route-Specific Structured Data ────────────── -->\n${jsonLdScripts}`
   );
 
-  // Replace static crawler #root inner HTML with route-specific semantic HTML
-  html = html.replace(
-    /<div id="root">[\s\S]*?<\/div>\s*\n\s*<script type="module"/,
-    `<div id="root">${navHtml}\n      <main id="main-content">\n${mainHtml}\n      </main>${footerHtml}\n    </div>\n\n    <script type="module"`
-  );
+  // Replace <div id="root">...</div> cleanly up to </body>
+  const rootStart = html.indexOf('<div id="root">');
+  const bodyEnd = html.lastIndexOf('</body>');
+  if (rootStart === -1 || bodyEnd === -1 || bodyEnd <= rootStart) {
+    throw new Error(`Failed to locate #root container when building ${routePath}`);
+  }
+
+  const newRoot = `<div id="root">${navHtml}\n      <main id="main-content">\n${mainHtml}\n      </main>${footerHtml}\n    </div>\n  `;
+  html = html.slice(0, rootStart) + newRoot + html.slice(bodyEnd);
 
   return html;
 }
 
 const baseHtml = fs.readFileSync(DIST_INDEX, 'utf-8');
+const homeH1Match = baseHtml.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+const homeH1Text = homeH1Match ? homeH1Match[1].replace(/<[^>]+>/g, '').trim() : '';
 
 const routeConfigs = [
   {
     routePath: '/about',
-    title: 'About Kavya Agrawal | Full-Stack Developer in Kanpur',
+    title: 'About Kavya Agrawal | Website & Software Developer Kanpur',
     description:
-      'Meet Kavya Agrawal, full-stack software, website, and Flutter app developer in Kanpur building React, Next.js & SaaS products.',
+      'Meet Kavya Agrawal, a website, software, and Flutter app developer in Kanpur building React, Next.js, and B2B SaaS products for local and global teams.',
     ogType: 'profile',
+    ogImage: OG_IMAGES.about.url,
+    ogImageAlt: OG_IMAGES.about.alt,
+    priority: '0.8',
+    changefreq: 'monthly',
+    sources: ['src/pages/About.jsx', 'src/data/education.js'],
     schemas: [
       personSchema(),
       breadcrumbSchema([
@@ -163,19 +219,26 @@ const routeConfigs = [
     mainHtml: `
         <section>
           <h1>About Kavya Agrawal</h1>
-          <p>I am Kavya Agrawal, a full-stack software, website, and B2B SaaS developer based in Kanpur, Uttar Pradesh, India.</p>
-          <p>I build fast React and Next.js business websites, cross-platform Flutter mobile apps, and multi-tenant SaaS platforms with Node.js, Python FastAPI, PostgreSQL, Stripe, and Razorpay.</p>
-          <p>Local Kanpur deliveries include the dual-language portal for Saraswati Gyan Mandir Inter College (SGMIC) and live business concepts for Kanpur brands.</p>
-          <p><a href="/services/website-development-kanpur">Website Development in Kanpur</a> | <a href="/services/app-development-kanpur">App Development in Kanpur</a> | <a href="/services/saas-development">SaaS Development</a></p>
+          <p>I am Kavya Agrawal, a website, software, and B2B SaaS developer based in Kanpur, Uttar Pradesh, India. I turn complex business ideas into fast, maintainable digital products—ranging from local school and hospitality portals in Kanpur to SaaS prototypes and Flutter mobile applications.</p>
+          <h2>Engineering Philosophy</h2>
+          <p>My work focuses on three core pillars: fast page loads and clean Core Web Vitals, maintainable typed TypeScript codebases, and practical business outcomes such as clearer lead capture and reliable software workflows.</p>
+          <h2>Selected Experience &amp; Creative Work</h2>
+          <p>I delivered the official dual-language portal for Saraswati Gyan Mandir Inter College (SGMIC) in Kanpur, designed live client concept sites for local food, consulting, and event brands, and built demo SaaS and Flutter applications. Outside software engineering, I pursue photography, video editing, and graphic design.</p>
+          <p><a href="/services/website-development-kanpur">Website Development in Kanpur</a> | <a href="/services/app-development-kanpur">App Development in Kanpur</a> | <a href="/services/saas-development">SaaS Development</a> | <a href="/contact">Contact Kavya Agrawal</a></p>
         </section>`,
   },
   {
     routePath: '/projects',
-    title: 'Projects | Software, SaaS & Web Apps — Kavya Agrawal',
+    title: 'Projects | SaaS & Web App Showcases — Kavya Agrawal',
     description:
-      'Explore production SaaS, AI, web, and Flutter apps engineered by Kavya Agrawal—including VectorCyb, Freelancer CRM, Signal Scout & SafeGuard AI.',
+      'Explore live showcase web apps built by Kavya Agrawal in Kanpur—FreelanceCRM (auth-gated demo) and Craft Stock Manager (offline-first LocalStorage demo).',
+    ogImage: OG_IMAGES.projects.url,
+    ogImageAlt: OG_IMAGES.projects.alt,
+    priority: '0.9',
+    changefreq: 'weekly',
+    sources: ['src/pages/Projects.jsx', 'src/data/projects.js'],
     schemas: [
-      projectItemListSchema(projects),
+      projectItemListSchema(showcaseProjects),
       breadcrumbSchema([
         { name: 'Home', url: `${SITE_URL}/` },
         { name: 'Projects', url: `${SITE_URL}/projects` },
@@ -183,45 +246,40 @@ const routeConfigs = [
     ],
     mainHtml: `
         <section>
-          <h1>My Projects — Software, SaaS &amp; App Portfolio</h1>
-          <p>Production SaaS platforms, web applications, Chrome extensions, and Flutter mobile apps engineered by Kavya Agrawal in Kanpur, India.</p>
-          ${projects
+          <h1>My Projects — SaaS &amp; Web App Showcases</h1>
+          <p>Live showcase web apps engineered with React, TypeScript, and modern browser workflows by Kavya Agrawal in Kanpur.</p>
+          ${showcaseProjects
             .map(
               (p) => `
           <article>
             <h2><a href="/projects/${escHtml(p.slug)}">${escHtml(p.title)}</a></h2>
-            <p>${escHtml(p.tagline)}</p>
-            <p>${escHtml(p.whatItIs)}</p>
+            <p><strong>Status:</strong> ${escHtml(p.demoLabel || p.status || 'Showcase')} | <strong>Category:</strong> ${escHtml(p.category)}</p>
+            ${
+              p.thumbnail
+                ? `<img src="${escHtml(p.thumbnail)}" alt="${escHtml(p.thumbnailAlt || p.title)}" width="1200" height="750" loading="lazy" decoding="async" />`
+                : ''
+            }
+            <p>${escHtml(p.description || p.tagline)}</p>
             <p>Tech: ${escHtml(p.tech.join(', '))}</p>
+            <p><a href="${escHtml(p.liveUrl)}" rel="noopener noreferrer">Live Preview</a> | <a href="/projects/${escHtml(p.slug)}">Project Details</a></p>
           </article>`
             )
             .join('\n')}
+          <p>Looking for work built for real businesses? <a href="/client-concepts">See Client Concepts</a>.</p>
         </section>`,
   },
   {
     routePath: '/client-concepts',
-    title: 'Client Concepts | Business Websites — Kavya Agrawal',
+    title: 'Client Concepts | Live Business Sites — Kavya Agrawal',
     description:
-      'Explore 6 live business websites and web apps built by Kavya Agrawal across food, consulting, events, SaaS, and 3D portfolios.',
+      'Browse 6 live business websites and web app concepts designed and built by Kavya Agrawal across food, consulting, events, SaaS, and 3D portfolios.',
+    ogImage: OG_IMAGES.clientConcepts.url,
+    ogImageAlt: OG_IMAGES.clientConcepts.alt,
+    priority: '0.85',
+    changefreq: 'monthly',
+    sources: ['src/pages/ClientConcepts.tsx', 'src/data/clientConcepts.ts'],
     schemas: [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'CollectionPage',
-        url: `${SITE_URL}/client-concepts`,
-        name: 'Client Concepts — Kavya Agrawal',
-        description:
-          'Websites and apps designed and built for real businesses as live portfolio concepts.',
-        mainEntity: {
-          '@type': 'ItemList',
-          numberOfItems: clientConcepts.length,
-          itemListElement: clientConcepts.map((c, idx) => ({
-            '@type': 'ListItem',
-            position: idx + 1,
-            name: c.title,
-            url: c.liveUrl,
-          })),
-        },
-      },
+      clientConceptsCollectionSchema(clientConcepts),
       breadcrumbSchema([
         { name: 'Home', url: `${SITE_URL}/` },
         { name: 'Projects', url: `${SITE_URL}/projects` },
@@ -238,18 +296,30 @@ const routeConfigs = [
           <article>
             <h2>${escHtml(c.title)}</h2>
             <p><strong>Category:</strong> ${escHtml(c.category)} | <strong>Status:</strong> ${escHtml(c.status)}</p>
+            <img src="${escHtml(c.thumbnail)}" alt="${escHtml(c.thumbnailAlt)}" width="1200" height="750" loading="lazy" decoding="async" />
             <p>${escHtml(c.description)}</p>
-            <p><a href="${escHtml(c.liveUrl)}" rel="noopener noreferrer">Live Preview</a></p>
+            <p>Tags: ${escHtml(c.tags.join(', '))}</p>
+            <p><a href="${escHtml(c.liveUrl)}" rel="noopener noreferrer">Live Preview</a>${
+                c.featuredProjectSlug
+                  ? ` | <a href="/projects/${escHtml(c.featuredProjectSlug)}">Project Overview</a>`
+                  : ''
+              }</p>
           </article>`
             )
             .join('\n')}
+          <p>Want a site like one of these for your business? <a href="/contact">Start a Project</a>.</p>
         </section>`,
   },
   {
     routePath: '/clients',
-    title: 'Clients & Case Studies | Kavya Agrawal Kanpur',
+    title: 'Clients & Case Studies | Kanpur — Kavya Agrawal',
     description:
-      'Client websites and school portals engineered by Kavya Agrawal in Kanpur, including Saraswati Gyan Mandir Inter College (SGMIC).',
+      'Explore client websites and school portals delivered by Kavya Agrawal in Kanpur, including Saraswati Gyan Mandir Inter College (SGMIC) and local brands.',
+    ogImage: OG_IMAGES.clients.url,
+    ogImageAlt: OG_IMAGES.clients.alt,
+    priority: '0.8',
+    changefreq: 'monthly',
+    sources: ['src/pages/Clients.jsx'],
     schemas: [
       professionalServiceSchema(),
       breadcrumbSchema([
@@ -260,11 +330,18 @@ const routeConfigs = [
     mainHtml: `
         <section>
           <h1>Clients &amp; Case Studies — Kanpur &amp; Global</h1>
-          <p>Partnering with schools, local businesses, and startups in Kanpur and worldwide.</p>
+          <p>Partnering with schools, businesses, and organizations to build fast, accessible web portals and user experiences.</p>
           <article>
             <h2>Saraswati Gyan Mandir Inter College (SGMIC), Kanpur</h2>
-            <p>Designed and developed the official bilingual English &amp; Hindi website (<a href="https://sgmic.in/" rel="noopener noreferrer">sgmic.in</a>) and educational portal (<a href="https://sgmic.edu.in/" rel="noopener noreferrer">sgmic.edu.in</a>) for SGMIC in Azad Nagar, Kanpur.</p>
+            <p>Designed and developed the official bilingual English &amp; Hindi website (<a href="https://sgmic.in/" rel="noopener noreferrer">sgmic.in</a>) and educational portal (<a href="https://sgmic.edu.in/" rel="noopener noreferrer">sgmic.edu.in</a>) for SGMIC in Azad Nagar, Kanpur (Classes PG to 12th).</p>
+            <ul>
+              <li>Dual-language English &amp; Hindi switcher for students and parents</li>
+              <li>Structured 3-step admissions guide and document checklist</li>
+              <li>Digital showcase of Computer Labs, Science Labs, Library, and AV rooms</li>
+              <li>Leadership &amp; faculty information hub</li>
+            </ul>
           </article>
+          <p>Ready to discuss your organization&apos;s website or app? Call <a href="tel:+918467078545">${PHONE_DISPLAY}</a> or visit <a href="/contact">Contact Kavya Agrawal</a>.</p>
         </section>`,
   },
   {
@@ -272,6 +349,11 @@ const routeConfigs = [
     title: 'Contact Kavya Agrawal | Hire Developer in Kanpur',
     description:
       'Hire Kavya Agrawal in Kanpur for website development, Flutter mobile apps, or B2B SaaS engineering. Call +91 84670 78545 or send a project brief.',
+    ogImage: OG_IMAGES.contact.url,
+    ogImageAlt: OG_IMAGES.contact.alt,
+    priority: '0.85',
+    changefreq: 'monthly',
+    sources: ['src/pages/Contact.jsx', 'src/data/social.js'],
     schemas: [
       personSchema(),
       professionalServiceSchema(),
@@ -283,8 +365,9 @@ const routeConfigs = [
     mainHtml: `
         <section>
           <h1>Contact Kavya Agrawal — Kanpur</h1>
-          <p>Need a fast business website, Flutter mobile app, or custom B2B SaaS software? Call directly or send your project brief.</p>
+          <p>Need a fast business website, Flutter mobile app, or custom software built? Reach out directly by phone, email, or project brief.</p>
           <ul>
+            <li><strong>Name:</strong> Kavya Agrawal</li>
             <li><strong>Phone:</strong> <a href="tel:+918467078545">${PHONE_DISPLAY}</a></li>
             <li><strong>Email:</strong> <a href="mailto:${EMAIL}">${EMAIL}</a></li>
             <li><strong>Location:</strong> Kanpur, Uttar Pradesh 208001, India</li>
@@ -292,13 +375,23 @@ const routeConfigs = [
           </ul>
           <h2>Kanpur &amp; Global Development Services</h2>
           <p>Available for in-person meetings in Kanpur Nagar and remote collaboration worldwide with full source-code ownership.</p>
+          <ul>
+            <li><a href="/services/website-development-kanpur">Website Development in Kanpur</a></li>
+            <li><a href="/services/app-development-kanpur">Mobile App Development in Kanpur</a></li>
+            <li><a href="/services/saas-development">Custom Software &amp; B2B SaaS Development</a></li>
+          </ul>
         </section>`,
   },
   {
     routePath: '/privacy-policy',
-    title: 'Privacy Policy — Kavya Agrawal',
+    title: 'Privacy Policy — Kavya Agrawal | Kanpur Web Developer',
     description:
-      "Privacy Policy for Kavya Agrawal's portfolio website. Learn how contact inquiries and technical data are handled and protected.",
+      'Read how Kavya Agrawal handles contact form inquiries, technical data, and privacy protections on the portfolio website kavyagrawal.netlify.app.',
+    ogImage: OG_IMAGES.privacy.url,
+    ogImageAlt: OG_IMAGES.privacy.alt,
+    priority: '0.3',
+    changefreq: 'yearly',
+    sources: ['src/pages/PrivacyPolicy.jsx'],
     schemas: [
       breadcrumbSchema([
         { name: 'Home', url: `${SITE_URL}/` },
@@ -308,14 +401,20 @@ const routeConfigs = [
     mainHtml: `
         <section>
           <h1>Privacy Policy</h1>
-          <p>Privacy practices for ${escHtml(SITE_URL)}, operated by Kavya Agrawal in Kanpur, India.</p>
+          <p>Last updated: December 2026. This Privacy Policy describes how contact form inquiries (name, email, project type, message) submitted on ${escHtml(SITE_URL)} are processed via Web3Forms solely to reply to your request. Operated by Kavya Agrawal in Kanpur, Uttar Pradesh, India.</p>
+          <p>For privacy requests, visit <a href="/contact">Contact Kavya Agrawal</a>.</p>
         </section>`,
   },
   {
     routePath: '/terms-of-service',
-    title: 'Terms of Service — Kavya Agrawal',
+    title: 'Terms of Service — Kavya Agrawal | Kanpur Web Developer',
     description:
-      "Terms of Service for Kavya Agrawal's portfolio website, software engineering, and web consulting services.",
+      'Terms of Service governing use of kavyagrawal.netlify.app, project demos, and software engineering consulting inquiries with Kavya Agrawal in Kanpur.',
+    ogImage: OG_IMAGES.terms.url,
+    ogImageAlt: OG_IMAGES.terms.alt,
+    priority: '0.3',
+    changefreq: 'yearly',
+    sources: ['src/pages/TermsOfService.jsx'],
     schemas: [
       breadcrumbSchema([
         { name: 'Home', url: `${SITE_URL}/` },
@@ -325,29 +424,26 @@ const routeConfigs = [
     mainHtml: `
         <section>
           <h1>Terms of Service</h1>
-          <p>Terms governing use of ${escHtml(SITE_URL)} and consulting inquiries with Kavya Agrawal.</p>
+          <p>Last updated: December 2026. Terms governing use of ${escHtml(SITE_URL)}, portfolio demos, external links, and software consulting inquiries with Kavya Agrawal in Kanpur, India.</p>
+          <p>Questions about these terms? Visit <a href="/contact">Contact Kavya Agrawal</a>.</p>
         </section>`,
   },
 ];
 
-// Dedicated Service pages
+// Dedicated Service pages (each with own intro, deliverables, process, relevant work, FAQ, contact CTA & NAP)
 for (const svc of services) {
+  const og = OG_IMAGES[svc.slug] || OG_IMAGES.home;
   routeConfigs.push({
     routePath: `/services/${svc.slug}`,
     title: svc.metaTitle,
     description: svc.metaDescription,
+    ogImage: og.url,
+    ogImageAlt: og.alt,
+    priority: '0.95',
+    changefreq: 'monthly',
+    sources: ['src/pages/ServiceDetail.tsx', 'src/data/services.ts'],
     schemas: [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'Service',
-        '@id': `${SITE_URL}/services/${svc.slug}#service`,
-        name: svc.schemaName,
-        serviceType: svc.serviceType,
-        description: svc.metaDescription,
-        url: `${SITE_URL}/services/${svc.slug}`,
-        provider: { '@id': `${SITE_URL}/#localbusiness` },
-        areaServed: svc.areaServed,
-      },
+      serviceSchema(svc),
       professionalServiceSchema(),
       faqSchema(svc.faqs),
       breadcrumbSchema([
@@ -359,56 +455,76 @@ for (const svc of services) {
         <section>
           <h1>${escHtml(svc.h1)}</h1>
           <p>${escHtml(svc.leadSummary)}</p>
-          <p><a href="tel:+918467078545">Call ${PHONE_DISPLAY}</a> | <a href="/contact">Request Free Project Quote</a></p>
+          <p><strong>Provider:</strong> Kavya Agrawal · <strong>Location:</strong> Kanpur, Uttar Pradesh, India · <strong>Phone:</strong> <a href="tel:+918467078545">${PHONE_DISPLAY}</a></p>
+          <p><a href="/contact">Request Free Project Quote</a> | <a href="tel:+918467078545">Call ${PHONE_DISPLAY}</a></p>
         </section>
         <section>
           <h2>Why Engineering Quality Matters</h2>
-          ${svc.overviewParagraphs.map((p) => `<p>${escHtml(p)}</p>`).join('\n')}
+          ${svc.overviewParagraphs.map((p) => `<p>${escHtml(p)}</p>`).join('\n          ')}
         </section>
         <section>
           <h2>What Is Included</h2>
           <ul>
-            ${svc.deliverables.map((d) => `<li><strong>${escHtml(d.title)}:</strong> ${escHtml(d.detail)}</li>`).join('\n')}
+            ${svc.deliverables.map((d) => `<li><strong>${escHtml(d.title)}:</strong> ${escHtml(d.detail)}</li>`).join('\n            ')}
           </ul>
         </section>
         <section>
-          <h2>Project Scopes &amp; Timelines</h2>
+          <h2>Project Scopes &amp; Typical Timelines</h2>
           <table>
-            <thead><tr><th>Tier</th><th>Ideal For</th><th>Timeline</th><th>Deliverables</th></tr></thead>
+            <thead><tr><th>Scope Tier</th><th>Ideal For</th><th>Timeline</th><th>Core Deliverables</th></tr></thead>
             <tbody>
               ${svc.packages
                 .map(
                   (pkg) =>
                     `<tr><td>${escHtml(pkg.tier)}</td><td>${escHtml(pkg.idealFor)}</td><td>${escHtml(pkg.timeline)}</td><td>${escHtml(pkg.highlights)}</td></tr>`
                 )
-                .join('\n')}
+                .join('\n              ')}
             </tbody>
           </table>
         </section>
         <section>
-          <h2>Frequently Asked Questions</h2>
+          <h2>Development Process</h2>
+          <ol>
+            ${svc.processSteps.map((s) => `<li><strong>${escHtml(s.title)}:</strong> ${escHtml(s.detail)}</li>`).join('\n            ')}
+          </ol>
+        </section>
+        <section>
+          <h2>Relevant Work</h2>
+          <ul>
+            ${svc.proofLinks.map((pl) => `<li><a href="${escHtml(pl.to)}"><strong>${escHtml(pl.label)}</strong></a> — ${escHtml(pl.summary)}</li>`).join('\n            ')}
+          </ul>
+          <p><strong>Core Tech Stack:</strong> ${escHtml(svc.techStack.join(', '))}</p>
+        </section>
+        <section>
+          <h2>${escHtml(svc.shortTitle)} — Frequently Asked Questions</h2>
           ${svc.faqs
-            .map(
-              (f) => `<article><h3>${escHtml(f.question)}</h3><p>${escHtml(f.answer)}</p></article>`
-            )
-            .join('\n')}
+            .map((f) => `<article><h3>${escHtml(f.question)}</h3><p>${escHtml(f.answer)}</p></article>`)
+            .join('\n          ')}
+        </section>
+        <section>
+          <h2>Start Your Project</h2>
+          <p>Kavya Agrawal · Kanpur, Uttar Pradesh — Call <a href="tel:+918467078545">${PHONE_DISPLAY}</a> or <a href="/contact">send your project brief</a>.</p>
         </section>`,
   });
 }
 
-// Project detail pages
+// Individual Project Detail pages (problem, solution, features, tech stack, screenshots, links)
 for (const project of projects) {
-  const rawDesc = project.whatItIs || project.tagline;
-  const metaDesc =
-    rawDesc.length > 155 ? `${rawDesc.slice(0, 152).replace(/\s+\S*$/, '')}...` : rawDesc;
-  const fullTitle = `${project.title} — Kavya Agrawal | ${project.category}`;
-  const title = fullTitle.length > 60 ? `${project.title} — Kavya Agrawal` : fullTitle;
+  const ogImg = project.ogImage ? `${SITE_URL}${project.ogImage}` : OG_IMAGES.projects.url;
+  const ogImgAlt = project.ogAlt || `${project.title} built by Kavya Agrawal`;
+  const metaDesc = project.metaDescription || project.tagline;
+  const metaTitle = project.metaTitle || `${project.title} — Kavya Agrawal Portfolio`;
 
   routeConfigs.push({
     routePath: `/projects/${project.slug}`,
-    title,
+    title: metaTitle,
     description: metaDesc,
     ogType: 'article',
+    ogImage: ogImg,
+    ogImageAlt: ogImgAlt,
+    priority: project.kind === 'showcase' ? '0.85' : '0.75',
+    changefreq: 'monthly',
+    sources: ['src/pages/ProjectDetail.jsx', 'src/data/projects.js'],
     schemas: [
       softwareApplicationSchema(project),
       organizationSchema(),
@@ -422,26 +538,124 @@ for (const project of projects) {
         <article>
           <h1>${escHtml(project.title)}</h1>
           <p>${escHtml(project.tagline)}</p>
-          <p><strong>What it is:</strong> ${escHtml(project.whatItIs)}</p>
-          <p><strong>Who it is for:</strong> ${escHtml(project.whoItsFor)}</p>
-          <p><strong>Measurable capability:</strong> ${escHtml(project.measurableCapability)}</p>
-          <h2>Key Features</h2>
-          <ul>
-            ${(project.features || []).map((f) => `<li>${escHtml(f)}</li>`).join('\n')}
-          </ul>
-          <p><strong>Tech Stack:</strong> ${escHtml((project.tech || []).join(', '))}</p>
+          <p><strong>Status:</strong> ${escHtml(project.demoLabel || project.status || 'Portfolio Project')} | <strong>Category:</strong> ${escHtml(project.category)} | <strong>Role:</strong> ${escHtml(project.role)}</p>
+          ${
+            project.thumbnail
+              ? `<img src="${escHtml(project.thumbnail)}" alt="${escHtml(project.thumbnailAlt || project.title)}" width="1200" height="750" decoding="async" />`
+              : ''
+          }
+          <section>
+            <h2>Overview</h2>
+            <p>${escHtml(project.description || project.whatItIs)}</p>
+            <p><strong>Who it is for:</strong> ${escHtml(project.whoItsFor)}</p>
+          </section>
+          <section>
+            <h2>The Problem</h2>
+            <p>${escHtml(project.problem)}</p>
+          </section>
+          <section>
+            <h2>The Solution</h2>
+            <p>${escHtml(project.solution)}</p>
+          </section>
+          <section>
+            <h2>Key Features</h2>
+            <ul>
+              ${(project.features || []).map((f) => `<li>${escHtml(f)}</li>`).join('\n              ')}
+            </ul>
+          </section>
+          <section>
+            <h2>Tech Stack &amp; Links</h2>
+            <p>${escHtml((project.tech || []).join(', '))}</p>
+            <p>${
+              project.liveUrl && project.liveUrl !== '#'
+                ? `<a href="${escHtml(project.liveUrl)}" rel="noopener noreferrer">Live Preview</a> | `
+                : ''
+            }${
+              project.githubUrl && project.githubUrl !== '#'
+                ? `<a href="${escHtml(project.githubUrl)}" rel="noopener noreferrer">GitHub Repository</a> | `
+                : ''
+            }<a href="/projects">Back to Projects</a></p>
+          </section>
         </article>`,
   });
 }
 
+// Write flat HTML files (/about -> dist/about.html) so Netlify serves HTTP 200 with NO trailing-slash 301 redirect
+const seenTitles = new Map();
+const seenH1s = new Map();
+seenTitles.set(
+  (baseHtml.match(/<title[^>]*>([\s\S]*?)<\/title>/) || [])[1]?.trim() || '',
+  '/'
+);
+seenH1s.set(homeH1Text, '/');
+
 let written = 0;
 for (const cfg of routeConfigs) {
   const outHtml = buildRouteDocument(baseHtml, cfg);
-  const relDir = cfg.routePath.replace(/^\/+/, '');
-  const outDir = path.join(DIST_DIR, relDir);
-  fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(path.join(outDir, 'index.html'), outHtml, 'utf-8');
+
+  // Build-time quality guards
+  const h1Match = outHtml.match(/<h1[^>]*>([\s\S]*?)<\/h1>/g) || [];
+  if (h1Match.length !== 1) {
+    throw new Error(`Expected exactly 1 H1 on ${cfg.routePath}, found ${h1Match.length}`);
+  }
+  const h1Text = h1Match[0].replace(/<[^>]+>/g, '').trim();
+  if (seenH1s.has(h1Text)) {
+    throw new Error(`Duplicate H1 "${h1Text}" on ${cfg.routePath} (matches ${seenH1s.get(h1Text)})`);
+  }
+  seenH1s.set(h1Text, cfg.routePath);
+
+  const titleText = (outHtml.match(/<title[^>]*>([\s\S]*?)<\/title>/) || [])[1]?.trim() || '';
+  if (seenTitles.has(titleText)) {
+    throw new Error(`Duplicate title "${titleText}" on ${cfg.routePath} (matches ${seenTitles.get(titleText)})`);
+  }
+  seenTitles.set(titleText, cfg.routePath);
+
+  if (/kavyagrawal\.dev/i.test(outHtml)) {
+    throw new Error(`Forbidden reference to kavyagrawal.dev found on ${cfg.routePath}`);
+  }
+  if (/\.\.\./.test(cfg.description)) {
+    throw new Error(`Truncated meta description ("...") found on ${cfg.routePath}`);
+  }
+
+  const relFile = `${cfg.routePath.replace(/^\/+/, '')}.html`;
+  const outPath = path.join(DIST_DIR, relFile);
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, outHtml, 'utf-8');
   written++;
 }
 
-console.log(`Prerendered ${written} route HTML files in dist/`);
+// Generate sitemap.xml at build time with real lastmod dates
+const sitemapEntries = [
+  {
+    loc: `${SITE_URL}/`,
+    lastmod: getLastModDate(['index.html', 'src/pages/Home.jsx', 'src/components/sections/Hero.jsx', 'src/data/faqs.js']),
+    changefreq: 'weekly',
+    priority: '1.0',
+  },
+  ...routeConfigs.map((cfg) => ({
+    loc: `${SITE_URL}${cfg.routePath}`,
+    lastmod: getLastModDate(cfg.sources || []),
+    changefreq: cfg.changefreq || 'monthly',
+    priority: cfg.priority || '0.8',
+  })),
+];
+
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapEntries
+  .map(
+    (entry) => `  <url>
+    <loc>${entry.loc}</loc>
+    <lastmod>${entry.lastmod}</lastmod>
+    <changefreq>${entry.changefreq}</changefreq>
+    <priority>${entry.priority}</priority>
+  </url>`
+  )
+  .join('\n')}
+</urlset>
+`;
+
+fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf-8');
+fs.writeFileSync(path.join(ROOT_DIR, 'public', 'sitemap.xml'), sitemapXml, 'utf-8');
+
+console.log(`Prerendered ${written} unique route HTML files (flat .html) and generated sitemap.xml (${sitemapEntries.length} URLs) in dist/`);

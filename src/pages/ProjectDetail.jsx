@@ -5,7 +5,7 @@ import { ArrowLeft, ExternalLink, Github, CheckCircle2 } from 'lucide-react';
 import { projects } from '../data/projects';
 import Tag from '../components/ui/Tag';
 import { softwareApplicationSchema, organizationSchema, breadcrumbSchema } from '../lib/schema';
-import { SITE_URL, OG_IMAGE } from '../seo.config';
+import { SITE_URL, OG_IMAGES } from '../seo.config';
 
 const tagColors = {
   'Web': '#FFFFFF',
@@ -30,26 +30,30 @@ export default function ProjectDetail() {
 
   const related = projects.filter((p) => p.id !== project.id && p.tags.some((t) => project.tags.includes(t))).slice(0, 2);
 
-  const rawDesc = project.whatItIs || project.tagline;
-  const metaDesc = rawDesc.length > 155 ? `${rawDesc.slice(0, 152).replace(/\s+\S*$/, '')}...` : rawDesc;
-  const metaTitle = `${project.title} — Kavya Agrawal | ${project.category}`;
+  const metaDesc = project.metaDescription || project.tagline;
+  const metaTitle = project.metaTitle || `${project.title} — Kavya Agrawal`;
+  const ogUrl = `${SITE_URL}/projects/${project.slug}`;
+  const ogImg = project.ogImage ? `${SITE_URL}${project.ogImage}` : OG_IMAGES.projects.url;
+  const ogImgAlt = project.ogAlt || `${project.title} built by Kavya Agrawal`;
 
   return (
     <>
       <Helmet>
-        <title>{metaTitle.length > 60 ? `${project.title} — Kavya Agrawal` : metaTitle}</title>
+        <title>{metaTitle}</title>
         <meta name="description" content={metaDesc} />
-        <link rel="canonical" href={`${SITE_URL}/projects/${project.slug}`} />
+        <link rel="canonical" href={ogUrl} />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta property="og:type" content="article" />
-        <meta property="og:url" content={`${SITE_URL}/projects/${project.slug}`} />
-        <meta property="og:title" content={`${project.title} — Kavya Agrawal`} />
+        <meta property="og:url" content={ogUrl} />
+        <meta property="og:title" content={metaTitle} />
         <meta property="og:description" content={metaDesc} />
-        <meta property="og:image" content={OG_IMAGE} />
+        <meta property="og:image" content={ogImg} />
+        <meta property="og:image:alt" content={ogImgAlt} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`${project.title} — Kavya Agrawal`} />
+        <meta name="twitter:title" content={metaTitle} />
         <meta name="twitter:description" content={metaDesc} />
-        <meta name="twitter:image" content={OG_IMAGE} />
+        <meta name="twitter:image" content={ogImg} />
+        <meta name="twitter:image:alt" content={ogImgAlt} />
         <script type="application/ld+json">{JSON.stringify(softwareApplicationSchema(project))}</script>
         <script type="application/ld+json">{JSON.stringify(organizationSchema())}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema([
@@ -80,8 +84,13 @@ export default function ProjectDetail() {
             transition={{ duration: 0.6 }}
             className="flex flex-col gap-5 mb-12"
           >
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {project.tags.map((t) => <Tag key={t} color={tagColors[t] || '#F5C518'}>{t}</Tag>)}
+              {project.demoLabel && (
+                <span className="text-xs font-medium px-2.5 py-1 rounded-full" style={{ background: 'rgba(245,197,24,0.1)', color: '#F5C518', border: '1px solid rgba(245,197,24,0.28)' }}>
+                  {project.demoLabel}
+                </span>
+              )}
             </div>
 
             <h1 className="font-display font-bold" style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)' }}>
@@ -107,18 +116,34 @@ export default function ProjectDetail() {
             </div>
           </motion.div>
 
-          {/* Hero placeholder */}
+          {/* Hero Screenshot or Styled Preview */}
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="w-full h-64 sm:h-80 rounded-2xl flex items-center justify-center mb-12"
+            className="w-full aspect-[16/10] rounded-2xl overflow-hidden flex items-center justify-center mb-12"
             style={{ background: `linear-gradient(135deg, ${project.color}22, rgba(0,0,0,0.4))`, border: `1px solid ${project.color}33` }}
           >
-            <div className="text-center">
-              <div className="text-4xl mb-3">🖼️</div>
-              <p className="text-sm" style={{ color: '#6B6B7A' }}>Project screenshot coming soon</p>
-            </div>
+            {project.thumbnail ? (
+              <img
+                src={project.thumbnail}
+                srcSet={project.thumbnailSrcSet}
+                sizes="(max-width: 896px) 100vw, 832px"
+                width={1200}
+                height={750}
+                loading="eager"
+                decoding="async"
+                alt={project.thumbnailAlt || `${project.title} screenshot`}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="text-center p-6">
+                <p className="font-display font-bold text-2xl text-white mb-2">{project.title}</p>
+                <p className="text-sm" style={{ color: '#A0A0AA' }}>
+                  {project.demoLabel || 'Interactive build'} — live screenshot pending
+                </p>
+              </div>
+            )}
           </motion.div>
 
           {/* Content grid */}

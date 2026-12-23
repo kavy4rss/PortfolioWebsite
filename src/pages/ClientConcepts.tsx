@@ -8,7 +8,7 @@ import {
   clientConceptCategories,
   type ClientConceptCategory,
 } from '../data/clientConcepts';
-import { SITE_URL, OG_IMAGE } from '../seo.config';
+import { SITE_URL, OG_IMAGES } from '../seo.config';
 import { breadcrumbSchema, clientConceptsCollectionSchema } from '../lib/schema';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import ConceptDetailModal from '../components/concepts/ConceptDetailModal';
@@ -42,9 +42,9 @@ export default function ClientConcepts() {
     }
   }, []);
 
-  const pageTitle = 'Client Concepts | Business Websites — Kavya Agrawal';
+  const pageTitle = 'Client Concepts | Live Business Sites — Kavya Agrawal';
   const pageDesc =
-    'Explore 6 live business websites and web apps built by Kavya Agrawal across food, consulting, events, SaaS, and 3D portfolios.';
+    'Browse 6 live business websites and web app concepts designed and built by Kavya Agrawal across food, consulting, events, SaaS, and 3D portfolios.';
 
   return (
     <>
@@ -60,11 +60,13 @@ export default function ClientConcepts() {
         <meta property="og:url" content={`${SITE_URL}/client-concepts`} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDesc} />
-        <meta property="og:image" content={OG_IMAGE} />
+        <meta property="og:image" content={OG_IMAGES.clientConcepts.url} />
+        <meta property="og:image:alt" content={OG_IMAGES.clientConcepts.alt} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDesc} />
-        <meta name="twitter:image" content={OG_IMAGE} />
+        <meta name="twitter:image" content={OG_IMAGES.clientConcepts.url} />
+        <meta name="twitter:image:alt" content={OG_IMAGES.clientConcepts.alt} />
         <script type="application/ld+json">
           {JSON.stringify(
             breadcrumbSchema([

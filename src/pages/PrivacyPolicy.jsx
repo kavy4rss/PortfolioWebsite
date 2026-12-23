@@ -16,8 +16,8 @@ export default function PrivacyPolicy() {
   return (
     <>
       <Helmet>
-        <title>Privacy Policy — Kavya Agrawal</title>
-        <meta name="description" content="Privacy Policy for Kavya Agrawal's portfolio website. Learn how contact inquiries and technical data are handled and protected." />
+        <title>Privacy Policy — Kavya Agrawal | Kanpur Web Developer</title>
+        <meta name="description" content="Read how Kavya Agrawal handles contact form inquiries, technical data, and privacy protections on the portfolio website kavyagrawal.netlify.app." />
         <link rel="canonical" href={`${SITE_URL}/privacy-policy`} />
         <meta name="robots" content="index, follow" />
       </Helmet>
@@ -31,7 +31,7 @@ export default function PrivacyPolicy() {
           >
             <p className="text-xs font-semibold tracking-[0.2em] uppercase mb-3" style={{ color: '#F5C518' }}>Legal</p>
             <h1 className="font-display font-bold text-3xl mb-2">Privacy Policy</h1>
-            <p className="text-xs mb-10" style={{ color: '#6B6B7A' }}>Last updated: July 2026</p>
+            <p className="text-xs mb-10" style={{ color: '#6B6B7A' }}>Last updated: December 2026</p>
 
             <Section title="1. Introduction" id="intro">
               <p>Welcome to kavyagrawal.netlify.app (the &ldquo;Site&rdquo;), operated by Kavya Agrawal (&ldquo;I&rdquo;, &ldquo;me&rdquo;, or &ldquo;my&rdquo;). This Privacy Policy explains how I collect, use, and protect your personal information when you visit my portfolio website or contact me through the contact form. I take your privacy seriously and am committed to handling your data responsibly.</p>
@@ -59,9 +59,8 @@ export default function PrivacyPolicy() {
             <Section title="4. Third-Party Services" id="third-party">
               <p className="mb-3">This site uses the following third-party services that may process data:</p>
               <ul className="list-disc pl-6 flex flex-col gap-2">
-                <li><strong className="text-white">EmailJS</strong> — processes contact form submissions to deliver them to my inbox. Subject to <a href="https://www.emailjs.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer" style={{ color: '#F5C518' }}>EmailJS Privacy Policy</a>.</li>
+                <li><strong className="text-white">Web3Forms</strong> — processes contact form submissions to deliver them to my inbox. Subject to <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer" style={{ color: '#F5C518' }}>Web3Forms Privacy Policy</a>.</li>
                 <li><strong className="text-white">Google Fonts / Fontshare</strong> — font delivery CDNs that may log your IP during font loading.</li>
-                <li><strong className="text-white">Analytics (Plausible or GA4, if enabled)</strong> — privacy-respecting page-level analytics. No cookies, no cross-site tracking with Plausible.</li>
               </ul>
             </Section>
 

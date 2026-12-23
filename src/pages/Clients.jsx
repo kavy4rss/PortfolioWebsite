@@ -13,7 +13,7 @@ import { Link } from 'react-router-dom';
 import Badge from '../components/ui/Badge';
 import Card from '../components/ui/Card';
 import sgmicLogo from '../media/Client/Sgmic.jpg';
-import { SITE_URL, OG_IMAGE } from '../seo.config';
+import { SITE_URL, OG_IMAGES } from '../seo.config';
 import { breadcrumbSchema } from '../lib/schema';
 
 const sgmicFeatures = [
@@ -66,22 +66,24 @@ export default function Clients() {
   return (
     <>
       <Helmet>
-        <title>Clients &amp; Case Studies | Kavya Agrawal Kanpur</title>
+        <title>Clients &amp; Case Studies | Kanpur — Kavya Agrawal</title>
         <meta
           name="description"
-          content="Client websites and school portals engineered by Kavya Agrawal in Kanpur, including Saraswati Gyan Mandir Inter College (SGMIC)."
+          content="Explore client websites and school portals delivered by Kavya Agrawal in Kanpur, including Saraswati Gyan Mandir Inter College (SGMIC) and local brands."
         />
         <link rel="canonical" href={`${SITE_URL}/clients`} />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/clients`} />
-        <meta property="og:title" content="Clients & Case Studies | Kavya Agrawal Kanpur" />
-        <meta property="og:description" content="Client websites and school portals delivered by Kavya Agrawal in Kanpur, India." />
-        <meta property="og:image" content={OG_IMAGE} />
+        <meta property="og:title" content="Clients & Case Studies | Kanpur — Kavya Agrawal" />
+        <meta property="og:description" content="Explore client websites and school portals delivered by Kavya Agrawal in Kanpur, including Saraswati Gyan Mandir Inter College (SGMIC) and local brands." />
+        <meta property="og:image" content={OG_IMAGES.clients.url} />
+        <meta property="og:image:alt" content={OG_IMAGES.clients.alt} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Clients & Case Studies — Kavya Agrawal" />
-        <meta name="twitter:description" content="Web solutions and SaaS architectures delivered for schools, businesses, and enterprises by Kavya Agrawal." />
-        <meta name="twitter:image" content={OG_IMAGE} />
+        <meta name="twitter:title" content="Clients & Case Studies | Kanpur — Kavya Agrawal" />
+        <meta name="twitter:description" content="Explore client websites and school portals delivered by Kavya Agrawal in Kanpur, including Saraswati Gyan Mandir Inter College (SGMIC) and local brands." />
+        <meta name="twitter:image" content={OG_IMAGES.clients.url} />
+        <meta name="twitter:image:alt" content={OG_IMAGES.clients.alt} />
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema([
           { name: 'Home', url: `${SITE_URL}/` },
           { name: 'Clients', url: `${SITE_URL}/clients` },
@@ -145,7 +147,11 @@ export default function Clients() {
                   <div className="flex items-center gap-3.5 sm:gap-4">
                     <img
                       src={sgmicLogo}
-                      alt="SGMIC Kanpur Logo"
+                      alt="Saraswati Gyan Mandir Inter College (SGMIC) Kanpur emblem"
+                      width={64}
+                      height={64}
+                      loading="lazy"
+                      decoding="async"
                       className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border-2 border-[#F5C518]/40 shadow-xl shrink-0"
                     />
                     <div>
@@ -217,7 +223,11 @@ export default function Clients() {
                       <div className="flex items-center gap-3">
                         <img
                           src={sgmicLogo}
-                          alt="SGMIC Logo"
+                          alt="SGMIC Kanpur official logo"
+                          width={40}
+                          height={40}
+                          loading="lazy"
+                          decoding="async"
                           className="w-10 h-10 rounded-xl object-cover border border-[#F5C518]/30"
                         />
                         <div>

@@ -9,7 +9,7 @@ import {
 import { education, interests } from '../data/education';
 import Badge from '../components/ui/Badge';
 import profilePhoto from '../media/Kavy/IMG_8209.jpg';
-import { SITE_URL, OG_IMAGE } from '../seo.config';
+import { SITE_URL, OG_IMAGES } from '../seo.config';
 import { breadcrumbSchema, personSchema } from '../lib/schema';
 
 // Import Gaming Logos
@@ -71,7 +71,7 @@ function AboutTab() {
 
         <div className="flex flex-col gap-4 text-sm leading-7" style={{ color: '#A0A0AA' }}>
           <p>
-            I&apos;m <strong className="text-white">Kavya Agrawal</strong> (also known professionally as <strong className="text-white">Kavya Agrawal</strong>), a full-stack software, website, and B2B SaaS developer based in Kanpur, Uttar Pradesh, India. I turn complex business ideas into fast, scalable digital products—ranging from local school and hospitality portals in Kanpur to production SaaS platforms and Flutter mobile applications built to scale from 0 to 100K+ users.
+            I&apos;m <strong className="text-white">Kavya Agrawal</strong>, a website, software, and B2B SaaS developer based in Kanpur, Uttar Pradesh, India. I turn complex business ideas into fast, maintainable digital products—ranging from local school and hospitality portals in Kanpur to SaaS prototypes and Flutter mobile applications.
           </p>
           <p>
             My engineering philosophy centers on three pillars: <strong className="text-white">speed</strong> (sub-second page loads and high Lighthouse scores), <strong className="text-white">clean maintainability</strong> (typed TypeScript, modular architecture, and zero-bloat bundles), and <strong className="text-white">measurable business impact</strong> (higher search rankings, qualified leads, and reliable revenue workflows).
@@ -915,19 +915,21 @@ export default function About() {
   return (
     <>
       <Helmet>
-        <title>About Kavya Agrawal | Full-Stack Developer in Kanpur</title>
-        <meta name="description" content="Meet Kavya Agrawal, full-stack software, website, and Flutter app developer in Kanpur building React, Next.js & SaaS products." />
+        <title>About Kavya Agrawal | Website &amp; Software Developer Kanpur</title>
+        <meta name="description" content="Meet Kavya Agrawal, a website, software, and Flutter app developer in Kanpur building React, Next.js, and B2B SaaS products for local and global teams." />
         <link rel="canonical" href={`${SITE_URL}/about`} />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta property="og:type" content="profile" />
         <meta property="og:url" content={`${SITE_URL}/about`} />
-        <meta property="og:title" content="About Kavya Agrawal | Full-Stack Developer in Kanpur" />
-        <meta property="og:description" content="Meet Kavya Agrawal, full-stack software, website, and Flutter app developer in Kanpur." />
-        <meta property="og:image" content={OG_IMAGE} />
+        <meta property="og:title" content="About Kavya Agrawal | Website & Software Developer Kanpur" />
+        <meta property="og:description" content="Meet Kavya Agrawal, a website, software, and Flutter app developer in Kanpur building React, Next.js, and B2B SaaS products for local and global teams." />
+        <meta property="og:image" content={OG_IMAGES.about.url} />
+        <meta property="og:image:alt" content={OG_IMAGES.about.alt} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="About Kavya Agrawal | Full-Stack Developer in Kanpur" />
-        <meta name="twitter:description" content="Meet Kavya Agrawal, full-stack software, website, and Flutter app developer in Kanpur." />
-        <meta name="twitter:image" content={OG_IMAGE} />
+        <meta name="twitter:title" content="About Kavya Agrawal | Website & Software Developer Kanpur" />
+        <meta name="twitter:description" content="Meet Kavya Agrawal, a website, software, and Flutter app developer in Kanpur building React, Next.js, and B2B SaaS products for local and global teams." />
+        <meta name="twitter:image" content={OG_IMAGES.about.url} />
+        <meta name="twitter:image:alt" content={OG_IMAGES.about.alt} />
         <script type="application/ld+json">{JSON.stringify(personSchema())}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema([
           { name: 'Home', url: `${SITE_URL}/` },

@@ -16,8 +16,8 @@ export default function TermsOfService() {
   return (
     <>
       <Helmet>
-        <title>Terms of Service — Kavya Agrawal</title>
-        <meta name="description" content="Terms of Service for Kavya Agrawal's portfolio website, software engineering, and web consulting services." />
+        <title>Terms of Service — Kavya Agrawal | Kanpur Web Developer</title>
+        <meta name="description" content="Terms of Service governing use of kavyagrawal.netlify.app, project demos, and software engineering consulting inquiries with Kavya Agrawal in Kanpur." />
         <link rel="canonical" href={`${SITE_URL}/terms-of-service`} />
         <meta name="robots" content="index, follow" />
       </Helmet>
@@ -31,7 +31,7 @@ export default function TermsOfService() {
           >
             <p className="text-xs font-semibold tracking-[0.2em] uppercase mb-3" style={{ color: '#F5C518' }}>Legal</p>
             <h1 className="font-display font-bold text-3xl mb-2">Terms of Service</h1>
-            <p className="text-xs mb-10" style={{ color: '#6B6B7A' }}>Last updated: July 2026</p>
+            <p className="text-xs mb-10" style={{ color: '#6B6B7A' }}>Last updated: December 2026</p>
 
             <Section title="1. Acceptance of Terms" id="acceptance">
               <p>By accessing kavyagrawal.netlify.app (the &ldquo;Site&rdquo;), you agree to be bound by these Terms of Service. If you do not agree, please do not use this Site. These terms apply to all visitors, users, and others who access or use the Site.</p>

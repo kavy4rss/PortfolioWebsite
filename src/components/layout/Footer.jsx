@@ -191,7 +191,7 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-12 pt-8 border-t" style={{ borderColor: 'rgba(255,255,255,0.05)' }}>
           <p className="text-xs" style={{ color: '#6B6B7A' }}>
             © {year} Kavya Agrawal. All rights reserved. · Updated{' '}
-            <time dateTime="2026-12-18">Dec 2026</time>
+            <time dateTime="2026-12-23">Dec 2026</time>
           </p>
           <p className="text-xs" style={{ color: '#6B6B7A' }}>
             Kanpur, Uttar Pradesh ·{' '}

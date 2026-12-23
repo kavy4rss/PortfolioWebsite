@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { projects } from '../data/projects';
-import { SITE_URL, OG_IMAGE } from '../seo.config';
+import { SITE_URL, OG_IMAGES } from '../seo.config';
 import { breadcrumbSchema, projectItemListSchema } from '../lib/schema';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import ConceptDetailModal from '../components/concepts/ConceptDetailModal';
@@ -63,9 +63,9 @@ export default function Projects() {
     }
   }, []);
 
-  const pageTitle = 'Projects | Software, SaaS & Web Apps — Kavya Agrawal';
+  const pageTitle = 'Projects | SaaS & Web App Showcases — Kavya Agrawal';
   const pageDesc =
-    'Explore showcase SaaS, productivity, and inventory web apps built by Kavya Agrawal—including FreelanceCRM and Craft Stock Manager.';
+    'Explore live showcase web apps built by Kavya Agrawal in Kanpur—FreelanceCRM (auth-gated demo) and Craft Stock Manager (offline-first LocalStorage demo).';
 
   return (
     <>
@@ -81,11 +81,13 @@ export default function Projects() {
         <meta property="og:url" content={`${SITE_URL}/projects`} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDesc} />
-        <meta property="og:image" content={OG_IMAGE} />
+        <meta property="og:image" content={OG_IMAGES.projects.url} />
+        <meta property="og:image:alt" content={OG_IMAGES.projects.alt} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDesc} />
-        <meta name="twitter:image" content={OG_IMAGE} />
+        <meta name="twitter:image" content={OG_IMAGES.projects.url} />
+        <meta name="twitter:image:alt" content={OG_IMAGES.projects.alt} />
         <script type="application/ld+json">
           {JSON.stringify(
             breadcrumbSchema([

@@ -1,30 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <!-- Core Static Public Routes -->
   <url>
     <loc>https://kavyagrawal.netlify.app/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://kavyagrawal.netlify.app/services/website-development-kanpur</loc>
+    <loc>https://kavyagrawal.netlify.app/about</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://kavyagrawal.netlify.app/services/app-development-kanpur</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://kavyagrawal.netlify.app/services/saas-development</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kavyagrawal.netlify.app/projects</loc>
@@ -34,15 +20,9 @@
   </url>
   <url>
     <loc>https://kavyagrawal.netlify.app/client-concepts</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://kavyagrawal.netlify.app/about</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kavyagrawal.netlify.app/clients</loc>
@@ -68,13 +48,29 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
-
-  <!-- Project Detail Pages & SaaS Applications -->
   <url>
-    <loc>https://kavyagrawal.netlify.app/projects/vectorcyb</loc>
+    <loc>https://kavyagrawal.netlify.app/services/website-development-kanpur</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://kavyagrawal.netlify.app/services/app-development-kanpur</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://kavyagrawal.netlify.app/services/saas-development</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://kavyagrawal.netlify.app/projects/vectorcyb</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kavyagrawal.netlify.app/projects/freelancer-crm</loc>
@@ -84,39 +80,38 @@
   </url>
   <url>
     <loc>https://kavyagrawal.netlify.app/projects/signal-scout</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kavyagrawal.netlify.app/projects/funnelfixpro</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kavyagrawal.netlify.app/projects/craftstockmanager</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://kavyagrawal.netlify.app/projects/vyoamax</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kavyagrawal.netlify.app/projects/safeguard</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kavyagrawal.netlify.app/projects/karma-navigator</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.75</priority>
   </url>
-
 </urlset>

@@ -159,6 +159,13 @@ export function softwareApplicationSchema(project) {
   const projectUrl = project.liveUrl && project.liveUrl !== '#'
     ? project.liveUrl
     : `${SITE_URL}/projects/${project.slug}`;
+  const screenshotUrl = project.screenshot
+    ? project.screenshot
+    : project.thumbnail
+      ? `${SITE_URL}${project.thumbnail}`
+      : project.ogImage
+        ? `${SITE_URL}${project.ogImage}`
+        : OG_IMAGE;
 
   return {
     '@context': 'https://schema.org',
@@ -166,11 +173,11 @@ export function softwareApplicationSchema(project) {
     '@id': `${SITE_URL}/projects/${project.slug}#software`,
     name: project.title,
     headline: project.tagline,
-    description: project.description || project.whatItIs,
+    description: project.metaDescription || project.description || project.whatItIs,
     applicationCategory: project.applicationCategory || 'BusinessApplication',
     operatingSystem: project.operatingSystem || 'Web Browser, Windows, macOS, Linux',
     url: projectUrl,
-    screenshot: project.screenshot || OG_IMAGE,
+    screenshot: screenshotUrl,
     offers: {
       '@type': 'Offer',
       price: project.offers?.price || '0',

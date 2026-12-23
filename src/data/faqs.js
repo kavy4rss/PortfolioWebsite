@@ -12,7 +12,7 @@ export const faqs = [
   {
     question: 'What software products and SaaS applications has Kavya Agrawal built?',
     answer:
-      'Kavya has built and shipped VectorCyb (AI vector search and security SaaS), Freelancer CRM (client, Kanban, and billing workspace), Signal Scout (on-device AI credibility Chrome extension), Funnel Fix Pro (lead-to-cash agency showcase), Craft Stock Manager (FIFO inventory app), and SafeGuard AI (Flutter scam-detection app).',
+      'Kavya has built showcase apps and demo prototypes including FreelanceCRM (auth-gated freelance CRM demo), Craft Stock Manager (offline-first LocalStorage inventory demo), VectorCyb (cybersecurity vector-search prototype), Signal Scout (on-device AI Chrome extension), Funnel Fix Pro (interactive lead-to-cash showcase), and SafeGuard AI (Flutter scam-detection concept).',
   },
   {
     question: 'What is VectorCyb and what does it do?',
@@ -20,9 +20,9 @@ export const faqs = [
       'VectorCyb is an AI vector search and security intelligence SaaS built with Next.js 14, FastAPI, Qdrant, and PostgreSQL. It indexes API and security telemetry into vector spaces to catch vulnerabilities, odd embeddings, and LLM prompt injections in under 15 milliseconds.',
   },
   {
-    question: 'What is Freelancer CRM and how does it help independent professionals?',
+    question: 'What is FreelanceCRM and how does it help independent professionals?',
     answer:
-      'Freelancer CRM is a SaaS command center built for freelance developers and small creative agencies. It brings client records, drag-and-drop Kanban task boards, live revenue charts, and automated EmailJS invoice reminders into one unified workspace, helping independent teams collect client payments 35% faster.',
+      'FreelanceCRM is a showcase CRM web app built for freelancers to manage clients, projects, tasks, and invoices in one workspace. The live URL opens to a Google and email/password authentication screen (/auth), so interior workspace views require signing in.',
   },
   {
     question: 'How does Signal Scout utilize on-device artificial intelligence?',

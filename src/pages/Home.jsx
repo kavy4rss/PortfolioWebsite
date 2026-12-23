@@ -14,7 +14,7 @@ import {
   projectItemListSchema,
   faqSchema,
 } from '../lib/schema';
-import { SITE_URL, OG_IMAGE, DEFAULT_TITLE, DEFAULT_DESCRIPTION } from '../seo.config';
+import { SITE_URL, OG_IMAGES, DEFAULT_TITLE, DEFAULT_DESCRIPTION } from '../seo.config';
 import { projects } from '../data/projects';
 import { faqs } from '../data/faqs';
 
@@ -32,7 +32,8 @@ export default function Home() {
         <meta property="og:url" content={`${SITE_URL}/`} />
         <meta property="og:title" content={DEFAULT_TITLE} />
         <meta property="og:description" content={DEFAULT_DESCRIPTION} />
-        <meta property="og:image" content={OG_IMAGE} />
+        <meta property="og:image" content={OG_IMAGES.home.url} />
+        <meta property="og:image:alt" content={OG_IMAGES.home.alt} />
         <meta property="og:site_name" content="Kavya Agrawal Portfolio" />
         <meta property="og:locale" content="en_IN" />
 
@@ -42,7 +43,8 @@ export default function Home() {
         <meta name="twitter:creator" content="@kavyagrawal" />
         <meta name="twitter:title" content={DEFAULT_TITLE} />
         <meta name="twitter:description" content={DEFAULT_DESCRIPTION} />
-        <meta name="twitter:image" content={OG_IMAGE} />
+        <meta name="twitter:image" content={OG_IMAGES.home.url} />
+        <meta name="twitter:image:alt" content={OG_IMAGES.home.alt} />
 
         {/* JSON-LD Schemas */}
         <script type="application/ld+json">{JSON.stringify(personSchema())}</script>
