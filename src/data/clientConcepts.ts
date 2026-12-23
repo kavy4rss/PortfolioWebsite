@@ -42,7 +42,7 @@ export const clientConcepts: ClientConcept[] = [
     summary:
       'Next.js digital flagship for a Kanpur milkshake store featuring a 3D cup centerpiece, drag-to-explore Crave Gallery, and direct-order promo flow.',
     description:
-      'Designed and engineered as a bold digital flagship for a specialty milkshake store in Kanpur. Pairs high-contrast display typography and a 3D cup showcase with a drag-to-explore Crave Gallery, a Google Reviews marquee (4.6 rating), an "Order direct & save 15%" campaign strip, and quick menu, locate, and call actions.',
+      'Designed and engineered as a bold digital flagship for a specialty milkshake store in Kanpur. Pairs high-contrast display typography and a 3D cup showcase with a drag-to-explore Crave Gallery, a reviews marquee, a direct-order promotional strip, and quick menu, locate, and call actions.',
     liveUrl: 'https://milk-shake-lake.vercel.app/',
     thumbnail: '/concepts/the-milkshake-co.webp',
     thumbnailSrcSet:
@@ -52,8 +52,8 @@ export const clientConcepts: ClientConcept[] = [
     tags: ['Next.js', 'Framer Motion', 'Image optimisation', 'Interactive UI'],
     highlights: [
       'Drag-to-explore Crave Gallery showcasing signature blends',
-      'Animated social proof marquee highlighting a 4.6 Google rating',
-      'Order direct & save 15% promotional ribbon and quick action dock',
+      'Animated social proof marquee section designed for store reviews',
+      'Direct-order promotional ribbon and quick action dock',
       'Optimised Next.js imagery paired with fluid Framer Motion transitions',
     ],
     status: 'Concept - not launched',
@@ -109,7 +109,7 @@ export const clientConcepts: ClientConcept[] = [
     title: 'Funnel Fix Pro - Revenue Infrastructure',
     category: 'Business',
     summary:
-      'AI lead-to-cash automation showcase for B2B service businesses promising sub-60s lead response, automated qualification, and 48-hour deployment.',
+      'AI lead-to-cash automation concept showcase for B2B service businesses illustrating automated lead response, qualification, and deployment phases.',
     description:
       'B2B revenue infrastructure showcase illustrating automated lead capture, qualification, and follow-up for service businesses—combining a 5-phase implementation breakdown with interactive conversion-leak diagnostics.',
     liveUrl: 'https://funnelfixpro.vercel.app/',
@@ -120,10 +120,10 @@ export const clientConcepts: ClientConcept[] = [
       'Funnel Fix Pro revenue infrastructure landing page showcasing AI lead-to-cash automation hero and audit CTA',
     tags: ['React 18', 'TypeScript', 'Framer Motion', 'Lead Automation'],
     highlights: [
-      'Sub-60s instant AI lead response and 24/7 follow-up positioning',
+      'Concept layout for automated AI lead response and follow-up flows',
       'Revenue-leak breakdown covering slow response, unqualified calls, and CRM gaps',
       '4-pillar solution grid: Instant Response, Smart Filter, Recovery, and Control',
-      '5-phase deployment roadmap built around a 48-hour installation timeline',
+      '5-phase deployment roadmap UI illustrating onboarding steps',
     ],
     status: 'Concept - not launched',
     featuredProjectSlug: 'funnelfixpro',

@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { buildSync } from 'esbuild';
 
@@ -24,33 +23,33 @@ function loadModule(relPath) {
   return import(dataUrl);
 }
 
-function getLastModDate(relFiles = []) {
-  const dates = [];
-  for (const rel of relFiles) {
-    const abs = path.join(ROOT_DIR, rel);
-    try {
-      const gitDate = execFileSync('git', ['log', '-1', '--format=%cs', '--', rel], {
-        cwd: ROOT_DIR,
-        encoding: 'utf-8',
-        stdio: ['ignore', 'pipe', 'ignore'],
-      }).trim();
-      if (/^\d{4}-\d{2}-\d{2}$/.test(gitDate)) {
-        dates.push(gitDate);
-        continue;
-      }
-    } catch {
-      // Fallback to file mtime
-    }
-    try {
-      const stat = fs.statSync(abs);
-      dates.push(stat.mtime.toISOString().slice(0, 10));
-    } catch {
-      // ignore missing files
-    }
-  }
-  if (dates.length === 0) return new Date().toISOString().slice(0, 10);
-  dates.sort();
-  return dates[dates.length - 1];
+// Explicit committed lastmod dates so sitemap.xml stays accurate on Netlify
+// shallow git clones (git clone --depth=1) and fresh checkouts where git log / mtime
+// would otherwise collapse every URL to the build date.
+const ROUTE_LASTMOD = {
+  '/': '2026-12-23',
+  '/about': '2026-12-23',
+  '/projects': '2026-12-23',
+  '/client-concepts': '2026-12-23',
+  '/clients': '2026-12-23',
+  '/contact': '2026-12-18',
+  '/privacy-policy': '2026-12-23',
+  '/terms-of-service': '2026-12-23',
+  '/services/website-development-kanpur': '2026-12-23',
+  '/services/app-development-kanpur': '2026-12-23',
+  '/services/saas-development': '2026-12-23',
+  '/projects/vectorcyb': '2026-12-23',
+  '/projects/freelancer-crm': '2026-12-19',
+  '/projects/signal-scout': '2026-12-23',
+  '/projects/funnelfixpro': '2026-12-23',
+  '/projects/craftstockmanager': '2026-12-19',
+  '/projects/vyoamax': '2026-12-23',
+  '/projects/safeguard': '2026-12-23',
+  '/projects/karma-navigator': '2026-12-23',
+};
+
+function getLastModDate(routePath) {
+  return ROUTE_LASTMOD[routePath] || '2026-12-23';
 }
 
 const { SITE_URL, EMAIL, PHONE_DISPLAY, OG_IMAGES } = await loadModule('src/seo.config.js');
@@ -70,6 +69,7 @@ const { services } = await loadModule('src/data/services.ts');
 const { clientConcepts } = await loadModule('src/data/clientConcepts.ts');
 
 const showcaseProjects = projects.filter((p) => p.kind === 'showcase');
+const conceptProjects = projects.filter((p) => p.kind !== 'showcase');
 
 function escHtml(str = '') {
   return String(str)
@@ -246,7 +246,7 @@ const routeConfigs = [
     ],
     mainHtml: `
         <section>
-          <h1>My Projects — SaaS &amp; Web App Showcases</h1>
+          <h1>My Projects</h1>
           <p>Live showcase web apps engineered with React, TypeScript, and modern browser workflows by Kavya Agrawal in Kanpur.</p>
           ${showcaseProjects
             .map(
@@ -266,6 +266,21 @@ const routeConfigs = [
             )
             .join('\n')}
           <p>Looking for work built for real businesses? <a href="/client-concepts">See Client Concepts</a>.</p>
+        </section>
+        <section>
+          <h2>Concepts &amp; prototypes</h2>
+          <p>Additional architecture explorations, interactive demos, unlaunched client concepts, and upcoming builds documented as project notes.</p>
+          ${conceptProjects
+            .map(
+              (p) => `
+          <article>
+            <h3><a href="/projects/${escHtml(p.slug)}">${escHtml(p.title)}</a></h3>
+            <p><strong>Status:</strong> ${escHtml(p.demoLabel || (p.comingSoon ? 'Coming Soon' : 'Concept'))} | <strong>Category:</strong> ${escHtml(p.category)}</p>
+            <p>${escHtml(p.tagline)}</p>
+            <p><a href="/projects/${escHtml(p.slug)}">Read project notes</a></p>
+          </article>`
+            )
+            .join('\n')}
         </section>`,
   },
   {
@@ -329,7 +344,7 @@ const routeConfigs = [
     ],
     mainHtml: `
         <section>
-          <h1>Clients &amp; Case Studies — Kanpur &amp; Global</h1>
+          <h1>Empowering Visionary Organizations</h1>
           <p>Partnering with schools, businesses, and organizations to build fast, accessible web portals and user experiences.</p>
           <article>
             <h2>Saraswati Gyan Mandir Inter College (SGMIC), Kanpur</h2>
@@ -364,7 +379,7 @@ const routeConfigs = [
     ],
     mainHtml: `
         <section>
-          <h1>Contact Kavya Agrawal — Kanpur</h1>
+          <h1>Let&apos;s Talk</h1>
           <p>Need a fast business website, Flutter mobile app, or custom software built? Reach out directly by phone, email, or project brief.</p>
           <ul>
             <li><strong>Name:</strong> Kavya Agrawal</li>
@@ -624,17 +639,17 @@ for (const cfg of routeConfigs) {
   written++;
 }
 
-// Generate sitemap.xml at build time with real lastmod dates
+// Generate sitemap.xml at build time with deterministic committed lastmod dates
 const sitemapEntries = [
   {
     loc: `${SITE_URL}/`,
-    lastmod: getLastModDate(['index.html', 'src/pages/Home.jsx', 'src/components/sections/Hero.jsx', 'src/data/faqs.js']),
+    lastmod: getLastModDate('/'),
     changefreq: 'weekly',
     priority: '1.0',
   },
   ...routeConfigs.map((cfg) => ({
     loc: `${SITE_URL}${cfg.routePath}`,
-    lastmod: getLastModDate(cfg.sources || []),
+    lastmod: getLastModDate(cfg.routePath),
     changefreq: cfg.changefreq || 'monthly',
     priority: cfg.priority || '0.8',
   })),

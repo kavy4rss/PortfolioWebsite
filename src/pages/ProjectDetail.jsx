@@ -156,7 +156,7 @@ export default function ProjectDetail() {
                 <div className="flex flex-col gap-3 text-sm leading-relaxed" style={{ color: '#D4D4D8' }}>
                   <p><strong className="text-white">What it is:</strong> {project.whatItIs || project.description}</p>
                   <p><strong className="text-white">Who it's for:</strong> {project.whoItsFor || 'Modern engineering and product teams.'}</p>
-                  <p><strong className="text-white">Measurable capability:</strong> {project.measurableCapability || 'Sub-second performance and production-grade reliability.'}</p>
+                  <p><strong className="text-white">Architecture note:</strong> {project.measurableCapability || 'Structured for clean maintainability and responsive browser delivery.'}</p>
                 </div>
               </section>
 

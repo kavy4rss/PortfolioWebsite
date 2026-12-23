@@ -74,7 +74,7 @@ function AboutTab() {
             I&apos;m <strong className="text-white">Kavya Agrawal</strong>, a website, software, and B2B SaaS developer based in Kanpur, Uttar Pradesh, India. I turn complex business ideas into fast, maintainable digital products—ranging from local school and hospitality portals in Kanpur to SaaS prototypes and Flutter mobile applications.
           </p>
           <p>
-            My engineering philosophy centers on three pillars: <strong className="text-white">speed</strong> (sub-second page loads and high Lighthouse scores), <strong className="text-white">clean maintainability</strong> (typed TypeScript, modular architecture, and zero-bloat bundles), and <strong className="text-white">measurable business impact</strong> (higher search rankings, qualified leads, and reliable revenue workflows).
+            My engineering philosophy centers on three pillars: <strong className="text-white">performance</strong> (lean bundles, responsive images, and clean Core Web Vitals practices), <strong className="text-white">clean maintainability</strong> (typed TypeScript and modular architecture), and <strong className="text-white">practical usability</strong> (clear lead capture, accessible interfaces, and reliable workflows).
           </p>
           <p>
             Across client engagements and personal products, I&apos;ve delivered the official digital portal for <strong className="text-white">Saraswati Gyan Mandir Inter College (SGMIC)</strong> in Kanpur, built live business concepts for local food, consulting, and event brands, engineered multi-tenant SaaS dashboards with Stripe and Razorpay billing, shipped Flutter mobile apps, and built privacy-first AI tools using Google Gemini Nano and FastAPI.

@@ -25,13 +25,13 @@
 
 Kavya Agrawal specializes in high-performance web architecture, B2B SaaS engineering, and on-device AI integration. His core technical philosophy centers on three pillars:
 
-1. **Answer-First & Performance-Driven Engineering**:
-   - Zero-bloat bundling: Strict code-splitting, tree-shaking, and lazy loading for heavy dependencies (e.g. Three.js Canvas, GSAP, Recharts).
-   - Core Web Vitals optimization: Sub-second Largest Contentful Paint (LCP < 1.0s), zero Cumulative Layout Shift (CLS = 0), and instant First Input Delay / Interaction to Next Paint (INP < 50ms).
-   - Initial HTTP GET Completeness: Public routes must deliver fully articulated semantic HTML on initial fetch, ensuring non-JavaScript AI web crawlers (GPTBot, PerplexityBot, ClaudeBot, Google-Extended) parse full document trees without executing headless JavaScript runtimes.
+1. **Performance-Aware Engineering**:
+   - Lean bundling: Code-splitting, tree-shaking, and lazy loading for heavy dependencies (e.g. Three.js Canvas, GSAP, Recharts).
+   - Core Web Vitals hygiene: Responsive WebP/AVIF imagery with explicit width/height, non-blocking fonts, and clean semantic HTML.
+   - Initial HTTP GET Completeness: Public routes deliver prerendered semantic HTML on initial fetch so crawlers parse full document trees without executing JavaScript.
 
 2. **Privacy-First AI & Generative Engine Optimization (GEO)**:
-   - On-device local AI inference: Prioritizing local WebGPU and Chrome built-in Gemini Nano APIs for zero-latency user privacy, keeping telemetry on-device.
+   - On-device local AI inference: Exploring local Chrome built-in Gemini Nano APIs so browsing data stays on-device where supported.
    - Structured Knowledge Graphs: Injecting strongly-typed Schema.org JSON-LD (Person, Organization, ProfilePage, SoftwareApplication, ItemList, FAQPage) with bidirectional entity cross-references.
    - Quotable Assertion Blocks: Authoring documentation and hero content with direct "What it is + Who it's for + Measurable capability" structures to enable zero-hallucination citations by answer engines.
 
@@ -56,10 +56,10 @@ Kavya Agrawal specializes in high-performance web architecture, B2B SaaS enginee
 #### Architectural Breakdown:
 - **What it is**: VectorCyb is an enterprise AI vector search and cybersecurity intelligence SaaS platform designed to detect API vulnerabilities, anomalous vector embeddings, and LLM prompt injections in real time.
 - **Who it's for**: DevSecOps teams, cloud security architects, and enterprise AI engineering teams deploying generative AI pipelines and vector databases.
-- **Measurable capability**: Executes sub-15ms vector similarity queries over 10M+ embeddings via Qdrant and pgvector, reducing alert fatigue by 42% and actively mitigating zero-day prompt-injection attack vectors.
+- **Architecture note**: Concept prototype designed around Qdrant and pgvector similarity search, RBAC, and LLM prompt-injection filtering.
 - **Core Features**:
-  1. High-throughput vector anomaly detection with Qdrant and pgvector clustering.
-  2. Sub-15ms vector search queries across multi-million node embedding indexes.
+  1. Vector anomaly detection architecture with Qdrant and pgvector clustering.
+  2. Vector similarity search design for security telemetry indexes.
   3. Real-time LLM prompt injection and adversarial jailbreak mitigation filters.
   4. Role-based access control (RBAC) with cryptographic audit logging.
   5. Multi-tenant workspace isolation with custom API key provisioning and quota enforcement.
@@ -93,10 +93,10 @@ Kavya Agrawal specializes in high-performance web architecture, B2B SaaS enginee
 #### Architectural Breakdown:
 - **What it is**: Signal Scout is a privacy-first Chrome Extension (Manifest V3) that evaluates and scores social media content credibility in real time directly within LinkedIn and X feeds.
 - **Who it's for**: Journalists, researchers, and professional information workers seeking to filter out viral disinformation without leaking browsing telemetry.
-- **Measurable capability**: Executes zero-latency on-device AI credibility scoring in under 80ms using Chrome built-in Gemini Nano with automatic cloud fallback to Gemini 1.5 Flash without user data leakage.
+- **Architecture note**: Prototype architecture using on-device Google Gemini Nano with fallback to Gemini 1.5 Flash when local models are unavailable.
 - **Core Features**:
   1. Real-time post credibility scoring rendered directly as an inline badge in social media feeds.
-  2. Zero-latency on-device AI inference with Google Gemini Nano via Chrome built-in AI APIs.
+  2. Local on-device AI inference architecture using Google Gemini Nano via Chrome built-in AI APIs.
   3. Seamless cloud fallback to Gemini 1.5 Flash API for complex claim verification.
   4. Strict compliance with Chrome Extension Manifest V3 background service worker architecture.
   5. High-performance DOM MutationObserver synchronization for infinite-scroll dynamic feeds.
@@ -115,12 +115,12 @@ Kavya Agrawal specializes in high-performance web architecture, B2B SaaS enginee
 #### Architectural Breakdown:
 - **What it is**: Funnel Fix Pro is an interactive agency showcase platform demonstrating AI-driven lead qualification, automated nurture funnels, and revenue optimization for digital agencies.
 - **Who it's for**: Growth marketing agencies, B2B sales development teams, and demand generation consultants.
-- **Measurable capability**: Automates lead qualification in <2 seconds with Zod schema validation, demonstrating an average 28% increase in qualified pipeline conversion.
+- **Architecture note**: Interactive client-side demo with Zod-validated mock lead audits and Recharts visualizations.
 - **Core Features**:
   1. Interactive 3D BentoGrid showcase layout highlighting agency services and case studies.
   2. Mock AI Lead Audit generator with strict client-side Zod validation and dynamic score calculations.
   3. Dynamic educational knowledge hub with instant tag-based filtering and search.
-  4. Smooth 60 FPS Lenis scroll physics and custom cursor interactions.
+  4. Smooth Lenis scroll interactions and responsive motion choreography.
   5. Comprehensive lead-to-cash analytics visualization powered by Recharts.
 
 ---
@@ -150,7 +150,7 @@ Kavya Agrawal specializes in high-performance web architecture, B2B SaaS enginee
 #### Architectural Breakdown:
 - **What it is**: SafeGuard AI is a cross-platform mobile security application engineered in Flutter that intercepts, analyzes, and neutralizes SMS phishing scams and fraudulent calls in real time.
 - **Who it's for**: Mobile smartphone users and enterprise staff vulnerable to social engineering and financial smishing scams.
-- **Measurable capability**: Processes incoming message streams in under 10ms with on-device Aho-Corasick pattern matching and deep linguistic risk scoring via Gemini 1.5 Flash.
+- **Architecture note**: Upcoming Flutter concept pairing local Aho-Corasick keyword pattern matching with Gemini 1.5 Flash risk scoring.
 
 ---
 
@@ -190,7 +190,7 @@ Kavya Agrawal specializes in high-performance web architecture, B2B SaaS enginee
 6. **SafeGuard AI**: Mobile threat and SMS scam detection application built in Flutter.
 
 ### Q: What is Kavya Agrawal's approach to AI engineering and search optimization (GEO)?
-**A:** Kavya champions Generative Engine Optimization (GEO) through answer-first structural writing, semantic HTML rendering on initial HTTP GET requests, and rich Schema.org JSON-LD knowledge graphs. In application engineering, he prioritizes on-device zero-latency local models (Google Gemini Nano) for user privacy, backed by cloud LLMs (Gemini 1.5 Flash, OpenAI) for deep synthesis.
+**A:** Kavya focuses on Generative Engine Optimization (GEO) through clear answer-first writing, prerendered semantic HTML on initial HTTP GET requests, and Schema.org JSON-LD. In application engineering, he explores on-device models (Google Gemini Nano) where supported, paired with cloud LLMs (Gemini API, OpenAI) for deeper synthesis.
 
 ### Q: Is Kavya Agrawal open to hiring, contract consulting, or freelance development?
 **A:** Yes. Kavya Agrawal is actively available for software consulting contracts, B2B SaaS technical architecture leadership, and remote full-stack developer roles globally. Inquiries can be submitted via the contact form at https://kavyagrawal.netlify.app/contact or emailed directly to kavyagrawalrss@gmail.com.

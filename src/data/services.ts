@@ -58,15 +58,15 @@ export const services: ServiceItem[] = [
     leadSummary:
       'Kavya Agrawal designs and develops fast, mobile-first business websites in Kanpur, Uttar Pradesh using React, Next.js, and modern technical SEO so local companies rank higher and convert visitors into phone calls and WhatsApp inquiries.',
     overviewParagraphs: [
-      'Most business websites in Kanpur rely on bloated page builders that take five seconds to open on 4G mobile networks, bury contact numbers, and fail basic Google Search Console checks. I engineer every website from clean TypeScript, React, Next.js, or lightweight static HTML/Tailwind CSS so your pages load in under 1.5 seconds, pass Core Web Vitals on mobile, and turn local searches into real inquiries.',
+      'Most business websites in Kanpur rely on heavy page builders that load slowly on mobile networks, bury contact numbers, and miss basic Google Search Console checks. I engineer every website from clean TypeScript, React, Next.js, or lightweight static HTML/Tailwind CSS so your pages stay responsive, align with Core Web Vitals best practices, and turn local searches into real inquiries.',
       'From educational institutions like Saraswati Gyan Mandir Inter College (SGMIC) in Azad Nagar to local food brands like ZaikeWala in Kalyanpur and The Milkshake Co. in Swaroop Nagar, every project is built around what Kanpur customers actually do on their phones: check hours, browse offerings, verify credibility, and tap to call or message on WhatsApp immediately.',
       'Whether you run a coaching institute, hospital, restaurant, retail showroom, real-estate firm, or B2B consultancy in Kanpur, you work directly with the engineer writing your code—no agency middlemen, no locked-in templates, and 100% ownership of your domain, hosting, and source repository.',
     ],
     deliverables: [
       {
-        title: '95+ Mobile Lighthouse & Core Web Vitals',
+        title: 'Mobile-First Speed & Core Web Vitals',
         detail:
-          'Optimized WebP/AVIF imagery, zero render-blocking scripts, responsive typography, and clean semantic HTML tuned for Indian mobile connections.',
+          'Optimized WebP/AVIF imagery, non-blocking scripts, responsive typography, and clean semantic HTML tuned for mobile connections.',
       },
       {
         title: 'Local SEO & Structured Schema Built In',
@@ -98,7 +98,7 @@ export const services: ServiceItem[] = [
       {
         title: '03 · Clean Code Build & Speed Tuning',
         detail:
-          'Custom React/Next.js or static build tested across 320px–1440px screens, keyboard accessibility, and strict Lighthouse performance gates.',
+          'Custom React/Next.js or static build tested across 320px–1440px screens, keyboard accessibility, and responsive image loading.',
       },
       {
         title: '04 · Domain, SSL & Search Console Launch',
@@ -182,8 +182,8 @@ export const services: ServiceItem[] = [
     leadSummary:
       'Kavya Agrawal is an application developer in Kanpur building production cross-platform Android and iOS mobile apps with Flutter, Dart, Riverpod, offline-first local storage, and secure Razorpay or Stripe payments.',
     overviewParagraphs: [
-      'Hiring separate native Android and iOS teams doubles engineering cost and slows every feature release. Using Flutter and Dart with clean layered architecture (Riverpod state management, go_router navigation, and local SQLite/Hive persistence), I deliver smooth 60 FPS mobile applications for both Android and iOS from a single maintainable codebase.',
-      'From on-device threat detection in SafeGuard AI (triaging SMS messages in under 10 milliseconds with local pattern matching and Gemini AI) to offline-first inventory workflows in Craft Stock Manager and custom booking or student portals, each app is engineered for real-world Indian network conditions—working gracefully offline and syncing cleanly when connectivity returns.',
+      'Hiring separate native Android and iOS teams doubles engineering cost and slows every feature release. Using Flutter and Dart with clean layered architecture (Riverpod state management, go_router navigation, and local SQLite/Hive persistence), I deliver smooth cross-platform mobile applications for both Android and iOS from a single maintainable codebase.',
+      'From the SafeGuard AI concept (local SMS keyword matching paired with Gemini AI) to the offline-first Craft Stock Manager demo and custom booking or student portals, each app is engineered for real-world network conditions—working gracefully offline and syncing cleanly when connectivity returns.',
       'If you are a Kanpur business, startup founder, or institution looking for an application developer who can handle UI/UX, mobile app engineering, REST/FastAPI backend APIs, push notifications, and Google Play Store publishing end to end, we can meet locally in Kanpur or collaborate remotely.',
     ],
     deliverables: [
@@ -272,7 +272,7 @@ export const services: ServiceItem[] = [
       {
         question: 'Why build mobile apps with Flutter instead of separate Android and iOS apps?',
         answer:
-          'Flutter compiles directly to native machine code for both Android and iOS from a single codebase. For startups and Kanpur businesses, that cuts development cost and launch time nearly in half while delivering smooth 60 FPS animations and identical features on every phone.',
+          'Flutter compiles directly to native machine code for both Android and iOS from a single codebase. For startups and Kanpur businesses, that reduces duplicate effort across platforms while delivering smooth native-feeling animations and consistent features on every phone.',
       },
       {
         question: 'Can you build both the mobile app and its backend server?',
@@ -308,7 +308,7 @@ export const services: ServiceItem[] = [
     overviewParagraphs: [
       'Off-the-shelf tools break down the moment your business logic gets specific—teams end up stitching five spreadsheets together while paying per-seat fees that grow faster than revenue. I engineer custom web software, internal operations portals, and multi-tenant B2B SaaS products designed around your exact workflows and unit economics.',
       'My SaaS architecture covers the hard parts from day one: clean multi-tenant PostgreSQL data isolation, role-based access control (RBAC), Stripe and Razorpay subscription billing with verified webhooks, interactive dashboards with Recharts and drag-and-drop Kanban boards, and applied AI pipelines using Qdrant vector search or Google Gemini APIs.',
-      'Proven across production builds like VectorCyb (sub-15ms cybersecurity vector queries across millions of embeddings), Freelancer CRM, Funnel Fix Pro, and Craft Stock Manager, I work directly with founders, agencies, and Kanpur enterprises to ship reliable software fast.',
+      'Shown across builds and prototypes like VectorCyb (vector anomaly-search concept), FreelanceCRM (auth-gated CRM showcase), Funnel Fix Pro (interactive lead-qualification demo), and Craft Stock Manager (offline-first LocalStorage demo), I work directly with founders, agencies, and Kanpur enterprises to ship clean software.',
     ],
     deliverables: [
       {
@@ -378,7 +378,7 @@ export const services: ServiceItem[] = [
       {
         label: 'VectorCyb — Cybersecurity AI SaaS',
         to: '/projects/vectorcyb',
-        summary: 'Next.js 14, FastAPI, Qdrant & PostgreSQL platform delivering sub-15ms vector anomaly queries.',
+        summary: 'Next.js 14, FastAPI, Qdrant & PostgreSQL cybersecurity vector-search prototype.',
       },
       {
         label: 'Freelancer CRM — SaaS Command Center',
@@ -388,7 +388,7 @@ export const services: ServiceItem[] = [
       {
         label: 'Signal Scout — On-Device AI Extension',
         to: '/projects/signal-scout',
-        summary: 'Manifest V3 Chrome Extension evaluating post credibility in <80ms using Gemini Nano.',
+        summary: 'Manifest V3 Chrome Extension prototype evaluating post credibility locally with Gemini Nano.',
       },
     ],
     techStack: ['React 18', 'Next.js 14', 'TypeScript', 'Node.js', 'Python / FastAPI', 'PostgreSQL', 'Qdrant', 'Docker'],

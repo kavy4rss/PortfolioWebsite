@@ -33,6 +33,7 @@ function toShowcaseItem(project) {
 }
 
 const visibleProjects = projects.filter((p) => p.kind === 'showcase');
+const conceptProjects = projects.filter((p) => p.kind !== 'showcase');
 const visibleCategories = ['All', 'SaaS', 'Productivity', 'Inventory', 'Web'];
 
 export default function Projects() {
@@ -224,6 +225,68 @@ export default function Projects() {
                 <p className="text-base text-[#A0A0AA]">No projects in this category yet.</p>
               </div>
             )}
+          </section>
+
+          {/* Concepts & Prototypes Section (honestly labeled links to the other 6 project pages) */}
+          <section aria-labelledby="concepts-prototypes-heading" className="mt-16 sm:mt-20">
+            <div className="mb-6 sm:mb-8">
+              <p
+                className="text-xs font-semibold tracking-[0.2em] uppercase mb-2"
+                style={{ color: '#F5C518' }}
+              >
+                Archive &amp; Explorations
+              </p>
+              <h2
+                id="concepts-prototypes-heading"
+                className="font-display font-bold text-white"
+                style={{ fontSize: 'clamp(1.5rem, 3vw, 2.1rem)' }}
+              >
+                Concepts &amp; prototypes
+              </h2>
+              <p className="text-sm sm:text-base text-[#A0A0AA] mt-2 max-w-[65ch]">
+                Additional architecture explorations, interactive demos, unlaunched client concepts,
+                and upcoming builds documented as project notes.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+              {conceptProjects.map((project) => (
+                <Link
+                  key={project.slug}
+                  to={`/projects/${project.slug}`}
+                  className="group glass-card p-5 border border-white/[0.08] hover:border-[#F5C518]/35 rounded-2xl flex flex-col gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518]"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#F5C518]">
+                      {project.category}
+                    </span>
+                    <span
+                      className="text-xs font-medium px-2.5 py-0.5 rounded-full"
+                      style={{
+                        background: 'rgba(255,255,255,0.04)',
+                        border: '1px solid rgba(255,255,255,0.1)',
+                        color: '#C2C2CC',
+                      }}
+                    >
+                      {project.demoLabel || (project.comingSoon ? 'Coming Soon' : 'Concept')}
+                    </span>
+                  </div>
+
+                  <h3 className="font-display font-bold text-lg text-white group-hover:text-[#F5C518] transition-colors">
+                    {project.title}
+                  </h3>
+
+                  <p className="text-sm leading-relaxed text-[#A0A0AA] line-clamp-2 flex-1">
+                    {project.tagline}
+                  </p>
+
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F5C518] pt-2 border-t border-white/[0.06]">
+                    <span>Read project notes</span>
+                    <ArrowRight size={13} aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
           </section>
 
           {/* Bottom Cross-link to Client Concepts */}

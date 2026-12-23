@@ -163,7 +163,7 @@ export default function Clients() {
                   </div>
 
                   <p className="text-xs sm:text-sm leading-relaxed" style={{ color: '#A0A0AA' }}>
-                    Established in 1968, SGMIC is a premier educational school dedicated to Bharatiya values, moral excellence, and academic distinction for over 56+ years (Classes PG to 12th). Designed and developed their complete modern web presence and administrative portal.
+                    SGMIC is an educational institution in Kanpur dedicated to Bharatiya values, moral excellence, and academic distinction since 1968 (Classes PG to 12th). Designed and developed their modern web presence and admissions portal.
                   </p>
 
                   {/* Highlights Grid */}

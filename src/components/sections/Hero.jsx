@@ -148,12 +148,12 @@ export default function Hero() {
                 style={{ fontSize: 'clamp(2.5rem, 7vw, 5.5rem)' }}
               >
                 Kavya Agrawal
-              </span>
+              </span>{' '}
               <span
                 className="font-display font-semibold text-slate-200 tracking-tight"
                 style={{ fontSize: 'clamp(1.05rem, 2.1vw, 1.4rem)', lineHeight: 1.35 }}
               >
-                Website and Software Developer in Kanpur
+                — Website and Software Developer in Kanpur
               </span>
             </motion.h1>
 
@@ -180,7 +180,7 @@ export default function Hero() {
                 Kavya Agrawal is a software, website, mobile app, and B2B SaaS developer in Kanpur, India.
               </p>
               <p className="text-base leading-relaxed text-slate-300">
-                He builds fast React &amp; Next.js websites, Flutter apps, and 99.9% uptime SaaS systems for Kanpur and global teams.
+                He builds fast React &amp; Next.js websites, Flutter apps, and custom SaaS systems for Kanpur and global teams.
               </p>
             </motion.div>
 

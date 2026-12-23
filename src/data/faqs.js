@@ -17,7 +17,7 @@ export const faqs = [
   {
     question: 'What is VectorCyb and what does it do?',
     answer:
-      'VectorCyb is an AI vector search and security intelligence SaaS built with Next.js 14, FastAPI, Qdrant, and PostgreSQL. It indexes API and security telemetry into vector spaces to catch vulnerabilities, odd embeddings, and LLM prompt injections in under 15 milliseconds.',
+      'VectorCyb is a concept AI vector search and security intelligence SaaS prototype built with Next.js 14, FastAPI, Qdrant, and PostgreSQL. It is designed to index API and security telemetry into vector spaces to help flag vulnerabilities, anomalous embeddings, and LLM prompt injections.',
   },
   {
     question: 'What is FreelanceCRM and how does it help independent professionals?',
@@ -27,7 +27,7 @@ export const faqs = [
   {
     question: 'How does Signal Scout utilize on-device artificial intelligence?',
     answer:
-      'Signal Scout is a Manifest V3 Chrome Extension that scores post credibility right inside LinkedIn and X feeds. It runs Google Gemini Nano locally on your device in under 80ms so browsing data stays private, falling back to Gemini 1.5 Flash only when deeper checks are needed.',
+      'Signal Scout is a Manifest V3 Chrome Extension prototype that scores post credibility inside LinkedIn and X feeds. It is built to run Google Gemini Nano locally on-device so browsing data stays private, falling back to Gemini 1.5 Flash when deeper checks are needed.',
   },
   {
     question: 'Is Kavya Agrawal available for freelance contracts, consulting, or full-time roles?',
