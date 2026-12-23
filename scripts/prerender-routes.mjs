@@ -401,7 +401,7 @@ const routeConfigs = [
     routePath: '/privacy-policy',
     title: 'Privacy Policy — Kavya Agrawal | Kanpur Web Developer',
     description:
-      'Read how Kavya Agrawal handles contact form inquiries, technical data, and privacy protections on the portfolio website kavyagrawal.netlify.app.',
+      'Read how Kavya Agrawal handles contact form inquiries, technical data, and privacy protections on the portfolio website kavyagrawal.vercel.app.',
     ogImage: OG_IMAGES.privacy.url,
     ogImageAlt: OG_IMAGES.privacy.alt,
     priority: '0.3',
@@ -424,7 +424,7 @@ const routeConfigs = [
     routePath: '/terms-of-service',
     title: 'Terms of Service — Kavya Agrawal | Kanpur Web Developer',
     description:
-      'Terms of Service governing use of kavyagrawal.netlify.app, project demos, and software engineering consulting inquiries with Kavya Agrawal in Kanpur.',
+      'Terms of Service governing use of kavyagrawal.vercel.app, project demos, and software engineering consulting inquiries with Kavya Agrawal in Kanpur.',
     ogImage: OG_IMAGES.terms.url,
     ogImageAlt: OG_IMAGES.terms.alt,
     priority: '0.3',
@@ -625,8 +625,8 @@ for (const cfg of routeConfigs) {
   }
   seenTitles.set(titleText, cfg.routePath);
 
-  if (/kavyagrawal\.dev/i.test(outHtml)) {
-    throw new Error(`Forbidden reference to kavyagrawal.dev found on ${cfg.routePath}`);
+  if (/kavyagrawal\.dev|kavyagrawal\.netlify\.app/i.test(outHtml)) {
+    throw new Error(`Forbidden legacy domain reference found on ${cfg.routePath}`);
   }
   if (/\.\.\./.test(cfg.description)) {
     throw new Error(`Truncated meta description ("...") found on ${cfg.routePath}`);
@@ -672,5 +672,14 @@ ${sitemapEntries
 
 fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf-8');
 fs.writeFileSync(path.join(ROOT_DIR, 'public', 'sitemap.xml'), sitemapXml, 'utf-8');
+
+// Final build guard: ensure legacy domains never slip into any dist/ text file
+const legacyDomainRe = /kavyagrawal\.dev|kavyagrawal\.netlify\.app/i;
+for (const file of ['index.html', 'sitemap.xml', 'robots.txt', 'llms.txt', 'llms-full.txt']) {
+  const full = path.join(DIST_DIR, file);
+  if (fs.existsSync(full) && legacyDomainRe.test(fs.readFileSync(full, 'utf-8'))) {
+    throw new Error(`Forbidden legacy domain found in dist/${file}`);
+  }
+}
 
 console.log(`Prerendered ${written} unique route HTML files (flat .html) and generated sitemap.xml (${sitemapEntries.length} URLs) in dist/`);

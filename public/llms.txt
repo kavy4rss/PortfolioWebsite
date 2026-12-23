@@ -6,27 +6,27 @@ Kavya Agrawal designs and ships fast business websites, custom software, multi-t
 
 ## Services
 
-- [Website Development in Kanpur](https://kavyagrawal.netlify.app/services/website-development-kanpur): Custom React, Next.js, and SEO-first business websites for Kanpur companies, schools, restaurants, and startups.
-- [Mobile App Development in Kanpur](https://kavyagrawal.netlify.app/services/app-development-kanpur): Cross-platform Flutter Android & iOS applications with offline-first sync and Razorpay/Stripe payments.
-- [Custom Software & B2B SaaS Development](https://kavyagrawal.netlify.app/services/saas-development): Multi-tenant SaaS architecture, RBAC, PostgreSQL/FastAPI backends, and AI integrations.
+- [Website Development in Kanpur](https://kavyagrawal.vercel.app/services/website-development-kanpur): Custom React, Next.js, and SEO-first business websites for Kanpur companies, schools, restaurants, and startups.
+- [Mobile App Development in Kanpur](https://kavyagrawal.vercel.app/services/app-development-kanpur): Cross-platform Flutter Android & iOS applications with offline-first sync and Razorpay/Stripe payments.
+- [Custom Software & B2B SaaS Development](https://kavyagrawal.vercel.app/services/saas-development): Multi-tenant SaaS architecture, RBAC, PostgreSQL/FastAPI backends, and AI integrations.
 
 ## Core Pages
 
-- [Home](https://kavyagrawal.netlify.app/): Overview of capabilities, Kanpur & SaaS services, featured projects, tech stack, and FAQs.
-- [About](https://kavyagrawal.netlify.app/about): Engineering background, technical proficiency, education, and creative work.
-- [Projects](https://kavyagrawal.netlify.app/projects): Filterable catalog of production SaaS, AI, web, and Flutter applications.
-- [Client Concepts](https://kavyagrawal.netlify.app/client-concepts): Live websites and web apps built as client concepts across food & beverage, consulting, events, business, and 3D portfolios.
-- [Clients](https://kavyagrawal.netlify.app/clients): Client partnerships and institutional portals including SGMIC Kanpur.
-- [Contact](https://kavyagrawal.netlify.app/contact): Project inquiry form, phone (+91 84670 78545), and Kanpur office location.
+- [Home](https://kavyagrawal.vercel.app/): Overview of capabilities, Kanpur & SaaS services, featured projects, tech stack, and FAQs.
+- [About](https://kavyagrawal.vercel.app/about): Engineering background, technical proficiency, education, and creative work.
+- [Projects](https://kavyagrawal.vercel.app/projects): Filterable catalog of production SaaS, AI, web, and Flutter applications.
+- [Client Concepts](https://kavyagrawal.vercel.app/client-concepts): Live websites and web apps built as client concepts across food & beverage, consulting, events, business, and 3D portfolios.
+- [Clients](https://kavyagrawal.vercel.app/clients): Client partnerships and institutional portals including SGMIC Kanpur.
+- [Contact](https://kavyagrawal.vercel.app/contact): Project inquiry form, phone (+91 84670 78545), and Kanpur office location.
 
 ## Featured Projects
 
-- [VectorCyb](https://kavyagrawal.netlify.app/projects/vectorcyb): AI vector search and cybersecurity intelligence SaaS built with Next.js 14, FastAPI, Qdrant, and PostgreSQL.
-- [FreelanceCRM](https://kavyagrawal.netlify.app/projects/freelancer-crm): Showcase CRM web app for freelancers to manage clients, projects, tasks, and invoices ([Live](https://freelancercrm-ten.vercel.app/), auth-gated demo).
-- [Signal Scout](https://kavyagrawal.netlify.app/projects/signal-scout): Privacy-first Manifest V3 Chrome Extension scoring social feed credibility on-device with Google Gemini Nano.
-- [Funnel Fix Pro](https://kavyagrawal.netlify.app/projects/funnelfixpro): AI-driven lead qualification and revenue operations platform built with React 18, TypeScript, and Zod.
-- [Craft Stock Manager](https://kavyagrawal.netlify.app/projects/craftstockmanager): Offline-first inventory and stock tracker demo for small craft businesses using LocalStorage ([Live](https://craftstockmanager.vercel.app/)).
-- [SafeGuard AI](https://kavyagrawal.netlify.app/projects/safeguard): Cross-platform Flutter security app detecting SMS phishing and scams using Aho-Corasick matching and Gemini 1.5 Flash.
+- [VectorCyb](https://kavyagrawal.vercel.app/projects/vectorcyb): AI vector search and cybersecurity intelligence SaaS built with Next.js 14, FastAPI, Qdrant, and PostgreSQL.
+- [FreelanceCRM](https://kavyagrawal.vercel.app/projects/freelancer-crm): Showcase CRM web app for freelancers to manage clients, projects, tasks, and invoices ([Live](https://freelancercrm-ten.vercel.app/), auth-gated demo).
+- [Signal Scout](https://kavyagrawal.vercel.app/projects/signal-scout): Privacy-first Manifest V3 Chrome Extension scoring social feed credibility on-device with Google Gemini Nano.
+- [Funnel Fix Pro](https://kavyagrawal.vercel.app/projects/funnelfixpro): AI-driven lead qualification and revenue operations platform built with React 18, TypeScript, and Zod.
+- [Craft Stock Manager](https://kavyagrawal.vercel.app/projects/craftstockmanager): Offline-first inventory and stock tracker demo for small craft businesses using LocalStorage ([Live](https://craftstockmanager.vercel.app/)).
+- [SafeGuard AI](https://kavyagrawal.vercel.app/projects/safeguard): Cross-platform Flutter security app detecting SMS phishing and scams using Aho-Corasick matching and Gemini 1.5 Flash.
 
 ## Client Concepts
 
@@ -39,12 +39,12 @@ Kavya Agrawal designs and ships fast business websites, custom software, multi-t
 
 ## Profiles & Technical Specs
 
-- [Full Technical Specification (llms-full.txt)](https://kavyagrawal.netlify.app/llms-full.txt): Unabridged architectural breakdown, data models, and routing topology.
-- [XML Sitemap](https://kavyagrawal.netlify.app/sitemap.xml): Canonical route list for crawlers.
+- [Full Technical Specification (llms-full.txt)](https://kavyagrawal.vercel.app/llms-full.txt): Unabridged architectural breakdown, data models, and routing topology.
+- [XML Sitemap](https://kavyagrawal.vercel.app/sitemap.xml): Canonical route list for crawlers.
 - [GitHub (@kavy4rss)](https://github.com/kavy4rss): Open-source repositories and project source code.
 - [LinkedIn](https://www.linkedin.com/in/kavy-agrawal-471739367/): Professional profile and experience.
 
 ## Optional
 
-- [Privacy Policy](https://kavyagrawal.netlify.app/privacy-policy): Privacy practices and data handling disclosures.
-- [Terms of Service](https://kavyagrawal.netlify.app/terms-of-service): Portfolio usage and consulting terms.
+- [Privacy Policy](https://kavyagrawal.vercel.app/privacy-policy): Privacy practices and data handling disclosures.
+- [Terms of Service](https://kavyagrawal.vercel.app/terms-of-service): Portfolio usage and consulting terms.

@@ -6,7 +6,7 @@
  */
 
 // ── Site Identity ─────────────────────────────────────────────────
-export const SITE_URL = 'https://kavyagrawal.netlify.app';
+export const SITE_URL = 'https://kavyagrawal.vercel.app';
 export const SITE_NAME = 'Kavya Agrawal Portfolio & SaaS Architecture';
 export const PERSON_NAME = 'Kavya Agrawal';
 export const ALTERNATE_NAME = 'Kavya Agrawal';
@@ -93,7 +93,7 @@ export const DEFAULT_DESCRIPTION =
   'Kavya Agrawal is a website and software developer in Kanpur building fast React, Next.js, Flutter & B2B SaaS apps. Call +91 84670 78545 for a quote.';
 
 // ── Primary Host ──────────────────────────────────────────────────
-export const NETLIFY_URL = 'https://kavyagrawal.netlify.app';
+export const PRIMARY_URL = 'https://kavyagrawal.vercel.app';
 
 // ── knowsAbout (Person & Organization JSON-LD) ───────────────────
 export const KNOWS_ABOUT = [

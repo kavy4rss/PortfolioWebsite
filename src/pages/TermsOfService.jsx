@@ -17,7 +17,7 @@ export default function TermsOfService() {
     <>
       <Helmet>
         <title>Terms of Service — Kavya Agrawal | Kanpur Web Developer</title>
-        <meta name="description" content="Terms of Service governing use of kavyagrawal.netlify.app, project demos, and software engineering consulting inquiries with Kavya Agrawal in Kanpur." />
+        <meta name="description" content="Terms of Service governing use of kavyagrawal.vercel.app, project demos, and software engineering consulting inquiries with Kavya Agrawal in Kanpur." />
         <link rel="canonical" href={`${SITE_URL}/terms-of-service`} />
         <meta name="robots" content="index, follow" />
       </Helmet>
@@ -34,7 +34,7 @@ export default function TermsOfService() {
             <p className="text-xs mb-10" style={{ color: '#6B6B7A' }}>Last updated: December 2026</p>
 
             <Section title="1. Acceptance of Terms" id="acceptance">
-              <p>By accessing kavyagrawal.netlify.app (the &ldquo;Site&rdquo;), you agree to be bound by these Terms of Service. If you do not agree, please do not use this Site. These terms apply to all visitors, users, and others who access or use the Site.</p>
+              <p>By accessing kavyagrawal.vercel.app (the &ldquo;Site&rdquo;), you agree to be bound by these Terms of Service. If you do not agree, please do not use this Site. These terms apply to all visitors, users, and others who access or use the Site.</p>
             </Section>
 
             <Section title="2. Intellectual Property" id="ip">

@@ -12,7 +12,7 @@ export const faqs = [
   {
     question: 'What software products and SaaS applications has Kavya Agrawal built?',
     answer:
-      'Kavya has built showcase apps and demo prototypes including FreelanceCRM (auth-gated freelance CRM demo), Craft Stock Manager (offline-first LocalStorage inventory demo), VectorCyb (cybersecurity vector-search prototype), Signal Scout (on-device AI Chrome extension), Funnel Fix Pro (interactive lead-to-cash showcase), and SafeGuard AI (Flutter scam-detection concept).',
+      'Kavya has built showcase demos and concept prototypes including FreelanceCRM (live demo, auth required), Craft Stock Manager (live demo using LocalStorage), VectorCyb (concept/prototype), Signal Scout (prototype Chrome extension), Funnel Fix Pro (interactive demo with mock audit), and SafeGuard AI (coming soon Flutter concept).',
   },
   {
     question: 'What is VectorCyb and what does it do?',
@@ -42,6 +42,6 @@ export const faqs = [
   {
     question: 'How do I contact or hire Kavya Agrawal?',
     answer:
-      'You can reach Kavya anytime by calling +91 84670 78545, emailing kavyagrawalrss@gmail.com, or submitting your project brief at https://kavyagrawal.netlify.app/contact. You can also connect on LinkedIn (linkedin.com/in/kavy-agrawal-471739367) and review his open-source code on GitHub (github.com/kavy4rss).',
+      'You can reach Kavya anytime by calling +91 84670 78545, emailing kavyagrawalrss@gmail.com, or submitting your project brief at https://kavyagrawal.vercel.app/contact. You can also connect on LinkedIn (linkedin.com/in/kavy-agrawal-471739367) and review his open-source code on GitHub (github.com/kavy4rss).',
   },
 ];

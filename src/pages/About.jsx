@@ -77,7 +77,7 @@ function AboutTab() {
             My engineering philosophy centers on three pillars: <strong className="text-white">performance</strong> (lean bundles, responsive images, and clean Core Web Vitals practices), <strong className="text-white">clean maintainability</strong> (typed TypeScript and modular architecture), and <strong className="text-white">practical usability</strong> (clear lead capture, accessible interfaces, and reliable workflows).
           </p>
           <p>
-            Across client engagements and personal products, I&apos;ve delivered the official digital portal for <strong className="text-white">Saraswati Gyan Mandir Inter College (SGMIC)</strong> in Kanpur, built live business concepts for local food, consulting, and event brands, engineered multi-tenant SaaS dashboards with Stripe and Razorpay billing, shipped Flutter mobile apps, and built privacy-first AI tools using Google Gemini Nano and FastAPI.
+            Across client engagements and personal work, I&apos;ve delivered the official digital portal for <strong className="text-white">Saraswati Gyan Mandir Inter College (SGMIC)</strong> in Kanpur, built live client concept sites for local food, consulting, and event brands, designed SaaS prototypes and showcase demos, and developed Flutter and AI concepts using Google Gemini and FastAPI.
           </p>
           <p>
             Whether you&apos;re a Kanpur business owner seeking a reliable website or mobile app developer nearby, or a startup founder looking for a remote technical partner, you receive full source-code ownership, transparent milestones, and direct collaboration. When I&apos;m away from the keyboard, I enjoy street photography, exploring new web technologies, and contributing to open-source tools.
