@@ -60,8 +60,8 @@ export default function CTASection() {
             <Link
               to="/projects"
               id="cta-projects-link"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-pill font-semibold text-sm border transition-all duration-200 hover:scale-105"
-              style={{ borderColor: 'rgba(245,197,24,0.4)', color: '#A0A0AA' }}
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-pill font-semibold text-sm border transition-all duration-200 hover:scale-105 hover:bg-white/5"
+              style={{ borderColor: 'rgba(255, 255, 255, 0.3)', color: '#FFFFFF' }}
             >
               See My Work
             </Link>

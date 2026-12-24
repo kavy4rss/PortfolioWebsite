@@ -54,75 +54,85 @@ function AboutTab() {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -16 }}
       transition={{ duration: 0.4 }}
-      className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start"
+      className="flex flex-col gap-10"
     >
-      {/* Text */}
-      <div className="lg:col-span-3 flex flex-col gap-6">
-        <div className="flex items-center gap-3">
-          <Badge variant="success">Open to Opportunities</Badge>
-          <span className="flex items-center gap-1.5 text-sm" style={{ color: '#A0A0AA' }}>
-            <MapPin size={13} /> Kanpur, Uttar Pradesh, India
-          </span>
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
+        {/* Text */}
+        <div className="lg:col-span-3 flex flex-col gap-6">
+          <div className="flex flex-wrap items-center gap-3">
+            <Badge variant="success">Open to Opportunities</Badge>
+            <span className="flex items-center gap-1.5 text-sm" style={{ color: '#A0A0AA' }}>
+              <MapPin size={13} /> Kanpur, Uttar Pradesh, India
+            </span>
+          </div>
+
+          <h1 className="font-display font-bold" style={{ fontSize: 'clamp(2rem, 4vw, 3rem)' }}>
+            Hey, I&apos;m <span className="gradient-text">Kavya Agrawal</span>
+          </h1>
+
+          <div className="flex flex-col gap-4 text-sm leading-7" style={{ color: '#A0A0AA' }}>
+            <p>
+              I&apos;m <strong className="text-white">Kavya Agrawal</strong>, a website, software, and B2B SaaS developer based in Kanpur, Uttar Pradesh, India. I turn complex business ideas into fast, maintainable digital products—ranging from local school and hospitality portals in Kanpur to SaaS prototypes and Flutter mobile applications.
+            </p>
+            <ul className="flex flex-col gap-2.5 pl-4 border-l-2" style={{ borderColor: 'rgba(245,197,24,0.35)' }}>
+              <li>
+                <strong className="text-white">Performance:</strong> Lean bundles, responsive images, and clean Core Web Vitals practices.
+              </li>
+              <li>
+                <strong className="text-white">Clean maintainability:</strong> Typed TypeScript and modular architecture.
+              </li>
+              <li>
+                <strong className="text-white">Practical usability:</strong> Clear lead capture, accessible interfaces, and reliable workflows.
+              </li>
+            </ul>
+            <p>
+              Across client engagements and personal work, I&apos;ve delivered the official digital portal for <strong className="text-white">Saraswati Gyan Mandir Inter College (SGMIC)</strong> in Kanpur, built live client concept sites for local food, consulting, and event brands, designed SaaS prototypes and showcase demos, and developed Flutter and AI concepts using Google Gemini and FastAPI.
+            </p>
+            <p>
+              Whether you&apos;re a Kanpur business owner seeking a reliable website or mobile app developer nearby, or a startup founder looking for a remote technical partner, you receive full source-code ownership, transparent milestones, and direct collaboration. When I&apos;m away from the keyboard, I enjoy street photography, exploring new web technologies, and contributing to open-source tools.
+            </p>
+          </div>
         </div>
 
-        <h2 className="font-display font-bold" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.5rem)' }}>
-          Hey, I&apos;m <span className="gradient-text">Kavya Agrawal</span>
-        </h2>
-
-        <div className="flex flex-col gap-4 text-sm leading-7" style={{ color: '#A0A0AA' }}>
-          <p>
-            I&apos;m <strong className="text-white">Kavya Agrawal</strong>, a website, software, and B2B SaaS developer based in Kanpur, Uttar Pradesh, India. I turn complex business ideas into fast, maintainable digital products—ranging from local school and hospitality portals in Kanpur to SaaS prototypes and Flutter mobile applications.
-          </p>
-          <p>
-            My engineering philosophy centers on three pillars: <strong className="text-white">performance</strong> (lean bundles, responsive images, and clean Core Web Vitals practices), <strong className="text-white">clean maintainability</strong> (typed TypeScript and modular architecture), and <strong className="text-white">practical usability</strong> (clear lead capture, accessible interfaces, and reliable workflows).
-          </p>
-          <p>
-            Across client engagements and personal work, I&apos;ve delivered the official digital portal for <strong className="text-white">Saraswati Gyan Mandir Inter College (SGMIC)</strong> in Kanpur, built live client concept sites for local food, consulting, and event brands, designed SaaS prototypes and showcase demos, and developed Flutter and AI concepts using Google Gemini and FastAPI.
-          </p>
-          <p>
-            Whether you&apos;re a Kanpur business owner seeking a reliable website or mobile app developer nearby, or a startup founder looking for a remote technical partner, you receive full source-code ownership, transparent milestones, and direct collaboration. When I&apos;m away from the keyboard, I enjoy street photography, exploring new web technologies, and contributing to open-source tools.
-          </p>
-        </div>
-
-        {/* Values */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mt-2">
-          {[
-            { icon: <Code2 size={18} />, label: 'Clean Code', desc: 'Readable & maintainable' },
-            { icon: <Zap size={18} />, label: 'Performance', desc: 'Fast by default' },
-            { icon: <Heart size={18} />, label: 'User First', desc: 'Delightful UX' },
-          ].map((v) => (
-            <div key={v.label} className="glass-card p-4 flex flex-col gap-2">
-              <div style={{ color: '#F5C518' }}>{v.icon}</div>
-              <p className="font-display font-semibold text-sm text-white">{v.label}</p>
-              <p className="text-xs" style={{ color: '#6B6B7A' }}>{v.desc}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Photo container */}
-      <div className="lg:col-span-2 flex justify-center lg:justify-end">
-        <div className="relative">
-          <div
-            className="absolute -inset-4 rounded-3xl blur-2xl opacity-20 pointer-events-none"
-            style={{ background: 'radial-gradient(circle, #F5C518, #FFFFFF)' }}
-          />
-          <div
-            className="relative w-64 h-72 rounded-3xl flex items-center justify-center overflow-hidden"
-            style={{ background: 'linear-gradient(135deg, #F5C518, #FFFFFF)', padding: '2px' }}
-          >
-            <div className="w-full h-full rounded-[22px] overflow-hidden" style={{ background: '#13141A' }}>
-              <img
-                src={profilePhoto}
-                alt="Kavya Agrawal — Full Stack Developer from India"
-                className="w-full h-full object-cover object-top"
-                width="256"
-                height="288"
-                loading="lazy"
-              />
+        {/* Photo container */}
+        <div className="lg:col-span-2 flex justify-center lg:justify-end">
+          <div className="relative">
+            <div
+              className="absolute -inset-4 rounded-3xl blur-2xl opacity-20 pointer-events-none"
+              style={{ background: 'radial-gradient(circle, #F5C518, #FFFFFF)' }}
+            />
+            <div
+              className="relative w-64 h-72 rounded-3xl flex items-center justify-center overflow-hidden"
+              style={{ background: 'linear-gradient(135deg, #F5C518, #FFFFFF)', padding: '2px' }}
+            >
+              <div className="w-full h-full rounded-[22px] overflow-hidden" style={{ background: '#13141A' }}>
+                <img
+                  src={profilePhoto}
+                  alt="Kavya Agrawal — Full Stack Developer from India"
+                  className="w-full h-full object-cover object-top"
+                  width="256"
+                  height="288"
+                  loading="lazy"
+                />
+              </div>
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Values — evenly distributed across the full width of the parent container */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 w-full">
+        {[
+          { icon: <Code2 size={18} />, label: 'Clean Code', desc: 'Readable & maintainable' },
+          { icon: <Zap size={18} />, label: 'Performance', desc: 'Fast by default' },
+          { icon: <Heart size={18} />, label: 'User First', desc: 'Delightful UX' },
+        ].map((v) => (
+          <div key={v.label} className="glass-card p-5 flex flex-col gap-2">
+            <div style={{ color: '#F5C518' }}>{v.icon}</div>
+            <p className="font-display font-semibold text-sm text-white">{v.label}</p>
+            <p className="text-xs" style={{ color: '#6B6B7A' }}>{v.desc}</p>
+          </div>
+        ))}
       </div>
     </motion.div>
   );
@@ -939,19 +949,6 @@ export default function About() {
 
       <main id="main-content" className="pt-28 pb-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Page header */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mb-10"
-          >
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase mb-3" style={{ color: '#F5C518' }}>Get to know me</p>
-            <h1 className="font-display font-bold" style={{ fontSize: 'clamp(2rem, 4vw, 3rem)' }}>
-              About <span className="gradient-text">Kavya Agrawal</span>
-            </h1>
-          </motion.div>
-
           {/* Tab bar — scrollable on mobile */}
           <div className="overflow-x-auto no-scrollbar max-w-full mb-10 pb-2">
             <div className="flex items-center gap-1.5 p-1.5 rounded-xl w-max border" style={{ background: 'rgba(255,255,255,0.04)', borderColor: 'rgba(255,255,255,0.06)' }}>

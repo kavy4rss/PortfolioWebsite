@@ -67,9 +67,17 @@ export default function ServicesOverview() {
                   <p className="text-sm leading-relaxed text-[#A0A0AA] flex-1">
                     {svc.leadSummary}
                   </p>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F5C518] pt-2 border-t border-white/[0.06]">
-                    Explore Service &amp; Pricing <ArrowRight size={13} aria-hidden="true" />
-                  </span>
+                  <div className="pt-3 border-t border-white/[0.06]">
+                    <span
+                      className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#F5C518] border transition-colors duration-200 group-hover:bg-[#F5C518]/10 group-hover:border-[#F5C518]"
+                      style={{
+                        borderColor: 'rgba(245, 197, 24, 0.35)',
+                        borderRadius: '8px',
+                      }}
+                    >
+                      Explore Service &amp; Pricing <ArrowRight size={13} aria-hidden="true" />
+                    </span>
+                  </div>
                 </Link>
               </motion.div>
             );

@@ -10,45 +10,6 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 const HeroDecor = lazy(() => import('../../three/HeroDecor'));
 
-const roles = [
-  'Principal Full Stack Developer',
-  'B2B SaaS Architect',
-  'Next.js & React Specialist',
-  'Flutter Mobile App Engineer',
-  'AI & Vector Search Specialist',
-];
-
-function useTypingCycle(items, speed = 80, pause = 2000) {
-  const [display, setDisplay] = useState('');
-  const [roleIdx, setRoleIdx] = useState(0);
-  const [typing, setTyping] = useState(true);
-
-  useEffect(() => {
-    if (!items || items.length === 0) return;
-    const current = items[roleIdx] || '';
-    let timeout;
-
-    if (typing) {
-      if (display.length < current.length) {
-        timeout = setTimeout(() => setDisplay(current.slice(0, display.length + 1)), speed);
-      } else {
-        timeout = setTimeout(() => setTyping(false), pause);
-      }
-    } else {
-      if (display.length > 0) {
-        timeout = setTimeout(() => setDisplay(display.slice(0, -1)), speed / 2);
-      } else {
-        setRoleIdx((i) => (i + 1) % items.length);
-        setTyping(true);
-      }
-    }
-
-    return () => clearTimeout(timeout);
-  }, [display, typing, roleIdx, items, speed, pause]);
-
-  return display;
-}
-
 const containerVariants = {
   initial: {},
   enter: { transition: { staggerChildren: 0.12 } },
@@ -60,7 +21,6 @@ const itemVariants = {
 };
 
 export default function Hero() {
-  const roleText = useTypingCycle(roles);
   const reducedMotion = useReducedMotion();
   const [showDecor, setShowDecor] = useState(false);
 
@@ -157,18 +117,10 @@ export default function Hero() {
               </span>
             </motion.h1>
 
-            {/* Role cycle */}
-            <motion.div variants={itemVariants} className="flex items-center gap-3">
-              <span
-                className="font-display font-semibold text-slate-50"
-                style={{ fontSize: 'clamp(1.1rem, 2.5vw, 1.6rem)' }}
-              >
-                {roleText}
-                <span
-                  className="inline-block w-[2px] h-[1em] ml-1 align-middle animate-pulse bg-yellow-400"
-                  style={{ verticalAlign: 'middle' }}
-                />
-              </span>
+            {/* Role badges — explicit pills consistent with the availability badge (no mid-word typing fragment) */}
+            <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-2">
+              <Badge variant="warning">Principal Full Stack Developer</Badge>
+              <Badge variant="info">B2B SaaS Architect</Badge>
             </motion.div>
 
             {/* Answer-First Entity Statement: Concise lead + measurable capability */}
@@ -261,23 +213,23 @@ export default function Hero() {
             </div>
           </div>
         </div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-        >
-          <span className="text-xs tracking-[0.2em] uppercase" style={{ color: '#6B6B7A' }}>Scroll</span>
-          <motion.div
-            animate={{ y: [0, 6, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <ArrowDown size={16} style={{ color: '#F5C518' }} />
-          </motion.div>
-        </motion.div>
       </div>
+
+      {/* Scroll indicator — anchored to bottom center of hero viewport */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5 }}
+        className="hidden lg:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-2 pointer-events-none z-10"
+      >
+        <span className="text-xs tracking-[0.2em] uppercase" style={{ color: '#6B6B7A' }}>Scroll</span>
+        <motion.div
+          animate={{ y: [0, 6, 0] }}
+          transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <ArrowDown size={16} style={{ color: '#F5C518' }} />
+        </motion.div>
+      </motion.div>
     </section>
   );
 }
