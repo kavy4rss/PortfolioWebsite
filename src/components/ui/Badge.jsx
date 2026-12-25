@@ -1,5 +1,3 @@
-import { motion } from 'framer-motion';
-
 export default function Badge({ children, variant = 'success', className = '' }) {
   const styles = {
     success: { bg: 'rgba(0,200,100,0.12)', border: 'rgba(0,200,100,0.3)', color: '#00c864' },
@@ -10,9 +8,7 @@ export default function Badge({ children, variant = 'success', className = '' })
   const s = styles[variant] || styles.info;
 
   return (
-    <motion.span
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
+    <span
       className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-pill text-xs font-semibold ${className}`}
       style={{ background: s.bg, border: `1px solid ${s.border}`, color: s.color }}
     >
@@ -21,6 +17,6 @@ export default function Badge({ children, variant = 'success', className = '' })
         style={{ background: s.color }}
       />
       {children}
-    </motion.span>
+    </span>
   );
 }

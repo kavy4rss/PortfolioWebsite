@@ -5,13 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender-routes.mjs",
+    "generate:resume": "node scripts/generate-resume.mjs",
+    "test:age": "node scripts/test-age.mjs",
+    "build": "node scripts/generate-resume.mjs && vite build && node scripts/prerender-routes.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
     "@emailjs/browser": "^4.3.3",
+    "@hookform/resolvers": "^3.9.0",
     "@react-three/drei": "^9.109.2",
     "@react-three/fiber": "^8.16.8",
+    "@vercel/analytics": "^2.0.1",
     "framer-motion": "^11.3.19",
     "gsap": "^3.12.5",
     "lenis": "^1.1.6",
@@ -22,10 +26,10 @@
     "react-hook-form": "^7.52.1",
     "react-router-dom": "^6.26.0",
     "three": "^0.166.1",
-    "zod": "^3.23.8",
-    "@hookform/resolvers": "^3.9.0"
+    "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@react-pdf/renderer": "^3.4.5",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",

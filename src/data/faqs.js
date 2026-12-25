@@ -42,6 +42,6 @@ export const faqs = [
   {
     question: 'How do I contact or hire Kavya Agrawal?',
     answer:
-      'You can reach Kavya anytime by calling +91 84670 78545, emailing kavyagrawalrss@gmail.com, or submitting your project brief at https://kavyagrawal.vercel.app/contact. You can also connect on LinkedIn (linkedin.com/in/kavy-agrawal-471739367) and review his open-source code on GitHub (github.com/kavy4rss).',
+      'You can reach Kavya anytime by calling +91 84670 78545 or submitting your project brief on the Contact page (https://kavyagrawal.vercel.app/contact). You can also connect on LinkedIn (linkedin.com/in/kavy-agrawal-471739367) and review his GitHub profile (github.com/kavy4rss).',
   },
 ];

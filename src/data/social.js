@@ -1,44 +1,47 @@
 import { Github, Linkedin, Instagram, Mail, Phone } from 'lucide-react';
+import { portfolio } from './portfolio';
+
+const { profile } = portfolio;
 
 export const socialLinks = [
   {
     name: 'GitHub',
-    href: 'https://github.com/kavy4rss',
+    href: profile.links.github,
     Icon: Github,
     color: '#f0f0f0',
   },
   {
     name: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/kavy-agrawal-471739367/',
+    href: profile.links.linkedin,
     Icon: Linkedin,
     color: '#0A66C2',
   },
   {
     name: 'Instagram',
-    href: 'https://www.instagram.com/theycallmeaskavya',
+    href: profile.links.instagram,
     Icon: Instagram,
     color: '#E1306C',
   },
   {
     name: 'Email',
-    href: 'mailto:kavyagrawalrss@gmail.com',
+    href: '/contact',
     Icon: Mail,
     color: '#F5C518',
   },
   {
     name: 'Phone',
-    href: 'tel:+918467078545',
+    href: profile.phoneHref,
     Icon: Phone,
     color: '#F5C518',
   },
 ];
 
 export const contactInfo = {
-  email: 'kavyagrawalrss@gmail.com',
-  phone: '+91 84670 78545',
-  phoneHref: 'tel:+918467078545',
-  location: 'Kanpur, Uttar Pradesh 208001, India',
-  shortLocation: 'Kanpur, Uttar Pradesh, India',
-  hours: 'Mon–Sat · 9:00 AM – 8:00 PM IST',
-  availability: 'Open to Kanpur local projects, freelance contracts & full-time roles',
+  email: profile.email,
+  phone: profile.phone,
+  phoneHref: profile.phoneHref,
+  location: profile.location,
+  shortLocation: profile.shortLocation,
+  hours: profile.hours,
+  availability: profile.availability,
 };

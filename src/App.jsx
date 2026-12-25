@@ -1,25 +1,24 @@
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-
+import { Analytics } from '@vercel/analytics/react';
 
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import PageTransition from './components/layout/PageTransition';
-
 import Home from './pages/Home';
-import About from './pages/About';
-import Projects from './pages/Projects';
-import ProjectDetail from './pages/ProjectDetail';
-import Clients from './pages/Clients';
-import Contact from './pages/Contact';
-import PrivacyPolicy from './pages/PrivacyPolicy';
-import TermsOfService from './pages/TermsOfService';
-import NotFound from './pages/NotFound';
 
-import { useEffect, lazy, Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 import { useLenis } from './hooks/useLenis';
 import BackgroundGrid from './components/ui/BackgroundGrid';
 
+const About = lazy(() => import('./pages/About'));
+const Projects = lazy(() => import('./pages/Projects'));
+const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
+const Clients = lazy(() => import('./pages/Clients'));
+const Contact = lazy(() => import('./pages/Contact'));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+const TermsOfService = lazy(() => import('./pages/TermsOfService'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 const ClientConcepts = lazy(() => import('./pages/ClientConcepts'));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
 
@@ -29,6 +28,7 @@ function AppRoutes() {
   return (
     <>
       <Navbar />
+      <Suspense fallback={<div className="min-h-[100svh]" />}>
       <Routes location={location} key={location.pathname}>
           <Route
             path="/"
@@ -123,6 +123,7 @@ function AppRoutes() {
             }
           />
         </Routes>
+      </Suspense>
       <Footer />
     </>
   );
@@ -138,6 +139,7 @@ export default function App() {
         <div className="relative z-10">
           <AppRoutes />
         </div>
+        <Analytics />
       </div>
     </HelmetProvider>
   );

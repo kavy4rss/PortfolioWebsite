@@ -1,0 +1,22 @@
+name: Daily Resume & Age Rebuild
+
+on:
+  schedule:
+    # 18:35 UTC = 00:05 IST (Asia/Kolkata) every day so age updates on 14 August IST
+    - cron: '35 18 * * *'
+  workflow_dispatch:
+
+jobs:
+  trigger-vercel-rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel Deploy Hook
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$VERCEL_DEPLOY_HOOK_URL" ]; then
+            echo "VERCEL_DEPLOY_HOOK_URL secret is not configured. Skipping deploy hook call."
+            exit 1
+          fi
+          curl -fsS -X POST "$VERCEL_DEPLOY_HOOK_URL"
+          echo "Vercel rebuild triggered successfully."

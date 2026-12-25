@@ -1,24 +1,15 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
 import { ArrowDown, Download, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Badge from '../ui/Badge';
+import profilePhoto256 from '../../media/Kavy/IMG_9062-256.webp';
 import profilePhoto320 from '../../media/Kavy/IMG_9062-320.webp';
-import profilePhoto640 from '../../media/Kavy/IMG_9062.webp';
-import resumePdf from '../../media/Resume/Resume.pdf';
+import profilePhoto512 from '../../media/Kavy/IMG_9062-512.webp';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { portfolio } from '../../data/portfolio';
+import publicProfile from '../../generated/publicProfile.json';
 
 const HeroDecor = lazy(() => import('../../three/HeroDecor'));
-
-const containerVariants = {
-  initial: {},
-  enter: { transition: { staggerChildren: 0.12 } },
-};
-
-const itemVariants = {
-  initial: { opacity: 1, y: 0 },
-  enter: { opacity: 1, y: 0, transition: { duration: 0.35, ease: 'easeOut' } },
-};
 
 export default function Hero() {
   const reducedMotion = useReducedMotion();
@@ -77,95 +68,74 @@ export default function Hero() {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
-          {/* ── Left: Text Content ── */}
-          <motion.div
-            variants={containerVariants}
-            initial="initial"
-            animate="enter"
-            className="flex flex-col gap-6"
-          >
-            {/* Availability badge */}
-            <motion.div variants={itemVariants}>
+          {/* ── Left: Text Content (pure CSS compositor entrance, zero JS motion) ── */}
+          <div className="flex flex-col gap-6 hero-enter">
+            <div>
               <Badge variant="success">Open to Freelance &amp; Full-time</Badge>
-            </motion.div>
+            </div>
 
-            {/* Greeting */}
-            <motion.span
-              variants={itemVariants}
-              className="block text-lg font-body text-slate-300"
-            >
+            <span className="block text-lg font-body text-slate-300">
               Hi, I&apos;m 👋
-            </motion.span>
+            </span>
 
-            {/* Name + core SEO descriptor inside single semantic H1 */}
-            <motion.h1
-              id="hero-heading"
-              variants={itemVariants}
-              className="flex flex-col gap-3"
-            >
+            <h1 id="hero-heading" className="flex flex-col gap-3">
               <span
                 className="font-display font-bold leading-none text-yellow-400 bg-gradient-to-r from-yellow-400 via-amber-200 to-white bg-clip-text text-transparent"
                 style={{ fontSize: 'clamp(2.5rem, 7vw, 5.5rem)' }}
               >
-                Kavya Agrawal
+                {portfolio.profile.name}
               </span>{' '}
               <span
                 className="font-display font-semibold text-slate-200 tracking-tight"
                 style={{ fontSize: 'clamp(1.05rem, 2.1vw, 1.4rem)', lineHeight: 1.35 }}
               >
-                — Website and Software Developer in Kanpur
+                — {portfolio.profile.headline} in {portfolio.profile.city}
               </span>
-            </motion.h1>
+            </h1>
 
-            {/* Role badges — explicit pills consistent with the availability badge (no mid-word typing fragment) */}
-            <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Badge variant="warning">Principal Full Stack Developer</Badge>
               <Badge variant="info">B2B SaaS Architect</Badge>
-            </motion.div>
+            </div>
 
-            {/* Answer-First Entity Statement: Concise lead + measurable capability */}
-            <motion.div variants={itemVariants} className="flex flex-col gap-3 max-w-xl">
-              <p
-                id="hero-summary"
-                className="text-base leading-relaxed text-slate-200"
-              >
-                Kavya Agrawal is a software, website, mobile app, and B2B SaaS developer in Kanpur, India.
+            <div className="flex flex-col gap-3 max-w-xl">
+              <p id="hero-summary" className="text-base leading-relaxed text-slate-200">
+                {portfolio.summary[0]}
+                {portfolio.showAge && publicProfile.age !== null ? ` Age: ${publicProfile.age}.` : ''}
               </p>
               <p className="text-base leading-relaxed text-slate-300">
-                He builds fast React &amp; Next.js websites, Flutter apps, and custom SaaS systems for Kanpur and global teams.
+                {portfolio.summary[1]}
               </p>
-            </motion.div>
+            </div>
 
-            {/* CTAs */}
-            <motion.div variants={itemVariants} className="flex flex-col sm:flex-row flex-wrap gap-3.5 pt-2">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3.5 pt-2">
               <Link
                 to="/projects"
                 id="hero-view-projects"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-pill font-semibold text-black text-sm transition-all duration-200 hover:scale-105 hover:shadow-glow-yellow w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-pill font-semibold text-black text-sm transition-transform duration-200 hover:scale-105 hover:shadow-glow-yellow w-full sm:w-auto"
                 style={{ background: 'linear-gradient(135deg, #F5C518, #FFE57F)' }}
               >
-                <ExternalLink size={15} />
+                <ExternalLink size={15} aria-hidden="true" />
                 View Projects
               </Link>
               <a
-                href={resumePdf}
-                download="Kavy_Agrawal_Resume.pdf"
+                href="/resume.pdf"
+                download="Kavya_Agrawal_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 id="hero-download-resume"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-pill font-semibold text-sm border border-yellow-400/40 text-slate-300 hover:text-white hover:border-yellow-400 bg-transparent transition-all duration-200 hover:scale-105 w-full sm:w-auto"
-                aria-label="Download Kavya Agrawal Resume PDF"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-pill font-semibold text-sm border border-yellow-400/40 text-slate-300 hover:text-white hover:border-yellow-400 bg-transparent transition-transform duration-200 hover:scale-105 w-full sm:w-auto"
+                aria-label={`Download ${portfolio.profile.name} Resume PDF`}
                 title="Download Resume PDF"
               >
-                <Download size={15} />
+                <Download size={15} aria-hidden="true" />
                 Download Resume
               </a>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
-          {/* ── Right: Photo + 3D Decor ── */}
+          {/* ── Right: Photo + Lazy 3D Decor ── */}
           <div className="relative flex items-center justify-center">
-            {/* 3D decor shapes (desktop idle-loaded only) */}
             {showDecor && (
               <div className="hidden md:block absolute inset-0">
                 <Suspense fallback={null}>
@@ -174,15 +144,12 @@ export default function Hero() {
               </div>
             )}
 
-            {/* Photo frame */}
             <div className="relative z-10 md:animate-float">
-              {/* Glow blob — yellow */}
               <div
                 className="hidden sm:block absolute -inset-8 rounded-full blur-3xl opacity-25 pointer-events-none"
                 style={{ background: 'radial-gradient(circle, #F5C518 0%, rgba(255,255,255,0.3) 60%, transparent 100%)' }}
               />
 
-              {/* Gradient border container — yellow to white */}
               <div
                 className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-[30px] overflow-hidden"
                 style={{
@@ -194,10 +161,9 @@ export default function Hero() {
                   className="w-full h-full rounded-[28px] flex items-center justify-center overflow-hidden"
                   style={{ background: '#13141A' }}
                 >
-                  {/* Profile photo — LCP element */}
                   <img
                     src={profilePhoto320}
-                    srcSet={`${profilePhoto320} 320w, ${profilePhoto640} 640w`}
+                    srcSet={`${profilePhoto256} 256w, ${profilePhoto320} 320w, ${profilePhoto512} 512w`}
                     sizes="(max-width: 639px) 256px, 320px"
                     alt="Kavya Agrawal — Website and software developer in Kanpur, Uttar Pradesh"
                     className="w-full h-full object-cover object-top"
@@ -215,21 +181,13 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Scroll indicator — anchored to bottom center of hero viewport */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="hidden lg:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-2 pointer-events-none z-10"
-      >
+      {/* Scroll indicator — pure CSS compositor animation, anchored bottom center */}
+      <div className="hidden lg:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-2 pointer-events-none z-10">
         <span className="text-xs tracking-[0.2em] uppercase" style={{ color: '#6B6B7A' }}>Scroll</span>
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          <ArrowDown size={16} style={{ color: '#F5C518' }} />
-        </motion.div>
-      </motion.div>
+        <div className="scroll-bob">
+          <ArrowDown size={16} style={{ color: '#F5C518' }} aria-hidden="true" />
+        </div>
+      </div>
     </section>
   );
 }

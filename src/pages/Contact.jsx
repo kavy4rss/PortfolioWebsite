@@ -8,6 +8,7 @@ import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { socialLinks, contactInfo } from '../data/social';
 import Badge from '../components/ui/Badge';
+import ObfuscatedEmail from '../components/ui/ObfuscatedEmail';
 import { SITE_URL, OG_IMAGES } from '../seo.config';
 import { breadcrumbSchema, personSchema, professionalServiceSchema } from '../lib/schema';
 
@@ -160,10 +161,8 @@ export default function Contact() {
                     </a>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Mail size={15} style={{ color: '#F5C518' }} className="shrink-0" />
-                    <a href={`mailto:${contactInfo.email}`} className="text-sm transition-colors hover:text-white" style={{ color: '#A0A0AA' }}>
-                      {contactInfo.email}
-                    </a>
+                    <Mail size={15} className="text-[#F5C518] shrink-0" />
+                    <ObfuscatedEmail className="text-sm transition-colors hover:text-white text-[#A0A0AA]" />
                   </div>
                   <div className="flex items-start gap-3">
                     <MapPin size={15} style={{ color: '#F5C518' }} className="shrink-0 mt-0.5" />

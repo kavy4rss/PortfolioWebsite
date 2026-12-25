@@ -7,6 +7,8 @@ import {
   Film, ZoomIn, ZoomOut, RotateCcw, Download, X, ChevronLeft, ChevronRight, RefreshCw, Instagram, ExternalLink, Wand2
 } from 'lucide-react';
 import { education, interests } from '../data/education';
+import { portfolio } from '../data/portfolio';
+import publicProfile from '../generated/publicProfile.json';
 import Badge from '../components/ui/Badge';
 import profilePhoto from '../media/Kavy/IMG_8209.jpg';
 import { SITE_URL, OG_IMAGES } from '../seo.config';
@@ -62,12 +64,13 @@ function AboutTab() {
           <div className="flex flex-wrap items-center gap-3">
             <Badge variant="success">Open to Opportunities</Badge>
             <span className="flex items-center gap-1.5 text-sm" style={{ color: '#A0A0AA' }}>
-              <MapPin size={13} /> Kanpur, Uttar Pradesh, India
+              <MapPin size={13} /> {portfolio.profile.shortLocation}
+              {portfolio.showAge && publicProfile.age !== null ? ` · Age ${publicProfile.age}` : ''}
             </span>
           </div>
 
           <h1 className="font-display font-bold" style={{ fontSize: 'clamp(2rem, 4vw, 3rem)' }}>
-            Hey, I&apos;m <span className="gradient-text">Kavya Agrawal</span>
+            Hey, I&apos;m <span className="gradient-text">{portfolio.profile.name}</span>
           </h1>
 
           <div className="flex flex-col gap-4 text-sm leading-7" style={{ color: '#A0A0AA' }}>

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { socialLinks, contactInfo } from '../../data/social';
 import { useCopyrightYear } from '../../hooks/useCopyrightYear';
+import ObfuscatedEmail from '../ui/ObfuscatedEmail';
 
 const quickLinks = [
   { label: 'Home', to: '/' },
@@ -20,6 +21,7 @@ const serviceLinks = [
 ];
 
 const utilLinks = [
+  { label: 'Resume (PDF)', to: '/resume.pdf' },
   { label: 'Sitemap', to: '/sitemap.xml' },
   { label: 'Privacy Policy', to: '/privacy-policy' },
   { label: 'Terms of Service', to: '/terms-of-service' },
@@ -88,13 +90,10 @@ export default function Footer() {
                 <Phone size={13} className="text-[#F5C518] shrink-0" aria-hidden="true" />
                 <span>{contactInfo.phone}</span>
               </a>
-              <a
-                href={`mailto:${contactInfo.email}`}
-                className="inline-flex items-center gap-2 hover:text-white transition-colors w-fit py-0.5"
-              >
+              <div className="inline-flex items-center gap-2 hover:text-white transition-colors w-fit py-0.5">
                 <Mail size={13} className="text-[#F5C518] shrink-0" aria-hidden="true" />
-                <span>{contactInfo.email}</span>
-              </a>
+                <ObfuscatedEmail className="hover:text-white transition-colors" />
+              </div>
             </address>
 
             {/* Social icons */}
@@ -162,7 +161,7 @@ export default function Footer() {
             <ul className="flex flex-col gap-2">
               {utilLinks.map((l) => (
                 <li key={l.to}>
-                  {l.to.endsWith('.xml') ? (
+                  {l.to.endsWith('.xml') || l.to.endsWith('.pdf') ? (
                     <a
                       href={l.to}
                       target="_blank"
@@ -188,14 +187,14 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-12 pt-8 border-t" style={{ borderColor: 'rgba(255,255,255,0.05)' }}>
-          <p className="text-xs" style={{ color: '#6B6B7A' }}>
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-12 pt-8 border-t border-white/5">
+          <p className="text-xs text-[#6B6B7A]">
             © {year} Kavya Agrawal. All rights reserved. · Updated{' '}
             <time dateTime="2026-12-23">Dec 2026</time>
           </p>
-          <p className="text-xs" style={{ color: '#6B6B7A' }}>
+          <p className="text-xs text-[#6B6B7A]">
             Kanpur, Uttar Pradesh ·{' '}
-            <span style={{ color: '#F5C518' }}>Website, App &amp; SaaS Development</span>
+            <span className="text-[#F5C518]">Website, App &amp; SaaS Development</span>
           </p>
         </div>
       </div>

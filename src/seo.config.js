@@ -5,35 +5,39 @@
  * ─────────────────────────────────────────────────────────────────
  */
 
+import { portfolio } from './data/portfolio';
+
+const { profile } = portfolio;
+
 // ── Site Identity ─────────────────────────────────────────────────
-export const SITE_URL = 'https://kavyagrawal.vercel.app';
-export const SITE_NAME = 'Kavya Agrawal Portfolio & SaaS Architecture';
-export const PERSON_NAME = 'Kavya Agrawal';
-export const ALTERNATE_NAME = 'Kavya Agrawal';
-export const BUSINESS_NAME = 'Kavya Agrawal - Website & App Development';
-export const JOB_TITLE = 'Full-Stack Software, Website & B2B SaaS Developer';
+export const SITE_URL = profile.portfolioUrl;
+export const SITE_NAME = profile.siteName;
+export const PERSON_NAME = profile.name;
+export const ALTERNATE_NAME = profile.alternateName;
+export const BUSINESS_NAME = profile.businessName;
+export const JOB_TITLE = profile.jobTitle;
 
 // ── Author Profiles (used in JSON-LD sameAs) ─────────────────────
 export const SOCIAL_PROFILES = {
-  github:    'https://github.com/kavy4rss',
-  linkedin:  'https://www.linkedin.com/in/kavy-agrawal-471739367/',
-  twitter:   'https://x.com/kavyagrawal',
-  instagram: 'https://www.instagram.com/theycallmeaskavya',
+  github:    profile.links.github,
+  linkedin:  profile.links.linkedin,
+  twitter:   profile.links.twitter,
+  instagram: profile.links.instagram,
 };
 
 // ── Contact & Location (NAP) ──────────────────────────────────────
-export const EMAIL = 'kavyagrawalrss@gmail.com';
-export const PHONE = '+91-8467078545';
-export const PHONE_DISPLAY = '+91 84670 78545';
-export const PHONE_HREF = 'tel:+918467078545';
+export const EMAIL = profile.email;
+export const PHONE = profile.phoneSchema;
+export const PHONE_DISPLAY = profile.phone;
+export const PHONE_HREF = profile.phoneHref;
 export const LOCATION = {
   street:  '',
-  city:    'Kanpur',
-  region:  'Uttar Pradesh',
-  postalCode: '208001',
-  country: 'IN',
-  latitude: 26.4499,
-  longitude: 80.3319,
+  city:    profile.city,
+  region:  profile.region,
+  postalCode: profile.postalCode,
+  country: profile.country,
+  latitude: profile.latitude,
+  longitude: profile.longitude,
 };
 
 // ── Open Graph & Assets ──────────────────────────────────────────

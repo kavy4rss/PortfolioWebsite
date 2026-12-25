@@ -5,6 +5,7 @@ export default defineConfig({
   plugins: [react()],
   assetsInclude: ['**/*.JPG', '**/*.JPEG', '**/*.PNG', '**/*.WEBP'],
   build: {
+    sourcemap: 'hidden',
     chunkSizeWarningLimit: 800,
     modulePreload: {
       resolveDependencies: (_filename, deps) =>

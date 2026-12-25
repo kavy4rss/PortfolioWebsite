@@ -27,7 +27,6 @@ export function personSchema() {
     jobTitle: JOB_TITLE,
     url: SITE_URL,
     image: OG_IMAGE,
-    email: EMAIL,
     telephone: PHONE,
     address: {
       '@type': 'PostalAddress',
@@ -84,7 +83,7 @@ export function organizationSchema() {
     },
     contactPoint: {
       '@type': 'ContactPoint',
-      email: EMAIL,
+      url: `${SITE_URL}/contact`,
       telephone: PHONE,
       contactType: 'customer support',
       areaServed: 'Worldwide',
@@ -114,10 +113,6 @@ export function websiteSchema() {
     },
     publisher: {
       '@id': `${SITE_URL}/#organization`,
-    },
-    potentialAction: {
-      '@type': 'ReadAction',
-      target: `${SITE_URL}/projects`,
     },
     inLanguage: 'en-IN',
   };
@@ -169,31 +164,22 @@ export function softwareApplicationSchema(project) {
 
   return {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    '@id': `${SITE_URL}/projects/${project.slug}#software`,
+    '@type': 'CreativeWork',
+    '@id': `${SITE_URL}/projects/${project.slug}#work`,
     name: project.title,
     headline: project.tagline,
     description: project.metaDescription || project.description || project.whatItIs,
-    applicationCategory: project.applicationCategory || 'BusinessApplication',
-    operatingSystem: project.operatingSystem || 'Web Browser, Windows, macOS, Linux',
+    genre: project.category || 'Software Engineering',
     url: projectUrl,
-    screenshot: screenshotUrl,
-    offers: {
-      '@type': 'Offer',
-      price: project.offers?.price || '0',
-      priceCurrency: project.offers?.priceCurrency || 'USD',
-      availability: project.offers?.availability || 'https://schema.org/OnlineOnly',
-    },
-    featureList: project.features || [],
+    image: screenshotUrl,
     author: {
       '@id': `${SITE_URL}/#person`,
     },
     publisher: {
       '@id': `${SITE_URL}/#organization`,
     },
-    programmingLanguage: project.tech || [],
     keywords: (project.tags || []).concat(project.tech || []).join(', '),
-    ...(project.githubUrl && project.githubUrl !== '#' ? { codeRepository: project.githubUrl } : {}),
+    ...(project.githubUrl && project.githubUrl !== '#' ? { sameAs: project.githubUrl } : {}),
   };
 }
 
@@ -272,7 +258,6 @@ export function professionalServiceSchema() {
     image: OG_IMAGE,
     logo: `${SITE_URL}/favicon.svg`,
     telephone: PHONE,
-    email: EMAIL,
     priceRange: '$$',
     address: {
       '@type': 'PostalAddress',
@@ -357,12 +342,6 @@ export function serviceSchema(service) {
       '@id': `${SITE_URL}/#localbusiness`,
     },
     areaServed: service.areaServed || ['Kanpur', 'Uttar Pradesh', 'India', 'Worldwide'],
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: 'INR',
-      availability: 'https://schema.org/InStock',
-      url: `${SITE_URL}/contact`,
-    },
   };
 }
 

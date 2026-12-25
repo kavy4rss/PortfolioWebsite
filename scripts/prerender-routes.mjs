@@ -111,7 +111,7 @@ const navHtml = `
 
 const footerHtml = `
       <footer>
-        <p>&copy; 2026 Kavya Agrawal — Kanpur, Uttar Pradesh 208001, India. Phone: <a href="tel:+918467078545">${PHONE_DISPLAY}</a> | Email: <a href="mailto:${EMAIL}">${EMAIL}</a></p>
+        <p>&copy; 2026 Kavya Agrawal — Kanpur, Uttar Pradesh 208001, India. Phone: <a href="tel:+918467078545">${PHONE_DISPLAY}</a> | <a href="/contact">Contact Form</a></p>
         <nav aria-label="Footer navigation">
           <a href="/services/website-development-kanpur">Website Development Kanpur</a> |
           <a href="/services/app-development-kanpur">App Development Kanpur</a> |
@@ -218,13 +218,22 @@ const routeConfigs = [
     ],
     mainHtml: `
         <section>
-          <h1>About Kavya Agrawal</h1>
+          <h1>Hey, I&apos;m Kavya Agrawal</h1>
           <p>I am Kavya Agrawal, a website, software, and B2B SaaS developer based in Kanpur, Uttar Pradesh, India. I turn complex business ideas into fast, maintainable digital products—ranging from local school and hospitality portals in Kanpur to SaaS prototypes and Flutter mobile applications.</p>
-          <h2>Engineering Philosophy</h2>
-          <p>My work focuses on three core pillars: fast page loads and clean Core Web Vitals, maintainable typed TypeScript codebases, and practical business outcomes such as clearer lead capture and reliable software workflows.</p>
+          <ul>
+            <li><strong>Performance:</strong> Lean bundles, responsive images, and clean Core Web Vitals practices.</li>
+            <li><strong>Clean maintainability:</strong> Typed TypeScript and modular architecture.</li>
+            <li><strong>Practical usability:</strong> Clear lead capture, accessible interfaces, and reliable workflows.</li>
+          </ul>
           <h2>Selected Experience &amp; Creative Work</h2>
-          <p>I delivered the official dual-language portal for Saraswati Gyan Mandir Inter College (SGMIC) in Kanpur, designed live client concept sites for local food, consulting, and event brands, and built demo SaaS and Flutter applications. Outside software engineering, I pursue photography, video editing, and graphic design.</p>
-          <p><a href="/services/website-development-kanpur">Website Development in Kanpur</a> | <a href="/services/app-development-kanpur">App Development in Kanpur</a> | <a href="/services/saas-development">SaaS Development</a> | <a href="/contact">Contact Kavya Agrawal</a></p>
+          <p>Across client engagements and personal work, I have delivered the official dual-language portal for Saraswati Gyan Mandir Inter College (SGMIC) in Kanpur, designed live client concept sites for local food, consulting, and event brands, built showcase demos such as FreelanceCRM and Craft Stock Manager, and developed Flutter and AI concepts using Google Gemini and FastAPI.</p>
+          <p>Whether you are a Kanpur business owner seeking a reliable website or mobile app developer nearby, or a startup founder looking for a remote technical partner, you receive full source-code ownership, transparent milestones, and direct collaboration. Outside software engineering, I enjoy street photography, video editing, gaming, and graphic design.</p>
+          <h2>Education</h2>
+          <ul>
+            <li><strong>SGM International School</strong> (2020 – Present): Class 5th to Present — Commerce stream with Computer Science (India).</li>
+            <li><strong>Woodbine Gardenia School</strong> (2013 – 2020): PG to Class 4th (India).</li>
+          </ul>
+          <p><a href="/services/website-development-kanpur">Website Development in Kanpur</a> | <a href="/services/app-development-kanpur">App Development in Kanpur</a> | <a href="/services/saas-development">SaaS Development</a> | <a href="/contact">Contact Kavya Agrawal</a> | <a href="/resume.pdf">Resume (PDF)</a></p>
         </section>`,
   },
   {
@@ -345,17 +354,25 @@ const routeConfigs = [
     mainHtml: `
         <section>
           <h1>Empowering Visionary Organizations</h1>
-          <p>Partnering with schools, businesses, and organizations to build fast, accessible web portals and user experiences.</p>
+          <p>Partnering with schools, businesses, and organizations to build fast, accessible web portals, modern digital experiences, and practical user workflows.</p>
           <article>
             <h2>Saraswati Gyan Mandir Inter College (SGMIC), Kanpur</h2>
-            <p>Designed and developed the official bilingual English &amp; Hindi website (<a href="https://sgmic.in/" rel="noopener noreferrer">sgmic.in</a>) and educational portal (<a href="https://sgmic.edu.in/" rel="noopener noreferrer">sgmic.edu.in</a>) for SGMIC in Azad Nagar, Kanpur (Classes PG to 12th).</p>
+            <p>SGMIC is an educational institution in Azad Nagar, Kanpur dedicated to Bharatiya values, moral excellence, and academic distinction since 1968 (Classes PG to 12th). I designed and developed their modern bilingual website (<a href="https://sgmic.in/" rel="noopener noreferrer">sgmic.in</a>) and educational portal (<a href="https://sgmic.edu.in/" rel="noopener noreferrer">sgmic.edu.in</a>).</p>
             <ul>
-              <li>Dual-language English &amp; Hindi switcher for students and parents</li>
-              <li>Structured 3-step admissions guide and document checklist</li>
-              <li>Digital showcase of Computer Labs, Science Labs, Library, and AV rooms</li>
-              <li>Leadership &amp; faculty information hub</li>
+              <li><strong>Dual-Language Architecture:</strong> Seamless English and Hindi language switcher for accessible communication across students and parents.</li>
+              <li><strong>Academic &amp; Admission Portal:</strong> Structured 3-step admission guide (Application, Assessment, Confirmation) for Classes PG to 12th with document checklists.</li>
+              <li><strong>Digital Facilities Showcase:</strong> Virtual overview of Computer Labs, Science Labs (Physics, Chemistry, Biology), Library, and AV Learning Rooms.</li>
+              <li><strong>Leadership &amp; Faculty Hub:</strong> Dedicated pages presenting school leadership, values, and contact details.</li>
             </ul>
+            <p><strong>Deliverables:</strong> School Website and Admissions Portal · <strong>Tech Stack:</strong> HTML, CSS, JavaScript, Web3Forms.</p>
           </article>
+          <h2>The Client Partnership Process</h2>
+          <ol>
+            <li><strong>01 Discovery &amp; Vision Alignment:</strong> In-depth review of organization goals, target audience, and core brand values.</li>
+            <li><strong>02 UI/UX Architecture:</strong> Crafting responsive layouts, accessible typography, and intuitive navigation flows.</li>
+            <li><strong>03 Performance Build:</strong> Developing modular, lightweight web portals optimized for mobile devices and search visibility.</li>
+            <li><strong>04 Launch &amp; Evolution:</strong> Domain setup, SSL security, search engine indexing, and ongoing technical support.</li>
+          </ol>
           <p>Ready to discuss your organization&apos;s website or app? Call <a href="tel:+918467078545">${PHONE_DISPLAY}</a> or visit <a href="/contact">Contact Kavya Agrawal</a>.</p>
         </section>`,
   },
@@ -380,21 +397,25 @@ const routeConfigs = [
     mainHtml: `
         <section>
           <h1>Let&apos;s Talk</h1>
-          <p>Need a fast business website, Flutter mobile app, or custom software built? Reach out directly by phone, email, or project brief.</p>
+          <p>Have a website, mobile app, or custom software project in mind? Reach out to Kavya Agrawal directly by phone, email, or the project inquiry form. I respond promptly and provide a clear project scope, timeline, and milestone plan.</p>
+          <h2>Direct Contact Details</h2>
           <ul>
             <li><strong>Name:</strong> Kavya Agrawal</li>
             <li><strong>Phone:</strong> <a href="tel:+918467078545">${PHONE_DISPLAY}</a></li>
-            <li><strong>Email:</strong> <a href="mailto:${EMAIL}">${EMAIL}</a></li>
+            <li><strong>Email:</strong> Available via the <a href="/contact">contact form</a> (protected from scrapers)</li>
             <li><strong>Location:</strong> Kanpur, Uttar Pradesh 208001, India</li>
             <li><strong>Hours:</strong> Mon–Sat · 9:00 AM – 8:00 PM IST</li>
+            <li><strong>Availability:</strong> Open to Kanpur local projects, freelance contracts, and full-time roles.</li>
           </ul>
           <h2>Kanpur &amp; Global Development Services</h2>
-          <p>Available for in-person meetings in Kanpur Nagar and remote collaboration worldwide with full source-code ownership.</p>
+          <p>Based in Kanpur, Uttar Pradesh, I meet local business owners in person across Kanpur Nagar and collaborate remotely with startup teams worldwide. Every engagement includes transparent milestones, clean source-code ownership, and post-launch technical support.</p>
           <ul>
-            <li><a href="/services/website-development-kanpur">Website Development in Kanpur</a></li>
-            <li><a href="/services/app-development-kanpur">Mobile App Development in Kanpur</a></li>
-            <li><a href="/services/saas-development">Custom Software &amp; B2B SaaS Development</a></li>
+            <li><a href="/services/website-development-kanpur">Website Development in Kanpur</a> — Custom React, Next.js, and SEO-first business websites for local companies, schools, and restaurants.</li>
+            <li><a href="/services/app-development-kanpur">Mobile App Development in Kanpur</a> — Cross-platform Flutter Android and iOS apps with offline-first storage and Razorpay or Stripe payments.</li>
+            <li><a href="/services/saas-development">Custom Software &amp; B2B SaaS Development</a> — Multi-tenant web applications, dashboards, FastAPI or Node.js backends, and PostgreSQL architecture.</li>
           </ul>
+          <h2>Project Inquiry Types</h2>
+          <p>Common requests include full-stack web apps, SaaS platforms, Flutter mobile apps, payment gateway integrations, AI integrations, and technical consultations. Your submitted details are kept private and never shared.</p>
         </section>`,
   },
   {
@@ -416,8 +437,19 @@ const routeConfigs = [
     mainHtml: `
         <section>
           <h1>Privacy Policy</h1>
-          <p>Last updated: December 2026. This Privacy Policy describes how contact form inquiries (name, email, project type, message) submitted on ${escHtml(SITE_URL)} are processed via Web3Forms solely to reply to your request. Operated by Kavya Agrawal in Kanpur, Uttar Pradesh, India.</p>
-          <p>For privacy requests, visit <a href="/contact">Contact Kavya Agrawal</a>.</p>
+          <p>Last updated: December 2026. Welcome to ${escHtml(SITE_URL)}, operated by Kavya Agrawal in Kanpur, Uttar Pradesh, India. This Privacy Policy explains how personal information is collected, used, and protected when you visit this portfolio website or submit an inquiry.</p>
+          <h2>Information Collected</h2>
+          <p>When you use the contact form, I collect only the details you choose to provide: your name (so I can address you personally), your email address (to reply to your inquiry), your selected project type, and your message content.</p>
+          <h2>How Information Is Used</h2>
+          <ul>
+            <li>To respond to your project inquiries and consultation requests.</li>
+            <li>I do not use your data for advertising, tracking, or lead resale.</li>
+            <li>I never sell or rent your personal information to third parties.</li>
+          </ul>
+          <h2>Third-Party Services</h2>
+          <p>Contact form submissions are processed via Web3Forms solely to deliver your message to my inbox. Font assets are loaded from Google Fonts and Fontshare CDNs, which may log standard request metadata such as your IP address.</p>
+          <h2>Data Retention, Security &amp; Your Rights</h2>
+          <p>All site traffic is served over HTTPS. Contact submissions are retained only as long as needed to respond to your inquiry. You may request access to or deletion of your submitted details at any time via the <a href="/contact">Contact page</a>.</p>
         </section>`,
   },
   {
@@ -439,8 +471,19 @@ const routeConfigs = [
     mainHtml: `
         <section>
           <h1>Terms of Service</h1>
-          <p>Last updated: December 2026. Terms governing use of ${escHtml(SITE_URL)}, portfolio demos, external links, and software consulting inquiries with Kavya Agrawal in Kanpur, India.</p>
-          <p>Questions about these terms? Visit <a href="/contact">Contact Kavya Agrawal</a>.</p>
+          <p>Last updated: December 2026. By accessing ${escHtml(SITE_URL)}, operated by Kavya Agrawal in Kanpur, Uttar Pradesh, India, you agree to these Terms of Service covering site usage, portfolio demonstrations, and consulting inquiries.</p>
+          <h2>Intellectual Property</h2>
+          <p>All text, code snippets, designs, graphics, and portfolio presentations on this site belong to Kavya Agrawal unless stated otherwise. Personal, non-commercial sharing of links is welcome; commercial reproduction requires prior written permission.</p>
+          <h2>Acceptable Use</h2>
+          <ul>
+            <li>Do not attempt unauthorized access to the site or its infrastructure.</li>
+            <li>Do not submit false, misleading, or spam messages through the contact form.</li>
+            <li>Do not disrupt or impair site availability beyond normal browsing and search indexing.</li>
+          </ul>
+          <h2>External Links &amp; Disclaimers</h2>
+          <p>This site links to external services and live project demos. I am not responsible for the availability, content, or privacy practices of external sites. This website is provided as-is without express or implied warranties.</p>
+          <h2>Governing Law &amp; Contact</h2>
+          <p>These Terms are governed by the laws of India. Questions regarding these Terms can be sent via the <a href="/contact">Contact page</a>.</p>
         </section>`,
   },
 ];
@@ -589,7 +632,7 @@ for (const project of projects) {
               project.githubUrl && project.githubUrl !== '#'
                 ? `<a href="${escHtml(project.githubUrl)}" rel="noopener noreferrer">GitHub Repository</a> | `
                 : ''
-            }<a href="/projects">Back to Projects</a></p>
+            }<a href="/projects">Back to Projects</a> | <a href="/contact">Discuss a Similar Build</a></p>
           </section>
         </article>`,
   });

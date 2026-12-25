@@ -1,25 +1,7 @@
-export const education = [
-  {
-    id: 1,
-    institution: 'SGM International School',
-    degree: 'Class 5th to Present',
-    period: '2020 – Present',
-    location: 'India',
-    highlights: [
-      'Chosen Commerce stream with Computer Science',
-    ],
-    color: '#F5C518',
-  },
-  {
-    id: 2,
-    institution: 'Woodbine Gardenia School',
-    degree: 'PG to Class 4th',
-    period: '2013 – 2020',
-    location: 'India',
-    highlights: [],
-    color: '#FFFFFF',
-  },
-];
+import { portfolio } from './portfolio';
+
+// Derived directly from src/data/portfolio.ts (single source of truth)
+export const education = portfolio.education;
 
 export const interests = [
   { label: 'Full Stack Dev', icon: '💻', tag: 'Coding', description: 'Building scalable end-to-end web apps', color: '#F5C518' },

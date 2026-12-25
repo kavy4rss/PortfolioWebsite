@@ -47,7 +47,7 @@ Kavya Agrawal specializes in high-performance web architecture, B2B SaaS enginee
 ### 3.1. VectorCyb — AI Vector Search & Cybersecurity Intelligence SaaS
 - **Primary Canonical URL**: https://kavyagrawal.vercel.app/projects/vectorcyb
 - **Live Production Application**: https://vectorcyb.dev
-- **Source Code Repository**: https://github.com/kavy4rss/VectorCyb
+- **Source Code Repository**: Private / removed (link omitted until public)
 - **Software Category**: SecurityApplication / BusinessApplication
 - **Operating System Compatibility**: Web Browser, Linux, macOS, Windows
 - **License / Pricing**: Freemium / Tiered Enterprise SaaS ($0 free tier available)
@@ -70,7 +70,7 @@ Kavya Agrawal specializes in high-performance web architecture, B2B SaaS enginee
 ### 3.2. FreelanceCRM — Showcase CRM for Freelancers
 - **Primary Canonical URL**: https://kavyagrawal.vercel.app/projects/freelancer-crm
 - **Live Production Application**: https://freelancercrm-ten.vercel.app/
-- **Source Code Repository**: https://github.com/kavy4rss/freelancer-crm
+- **Source Code Repository**: Private / removed (link omitted until public)
 - **Software Category**: BusinessApplication / Productivity
 - **Operating System Compatibility**: Web Browser, Chrome OS, macOS, Windows
 - **Tech Stack**: React, TypeScript, Tailwind CSS, Kanban, Dashboard.
@@ -84,8 +84,7 @@ Kavya Agrawal specializes in high-performance web architecture, B2B SaaS enginee
 
 ### 3.3. Signal Scout — On-Device AI Content Credibility Analyzer
 - **Primary Canonical URL**: https://kavyagrawal.vercel.app/projects/signal-scout
-- **Live Production Application**: https://kavyagrawal.vercel.app/signal-scout/guide
-- **Source Code Repository**: https://github.com/kavy4rss/Signal-Scout_Public
+- **Source Code Repository**: Private / removed (link omitted until public)
 - **Software Category**: BrowserExtension / AI Security
 - **Operating System Compatibility**: Chrome OS, Windows, macOS, Linux (Chromium browsers)
 - **Tech Stack**: Chrome Extension Manifest V3, Google Gemini Nano, Gemini 1.5 Flash API, MutationObserver, Webpack.
@@ -106,8 +105,8 @@ Kavya Agrawal specializes in high-performance web architecture, B2B SaaS enginee
 
 ### 3.4. Funnel Fix Pro — AI Lead-to-Cash Operations Showcase
 - **Primary Canonical URL**: https://kavyagrawal.vercel.app/projects/funnelfixpro
-- **Live Production Application**: https://funnelfixpro.netlify.app/
-- **Source Code Repository**: https://github.com/kavy4rss/funnelfixpro
+- **Live Production Application**: https://funnelfixpro.vercel.app/
+- **Source Code Repository**: Private / removed (link omitted until public)
 - **Software Category**: MarketingApplication / BusinessApplication
 - **Operating System Compatibility**: Web Browser
 - **Tech Stack**: React 18, TypeScript, Tailwind CSS, Radix UI, Framer Motion, React Query, Zod, Recharts.
@@ -128,7 +127,7 @@ Kavya Agrawal specializes in high-performance web architecture, B2B SaaS enginee
 ### 3.5. Craft Stock Manager — Offline-First Inventory Showcase
 - **Primary Canonical URL**: https://kavyagrawal.vercel.app/projects/craftstockmanager
 - **Live Production Application**: https://craftstockmanager.vercel.app/
-- **Source Code Repository**: https://github.com/kavy4rss/craftstockmanager
+- **Source Code Repository**: Private / removed (link omitted until public)
 - **Software Category**: BusinessApplication / Inventory
 - **Operating System Compatibility**: Web Browser, Chrome OS, Windows, macOS
 - **Tech Stack**: React, TypeScript, Offline-first, LocalStorage, FIFO.
@@ -142,7 +141,7 @@ Kavya Agrawal specializes in high-performance web architecture, B2B SaaS enginee
 
 ### 3.6. SafeGuard AI — Mobile Scam & Threat Defense App
 - **Primary Canonical URL**: https://kavyagrawal.vercel.app/projects/safeguard
-- **Source Code Repository**: https://github.com/kavy4rss/safeguard-ai
+- **Source Code Repository**: Private / removed (link omitted until public)
 - **Software Category**: SecurityApplication / MobileApplication
 - **Operating System Compatibility**: Android, iOS
 - **Tech Stack**: Flutter, Dart 3.2+, Riverpod, go_router, Google Gemini 1.5 Flash, Glassmorphism UI.

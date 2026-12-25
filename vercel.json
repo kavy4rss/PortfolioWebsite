@@ -58,6 +58,14 @@
       ]
     },
     {
+      "source": "/resume.pdf",
+      "headers": [
+        { "key": "Content-Type", "value": "application/pdf" },
+        { "key": "Content-Disposition", "value": "inline; filename=\"Kavya_Agrawal_Resume.pdf\"" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
       "source": "/favicon.svg",
       "headers": [
         { "key": "Content-Type", "value": "image/svg+xml" },

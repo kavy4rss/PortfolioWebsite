@@ -2,6 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ─── Metric-Adjusted Font Fallbacks (reduces font-swap CLS) ─── */
+@font-face {
+  font-family: 'Clash Display Fallback';
+  src: local('Arial Bold'), local('Helvetica Neue Bold'), local('Segoe UI Bold');
+  font-weight: 700;
+  font-display: swap;
+  size-adjust: 102%;
+  ascent-override: 92%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Segoe UI');
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 100%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
 /* ─── CSS Custom Properties ─────────────────────────────────── */
 :root {
   --bg-dark: #0B0C10;
@@ -12,8 +35,33 @@
   --text-primary: #F5F5F7;
   --text-muted: #A0A0AA;
   --gradient-brand: linear-gradient(135deg, #F5C518 0%, #FFFFFF 100%);
-  --font-display: 'Clash Display', 'Satoshi', system-ui, sans-serif;
-  --font-body: 'Inter', 'General Sans', system-ui, sans-serif;
+  --font-display: 'Clash Display', 'Clash Display Fallback', system-ui, sans-serif;
+  --font-body: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+}
+
+/* ─── Lightweight Compositor-Only Hero Animations (zero forced reflow) ─── */
+@keyframes hero-fade-up {
+  from {
+    opacity: 0.99;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scroll-bob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, 6px, 0); }
+}
+
+.hero-enter {
+  animation: hero-fade-up 0.35s ease-out both;
+}
+
+.scroll-bob {
+  animation: scroll-bob 1.6s ease-in-out infinite;
 }
 
 /* ─── Base Reset ─────────────────────────────────────────────── */

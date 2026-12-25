@@ -20,7 +20,7 @@ function ProjectCard({ project, index }) {
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.6, delay: index * 0.12 }}
+      transition={{ duration: 0.5, delay: index * 0.08 }}
     >
       <Card tilt glow className="p-6 h-full flex flex-col gap-5">
         {/* Color bar top */}
@@ -61,10 +61,11 @@ function ProjectCard({ project, index }) {
         <div className="flex items-center gap-3 pt-2 border-t" style={{ borderColor: 'rgba(255,255,255,0.05)' }}>
           <Link
             to={`/projects/${project.slug}`}
+            aria-label={`View details for ${project.title}`}
             className="flex items-center gap-1.5 text-xs font-semibold transition-colors hover:text-white"
             style={{ color: project.color }}
           >
-            View Details <ArrowRight size={12} />
+            View Details <ArrowRight size={12} aria-hidden="true" />
           </Link>
           <div className="flex gap-2 ml-auto">
             {project.githubUrl !== '#' && (
@@ -93,7 +94,7 @@ export default function FeaturedProjects() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
           className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12"
         >
           <div>
@@ -110,7 +111,7 @@ export default function FeaturedProjects() {
             className="flex items-center gap-2 text-sm font-semibold shrink-0 transition-colors hover:text-white"
             style={{ color: '#F5C518' }}
           >
-            View all projects <ArrowRight size={14} />
+            View all projects <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </motion.div>
 
