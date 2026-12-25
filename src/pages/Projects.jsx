@@ -98,7 +98,7 @@ export default function Projects() {
           )}
         </script>
         <script type="application/ld+json">
-          {JSON.stringify(projectItemListSchema(visibleProjects))}
+          {JSON.stringify(projectItemListSchema(visibleProjects, `${SITE_URL}/projects#project-list`))}
         </script>
       </Helmet>
 

@@ -193,7 +193,33 @@ function buildRouteDocument(baseHtml, routeConfig) {
   return html;
 }
 
-const baseHtml = fs.readFileSync(DIST_INDEX, 'utf-8');
+let baseHtml = fs.readFileSync(DIST_INDEX, 'utf-8');
+
+// Inline main stylesheet (~8.8 kB gzip) to eliminate render-blocking CSS request with zero FOUC/CLS
+const cssLinkMatch = baseHtml.match(/<link\s+rel="stylesheet"[^>]*href="(\/assets\/index-[^"]+\.css)"[^>]*>/i);
+if (cssLinkMatch) {
+  const cssFilePath = path.join(DIST_DIR, cssLinkMatch[1].replace(/^\/+/, ''));
+  if (fs.existsSync(cssFilePath)) {
+    const cssContent = fs.readFileSync(cssFilePath, 'utf-8');
+    baseHtml = baseHtml.replace(cssLinkMatch[0], `<style data-inlined="true">${cssContent}</style>`);
+  }
+}
+
+// Inject responsive LCP hero portrait preload into dist/index.html only (so sub-routes don't waste bandwidth)
+const assetsDir = path.join(DIST_DIR, 'assets');
+let homeHtml = baseHtml;
+if (fs.existsSync(assetsDir)) {
+  const assetFiles = fs.readdirSync(assetsDir);
+  const p256 = assetFiles.find((f) => /^IMG_9062-256-.*\.webp$/.test(f));
+  const p320 = assetFiles.find((f) => /^IMG_9062-320-.*\.webp$/.test(f));
+  const p512 = assetFiles.find((f) => /^IMG_9062-512-.*\.webp$/.test(f));
+  if (p256 && p320 && p512) {
+    const preloadTag = `    <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/${p256} 256w, /assets/${p320} 320w, /assets/${p512} 512w" imagesizes="(max-width: 639px) 256px, 320px" fetchpriority="high" />`;
+    homeHtml = homeHtml.replace('</head>', `${preloadTag}\n  </head>`);
+  }
+}
+fs.writeFileSync(DIST_INDEX, homeHtml, 'utf-8');
+
 const homeH1Match = baseHtml.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
 const homeH1Text = homeH1Match ? homeH1Match[1].replace(/<[^>]+>/g, '').trim() : '';
 
@@ -247,7 +273,7 @@ const routeConfigs = [
     changefreq: 'weekly',
     sources: ['src/pages/Projects.jsx', 'src/data/projects.js'],
     schemas: [
-      projectItemListSchema(showcaseProjects),
+      projectItemListSchema(showcaseProjects, `${SITE_URL}/projects#project-list`),
       breadcrumbSchema([
         { name: 'Home', url: `${SITE_URL}/` },
         { name: 'Projects', url: `${SITE_URL}/projects` },

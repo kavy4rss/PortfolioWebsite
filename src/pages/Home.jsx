@@ -19,6 +19,10 @@ import { projects } from '../data/projects';
 import { faqs } from '../data/faqs';
 
 export default function Home() {
+  const hasStaticGraph =
+    typeof document !== 'undefined' &&
+    Boolean(document.querySelector('script[data-static-graph="home"]'));
+
   return (
     <>
       <Helmet>
@@ -46,14 +50,28 @@ export default function Home() {
         <meta name="twitter:image" content={OG_IMAGES.home.url} />
         <meta name="twitter:image:alt" content={OG_IMAGES.home.alt} />
 
-        {/* JSON-LD Schemas */}
-        <script type="application/ld+json">{JSON.stringify(personSchema())}</script>
-        <script type="application/ld+json">{JSON.stringify(organizationSchema())}</script>
-        <script type="application/ld+json">{JSON.stringify(professionalServiceSchema())}</script>
-        <script type="application/ld+json">{JSON.stringify(websiteSchema())}</script>
-        <script type="application/ld+json">{JSON.stringify(profilePageSchema())}</script>
-        <script type="application/ld+json">{JSON.stringify(projectItemListSchema(projects))}</script>
-        <script type="application/ld+json">{JSON.stringify(faqSchema(faqs))}</script>
+        {/* JSON-LD Schemas (skip when index.html static @graph is already mounted to avoid duplicate @id entities) */}
+        {!hasStaticGraph && (
+          <script type="application/ld+json">{JSON.stringify(personSchema())}</script>
+        )}
+        {!hasStaticGraph && (
+          <script type="application/ld+json">{JSON.stringify(organizationSchema())}</script>
+        )}
+        {!hasStaticGraph && (
+          <script type="application/ld+json">{JSON.stringify(professionalServiceSchema())}</script>
+        )}
+        {!hasStaticGraph && (
+          <script type="application/ld+json">{JSON.stringify(websiteSchema())}</script>
+        )}
+        {!hasStaticGraph && (
+          <script type="application/ld+json">{JSON.stringify(profilePageSchema())}</script>
+        )}
+        {!hasStaticGraph && (
+          <script type="application/ld+json">{JSON.stringify(projectItemListSchema(projects))}</script>
+        )}
+        {!hasStaticGraph && (
+          <script type="application/ld+json">{JSON.stringify(faqSchema(faqs))}</script>
+        )}
       </Helmet>
 
       <main id="main-content">

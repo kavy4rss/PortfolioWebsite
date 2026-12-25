@@ -47,7 +47,7 @@
     <meta data-rh="true" name="twitter:image:alt" content="Kavya Agrawal — Website and Software Developer in Kanpur, Uttar Pradesh" />
 
     <!-- ── JSON-LD: Unified Master Knowledge Graph (Schema.org) ─── -->
-    <script type="application/ld+json">
+    <script type="application/ld+json" data-static-graph="home">
     {
       "@context": "https://schema.org",
       "@graph": [
@@ -57,7 +57,7 @@
           "name": "Kavya Agrawal",
           "alternateName": ["Kavya Agrawal Developer", "theycallmeaskavya"],
           "jobTitle": "Principal Full-Stack Software Engineer & B2B SaaS Architect",
-          "url": "https://kavyagrawal.vercel.app",
+          "url": "https://kavyagrawal.vercel.app/",
           "image": "https://kavyagrawal.vercel.app/og-image.jpg",
           "telephone": "+91-8467078545",
           "address": {
@@ -96,10 +96,19 @@
           "name": "Kavya Agrawal Software Engineering",
           "alternateName": ["Kavya Agrawal SaaS Architecture", "VectorCyb Labs"],
           "description": "Software engineering and B2B SaaS architecture practice founded by Kavya Agrawal, building production React, Next.js, Flutter, and AI systems.",
-          "url": "https://kavyagrawal.vercel.app",
-          "logo": "https://kavyagrawal.vercel.app/favicon.svg",
+          "url": "https://kavyagrawal.vercel.app/",
+          "logo": {
+            "@type": "ImageObject",
+            "@id": "https://kavyagrawal.vercel.app/#logo",
+            "url": "https://kavyagrawal.vercel.app/logo.png",
+            "contentUrl": "https://kavyagrawal.vercel.app/logo.png",
+            "width": 512,
+            "height": 512,
+            "caption": "Kavya Agrawal Software Engineering"
+          },
           "image": "https://kavyagrawal.vercel.app/og-image.jpg",
           "founder": { "@id": "https://kavyagrawal.vercel.app/#person" },
+          "telephone": "+91-8467078545",
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Kanpur",
@@ -118,6 +127,7 @@
           "sameAs": [
             "https://github.com/kavy4rss",
             "https://www.linkedin.com/in/kavy-agrawal-471739367/",
+            "https://www.instagram.com/theycallmeaskavya",
             "https://x.com/kavyagrawal"
           ]
         },
@@ -129,7 +139,7 @@
           "description": "Custom website development, cross-platform Flutter mobile app development, and B2B SaaS engineering in Kanpur, Uttar Pradesh, India.",
           "url": "https://kavyagrawal.vercel.app/",
           "image": "https://kavyagrawal.vercel.app/og/home.jpg",
-          "logo": "https://kavyagrawal.vercel.app/favicon.svg",
+          "logo": { "@id": "https://kavyagrawal.vercel.app/#logo" },
           "telephone": "+91-8467078545",
           "priceRange": "$$",
           "address": {
@@ -162,7 +172,7 @@
           "@type": "WebSite",
           "@id": "https://kavyagrawal.vercel.app/#website",
           "name": "Kavya Agrawal Portfolio & SaaS Architecture",
-          "url": "https://kavyagrawal.vercel.app",
+          "url": "https://kavyagrawal.vercel.app/",
           "description": "Official Portfolio of Kavya Agrawal — Principal Full Stack Developer, B2B SaaS Architect and React Specialist.",
           "author": { "@id": "https://kavyagrawal.vercel.app/#person" },
           "publisher": { "@id": "https://kavyagrawal.vercel.app/#organization" },
@@ -171,11 +181,11 @@
         {
           "@type": "ProfilePage",
           "@id": "https://kavyagrawal.vercel.app/#profilepage",
-          "url": "https://kavyagrawal.vercel.app",
+          "url": "https://kavyagrawal.vercel.app/",
           "name": "Kavya Agrawal — Developer Portfolio & SaaS Architecture",
           "description": "Official portfolio of Kavya Agrawal showcasing B2B SaaS platforms, full-stack web apps, Flutter mobile apps, and AI engineering work.",
           "dateCreated": "2024-01-15",
-          "dateModified": "2026-12-18",
+          "dateModified": "2026-12-25",
           "speakable": {
             "@type": "SpeakableSpecification",
             "cssSelector": ["h1", "#hero-summary", "#faq-heading"]
@@ -187,77 +197,37 @@
           "@type": "ItemList",
           "@id": "https://kavyagrawal.vercel.app/#project-list",
           "name": "Software Engineering & SaaS Projects Portfolio",
+          "description": "Curated collection of SaaS products, web platforms, and mobile applications engineered by Kavya Agrawal.",
           "itemListOrder": "https://schema.org/ItemListOrderAscending",
           "numberOfItems": 4,
           "itemListElement": [
             {
               "@type": "ListItem",
+              "@id": "https://kavyagrawal.vercel.app/projects/vectorcyb#listitem",
               "position": 1,
               "name": "VectorCyb",
-              "url": "https://kavyagrawal.vercel.app/projects/vectorcyb",
-              "item": {
-                "@type": "CreativeWork",
-                "@id": "https://kavyagrawal.vercel.app/projects/vectorcyb#work",
-                "name": "VectorCyb",
-                "headline": "AI Vector Search & Automated Cybersecurity Intelligence SaaS Platform",
-                "image": "https://kavyagrawal.vercel.app/og/projects.jpg",
-                "description": "VectorCyb is an AI vector search and cybersecurity intelligence SaaS concept built with Next.js 14, FastAPI, Qdrant, and PostgreSQL by Kavya Agrawal.",
-                "genre": "SaaS",
-                "author": { "@id": "https://kavyagrawal.vercel.app/#person" },
-                "publisher": { "@id": "https://kavyagrawal.vercel.app/#organization" }
-              }
+              "url": "https://kavyagrawal.vercel.app/projects/vectorcyb"
             },
             {
               "@type": "ListItem",
+              "@id": "https://kavyagrawal.vercel.app/projects/freelancer-crm#listitem",
               "position": 2,
               "name": "FreelanceCRM",
-              "url": "https://kavyagrawal.vercel.app/projects/freelancer-crm",
-              "item": {
-                "@type": "CreativeWork",
-                "@id": "https://kavyagrawal.vercel.app/projects/freelancer-crm#work",
-                "name": "FreelanceCRM",
-                "headline": "A clean CRM for freelancers to manage clients, projects, tasks, and invoices",
-                "url": "https://freelancercrm-ten.vercel.app/",
-                "image": "https://kavyagrawal.vercel.app/projects/freelancecrm.webp",
-                "description": "FreelanceCRM is an auth-gated React and TypeScript CRM showcase built for freelancers to manage clients, projects, tasks, and invoices in one place.",
-                "genre": "SaaS / Productivity",
-                "author": { "@id": "https://kavyagrawal.vercel.app/#person" },
-                "publisher": { "@id": "https://kavyagrawal.vercel.app/#organization" }
-              }
+              "url": "https://kavyagrawal.vercel.app/projects/freelancer-crm"
             },
             {
               "@type": "ListItem",
+              "@id": "https://kavyagrawal.vercel.app/projects/signal-scout#listitem",
               "position": 3,
               "name": "Signal Scout",
-              "url": "https://kavyagrawal.vercel.app/projects/signal-scout",
-              "item": {
-                "@type": "CreativeWork",
-                "@id": "https://kavyagrawal.vercel.app/projects/signal-scout#work",
-                "name": "Signal Scout",
-                "headline": "On-Device AI Social Media Content Credibility Analyzer (Manifest V3)",
-                "image": "https://kavyagrawal.vercel.app/og/projects.jpg",
-                "description": "Signal Scout is a Manifest V3 Chrome extension using on-device Google Gemini Nano to score social media post credibility privately inside feeds.",
-                "genre": "AI",
-                "author": { "@id": "https://kavyagrawal.vercel.app/#person" },
-                "publisher": { "@id": "https://kavyagrawal.vercel.app/#organization" }
-              }
+              "url": "https://kavyagrawal.vercel.app/projects/signal-scout"
             },
             {
               "@type": "ListItem",
+              "@id": "https://kavyagrawal.vercel.app/projects/funnelfixpro#listitem",
               "position": 4,
               "name": "Funnel Fix Pro",
-              "url": "https://kavyagrawal.vercel.app/projects/funnelfixpro",
-              "item": {
-                "@type": "CreativeWork",
-                "@id": "https://kavyagrawal.vercel.app/projects/funnelfixpro#work",
-                "name": "Funnel Fix Pro",
-                "headline": "AI-Driven Lead Qualification & Revenue Operations Showcase Platform",
-                "image": "https://kavyagrawal.vercel.app/concepts/funnelfixpro.webp",
-                "description": "Funnel Fix Pro is an interactive B2B lead qualification and revenue operations showcase web app built with React 18, TypeScript, Zod, and Recharts.",
-                "genre": "SaaS",
-                "author": { "@id": "https://kavyagrawal.vercel.app/#person" },
-                "publisher": { "@id": "https://kavyagrawal.vercel.app/#organization" }
-              }
+              "url": "https://kavyagrawal.vercel.app/projects/funnelfixpro"
             }
           ]
         },

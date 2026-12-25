@@ -565,8 +565,11 @@ function PhotographyTab() {
             <img
               src={photoUrl}
               alt={`Photograph ${i + 1}`}
+              width={320}
+              height={320}
               className="w-full h-full object-cover rounded-xl transition-transform duration-300 group-hover:scale-105"
               loading="lazy"
+              decoding="async"
             />
             <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center rounded-2xl pointer-events-none">
               <span className="text-xs font-mono font-semibold px-3 py-1.5 rounded-full" style={{ background: 'rgba(245,197,24,0.9)', color: '#000' }}>
@@ -610,6 +613,10 @@ function GamingTab() {
               <img
                 src={g.logo}
                 alt={g.name}
+                width={112}
+                height={112}
+                loading="lazy"
+                decoding="async"
                 className="max-w-full max-h-full object-contain filter drop-shadow-lg"
               />
             </div>
@@ -843,7 +850,7 @@ function GraphicDesignsTab() {
             <div className="absolute top-4 left-4 z-10 text-[10px] font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-black/70 text-[#F5C518] backdrop-blur-sm">
               Front Side
             </div>
-            <img src={gd2} alt="Visiting Card Front" className="w-full h-auto rounded-xl object-contain max-h-[280px] mx-auto" />
+            <img src={gd2} alt="Visiting Card Front" width={480} height={280} loading="lazy" decoding="async" className="w-full h-auto rounded-xl object-contain max-h-[280px] mx-auto" />
             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center rounded-2xl pointer-events-none">
               <span className="text-xs font-mono font-semibold px-3 py-1.5 rounded-full" style={{ background: 'rgba(245,197,24,0.9)', color: '#000' }}>
                 Zoom Front Side
@@ -860,7 +867,7 @@ function GraphicDesignsTab() {
             <div className="absolute top-4 left-4 z-10 text-[10px] font-mono font-bold uppercase px-2.5 py-1 rounded-md bg-black/70 text-[#F5C518] backdrop-blur-sm">
               Back Side
             </div>
-            <img src={gd1} alt="Visiting Card Back" className="w-full h-auto rounded-xl object-contain max-h-[280px] mx-auto" />
+            <img src={gd1} alt="Visiting Card Back" width={480} height={280} loading="lazy" decoding="async" className="w-full h-auto rounded-xl object-contain max-h-[280px] mx-auto" />
             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center rounded-2xl pointer-events-none">
               <span className="text-xs font-mono font-semibold px-3 py-1.5 rounded-full" style={{ background: 'rgba(245,197,24,0.9)', color: '#000' }}>
                 Zoom Back Side
@@ -888,7 +895,7 @@ function GraphicDesignsTab() {
             className="glass-card p-3 rounded-2xl overflow-hidden cursor-pointer group relative"
           >
             <div className="aspect-square rounded-xl overflow-hidden bg-black/30 flex items-center justify-center">
-              <img src={item.img} alt={item.title} className="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-105" />
+              <img src={item.img} alt={item.title} width={320} height={320} loading="lazy" decoding="async" className="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-105" />
             </div>
             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center rounded-2xl pointer-events-none">
               <span className="text-xs font-mono font-semibold px-3 py-1.5 rounded-full" style={{ background: 'rgba(245,197,24,0.9)', color: '#000' }}>

@@ -14,6 +14,32 @@ import {
 } from '../seo.config';
 
 /**
+ * Shared brand logo ImageObject used by Organization and ProfessionalService.
+ */
+function logoImageObject() {
+  return {
+    '@type': 'ImageObject',
+    '@id': `${SITE_URL}/#logo`,
+    url: `${SITE_URL}/logo.png`,
+    contentUrl: `${SITE_URL}/logo.png`,
+    width: 512,
+    height: 512,
+    caption: `${PERSON_NAME} Software Engineering`,
+  };
+}
+
+/**
+ * Normalize country values to a 2-letter ISO string for PostalAddress.addressCountry.
+ */
+function normalizeCountryCode(country) {
+  if (typeof country === 'string' && country.trim()) return country.trim();
+  if (country && typeof country === 'object' && typeof country.name === 'string') {
+    return country.name.trim();
+  }
+  return 'IN';
+}
+
+/**
  * Person Schema: Comprehensive entity definition with verified credentials,
  * geolocation, sameAs profiles, and technical knowledge graph links.
  */
@@ -25,7 +51,7 @@ export function personSchema() {
     name: PERSON_NAME,
     alternateName: ['Kavya Agrawal Developer', 'Kavya Agrawal'],
     jobTitle: JOB_TITLE,
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     image: OG_IMAGE,
     telephone: PHONE,
     address: {
@@ -34,7 +60,7 @@ export function personSchema() {
       addressLocality: LOCATION.city,
       addressRegion: LOCATION.region,
       postalCode: LOCATION.postalCode,
-      addressCountry: LOCATION.country,
+      addressCountry: normalizeCountryCode(LOCATION.country),
     },
     geo: {
       '@type': 'GeoCoordinates',
@@ -67,19 +93,20 @@ export function organizationSchema() {
     alternateName: ['Kavya Agrawal SaaS Architecture', 'VectorCyb Labs'],
     description:
       'Software engineering and B2B SaaS architecture practice founded by Kavya Agrawal, building production React, Next.js, Flutter, and AI systems.',
-    url: SITE_URL,
-    logo: `${SITE_URL}/favicon.svg`,
+    url: `${SITE_URL}/`,
+    logo: logoImageObject(),
     image: OG_IMAGE,
     founder: {
       '@id': `${SITE_URL}/#person`,
     },
+    telephone: PHONE,
     address: {
       '@type': 'PostalAddress',
       ...(LOCATION.street ? { streetAddress: LOCATION.street } : {}),
       addressLocality: LOCATION.city,
       addressRegion: LOCATION.region,
       postalCode: LOCATION.postalCode,
-      addressCountry: LOCATION.country,
+      addressCountry: normalizeCountryCode(LOCATION.country),
     },
     contactPoint: {
       '@type': 'ContactPoint',
@@ -92,6 +119,7 @@ export function organizationSchema() {
     sameAs: [
       SOCIAL_PROFILES.github,
       SOCIAL_PROFILES.linkedin,
+      SOCIAL_PROFILES.instagram,
       SOCIAL_PROFILES.twitter,
     ],
   };
@@ -106,7 +134,7 @@ export function websiteSchema() {
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,
     name: SITE_NAME,
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     description: `Official Portfolio of ${PERSON_NAME} — Principal Full Stack Developer, B2B SaaS Architect and React Specialist.`,
     author: {
       '@id': `${SITE_URL}/#person`,
@@ -127,12 +155,12 @@ export function profilePageSchema() {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
     '@id': `${SITE_URL}/#profilepage`,
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     name: `${PERSON_NAME} — Developer Portfolio & SaaS Architecture`,
     description:
       'Official portfolio of Kavya Agrawal showcasing B2B SaaS platforms, full-stack web apps, Flutter mobile apps, and AI engineering work.',
     dateCreated: '2024-01-15',
-    dateModified: '2026-12-18',
+    dateModified: '2026-12-25',
     speakable: {
       '@type': 'SpeakableSpecification',
       cssSelector: ['h1', '#hero-summary', '#faq-heading'],
@@ -184,24 +212,31 @@ export function softwareApplicationSchema(project) {
 }
 
 /**
- * ItemList Schema: Ordered catalog of software engineering & SaaS projects
- * for rich snippets, LLM cataloging, and Perplexity/SearchGPT entity resolution.
+ * ItemList Schema: Ordered summary-page catalog of software engineering & SaaS
+ * projects with strictly unique position, @id, name, and canonical detail URL.
  */
-export function projectItemListSchema(projectsList) {
+export function projectItemListSchema(projectsList, listId = `${SITE_URL}/#project-list`) {
+  const seenSlugs = new Set();
+  const uniqueProjects = projectsList.filter((project) => {
+    if (!project?.slug || seenSlugs.has(project.slug)) return false;
+    seenSlugs.add(project.slug);
+    return true;
+  });
+
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    '@id': `${SITE_URL}/#project-list`,
+    '@id': listId,
     name: 'Software Engineering & SaaS Projects Portfolio',
     description: `Curated collection of SaaS products, web platforms, and mobile applications engineered by ${PERSON_NAME}.`,
     itemListOrder: 'https://schema.org/ItemListOrderAscending',
-    numberOfItems: projectsList.length,
-    itemListElement: projectsList.map((project, index) => ({
+    numberOfItems: uniqueProjects.length,
+    itemListElement: uniqueProjects.map((project, index) => ({
       '@type': 'ListItem',
+      '@id': `${SITE_URL}/projects/${project.slug}#listitem`,
       position: index + 1,
       name: project.title,
       url: `${SITE_URL}/projects/${project.slug}`,
-      item: softwareApplicationSchema(project),
     })),
   };
 }
@@ -254,9 +289,9 @@ export function professionalServiceSchema() {
     alternateName: [PERSON_NAME, 'Kavya Agrawal Kanpur'],
     description:
       'Custom website development, cross-platform Flutter mobile app development, and B2B SaaS engineering in Kanpur, Uttar Pradesh, India.',
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     image: OG_IMAGE,
-    logo: `${SITE_URL}/favicon.svg`,
+    logo: logoImageObject(),
     telephone: PHONE,
     priceRange: '$$',
     address: {
@@ -265,7 +300,7 @@ export function professionalServiceSchema() {
       addressLocality: LOCATION.city,
       addressRegion: LOCATION.region,
       postalCode: LOCATION.postalCode,
-      addressCountry: LOCATION.country,
+      addressCountry: normalizeCountryCode(LOCATION.country),
     },
     geo: {
       '@type': 'GeoCoordinates',
@@ -367,23 +402,14 @@ export function clientConceptsCollectionSchema(conceptsList = []) {
       '@type': 'ItemList',
       '@id': `${SITE_URL}/client-concepts#itemlist`,
       name: 'Client Concept Websites & Applications',
+      itemListOrder: 'https://schema.org/ItemListOrderAscending',
       numberOfItems: conceptsList.length,
       itemListElement: conceptsList.map((concept, index) => ({
         '@type': 'ListItem',
+        '@id': `${SITE_URL}/client-concepts#${concept.slug}`,
         position: index + 1,
         name: concept.title,
         url: concept.liveUrl,
-        item: {
-          '@type': 'CreativeWork',
-          name: concept.title,
-          description: concept.summary,
-          url: concept.liveUrl,
-          image: `${SITE_URL}${concept.thumbnail}`,
-          keywords: [concept.category, ...(concept.tags || [])].join(', '),
-          creator: {
-            '@id': `${SITE_URL}/#person`,
-          },
-        },
       })),
     },
   };
