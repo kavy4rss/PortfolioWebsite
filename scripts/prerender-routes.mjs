@@ -38,11 +38,17 @@ const ROUTE_LASTMOD = {
   '/services/website-development-kanpur': '2026-12-23',
   '/services/app-development-kanpur': '2026-12-23',
   '/services/saas-development': '2026-12-23',
-  '/services/business-website-kanpur': '2026-12-27',
   '/services/ecommerce-website-kanpur': '2026-12-27',
-  '/services/school-coaching-website-kanpur': '2026-12-27',
-  '/services/nextjs-saas-developer-india': '2026-12-27',
+  '/services/android-ios-app-kanpur': '2026-12-27',
+  '/services/app-developer-uttar-pradesh': '2026-12-27',
+  '/services/school-coaching-app-kanpur': '2026-12-27',
+  '/services/custom-software-kanpur': '2026-12-27',
+  '/services/b2b-saas-development-uttar-pradesh': '2026-12-27',
+  '/services/crm-erp-development-kanpur': '2026-12-27',
   '/web-developer-kanpur': '2026-12-27',
+  '/app-developer-kanpur': '2026-12-27',
+  '/saas-software-kanpur': '2026-12-27',
+  '/graphic-designer-kanpur': '2026-12-27',
   '/work/sgmic-kanpur': '2026-12-27',
   '/work/rk-tourist-bus': '2026-12-27',
   '/work/vectorcyb': '2026-12-27',
@@ -51,6 +57,11 @@ const ROUTE_LASTMOD = {
   '/blog/website-development-cost-kanpur': '2026-12-27',
   '/blog/nextjs-vs-wordpress-kanpur': '2026-12-27',
   '/blog/kanpur-google-maps-ranking-guide': '2026-12-27',
+  '/blog/mobile-app-development-cost-kanpur-up': '2026-12-27',
+  '/blog/react-native-vs-flutter-vs-native-kanpur': '2026-12-27',
+  '/blog/custom-software-saas-cost-kanpur-up': '2026-12-27',
+  '/blog/custom-software-vs-off-the-shelf-kanpur': '2026-12-27',
+  '/blog/graphic-design-ai-design-cost-kanpur-up': '2026-12-27',
   '/projects/vectorcyb': '2026-12-23',
   '/projects/freelancer-crm': '2026-12-19',
   '/projects/signal-scout': '2026-12-23',
@@ -85,6 +96,43 @@ const { clientConcepts } = await loadModule('src/data/clientConcepts.ts');
 const { workCaseStudies } = await loadModule('src/data/work.ts');
 const { blogPosts } = await loadModule('src/data/blog.ts');
 const { KANPUR_FAQS, KANPUR_LOCALITIES, KANPUR_PRICING_TIERS, KANPUR_CUSTOM_CALLOUT, MAINTENANCE_PLANS, PRICING_TRANSPARENCY } = await loadModule('src/data/kanpurHub.ts');
+const {
+  APP_PRICING_TIERS,
+  APP_CUSTOM_CALLOUT,
+  APP_COMPARISON_ROWS,
+  APP_CATEGORIES,
+  APP_BUILD_PROCESS,
+  APP_RECURRING_COSTS,
+  APP_TERMS,
+  APP_KANPUR_LOCALITIES,
+  UP_SERVICE_AREAS,
+  APP_FAQS,
+} = await loadModule('src/data/appDevHub.ts');
+const {
+  SAAS_PRICING_TIERS,
+  SAAS_CUSTOM_CALLOUT,
+  SAAS_COMPARISON_ROWS,
+  SAAS_CATEGORIES,
+  SAAS_SECURITY_POINTS,
+  SAAS_BUILD_PROCESS,
+  SAAS_RECURRING_COSTS,
+  SAAS_TERMS,
+  KANPUR_INDUSTRIAL_ZONES,
+  UP_SOFTWARE_CITIES,
+  SAAS_FAQS,
+} = await loadModule('src/data/saasHub.ts');
+const {
+  DESIGN_PRICING_TIERS,
+  DESIGN_CUSTOM_CALLOUT,
+  DESIGN_COMPARISON_ROWS,
+  DESIGN_CATEGORIES,
+  DESIGN_PROCESS,
+  DESIGN_TERMS,
+  DESIGN_RECURRING_PLANS,
+  DESIGN_KANPUR_LOCALITIES,
+  UP_DESIGN_CITIES,
+  DESIGN_FAQS,
+} = await loadModule('src/data/designHub.ts');
 
 const showcaseProjects = projects.filter((p) => p.kind === 'showcase');
 const conceptProjects = projects.filter((p) => p.kind !== 'showcase');
@@ -132,10 +180,10 @@ const footerHtml = `
         <p>&copy; 2026 Kavya Agrawal — Kalyanpur, Kanpur, Uttar Pradesh 208026, India. Phone: <a href="tel:+918467078545">${PHONE_DISPLAY}</a> | <a href="/contact">Contact Form</a></p>
         <nav aria-label="Footer navigation">
           <a href="/web-developer-kanpur">Website Developer in Kanpur</a> |
-          <a href="/services/business-website-kanpur">Business Websites</a> |
-          <a href="/services/ecommerce-website-kanpur">E-Commerce</a> |
-          <a href="/services/school-coaching-website-kanpur">School &amp; Coaching Portals</a> |
-          <a href="/services/nextjs-saas-developer-india">Next.js &amp; SaaS India</a> |
+          <a href="/app-developer-kanpur">Application Developer in Kanpur</a> |
+          <a href="/saas-software-kanpur">Custom Software &amp; B2B SaaS</a> |
+          <a href="/graphic-designer-kanpur">AI &amp; Graphic Design (Kanpur &amp; UP)</a> |
+          <a href="/services/ecommerce-website-kanpur">E-Commerce Website Kanpur</a> |
           <a href="/blog">Buyer Guides</a> |
           <a href="/projects">Projects</a> |
           <a href="/client-concepts">Client Concepts</a> |
@@ -555,7 +603,7 @@ for (const svc of services) {
     sources: ['src/pages/ServiceDetail.tsx', 'src/data/services.ts'],
     schemas: [
       serviceSchema(svc),
-      professionalServiceSchema(),
+      professionalServiceSchema(/(app-|saas|software|crm-erp)/.test(svc.slug) ? '₹₹–₹₹₹' : '₹₹'),
       faqSchema(svc.faqs, `${SITE_URL}/services/${svc.slug}#faq`),
       breadcrumbSchema([
         { name: 'Home', url: `${SITE_URL}/` },
@@ -647,10 +695,10 @@ routeConfigs.push({
         <section>
           <h2>Web Development Services in Kanpur</h2>
           <ul>
-            <li><a href="/services/business-website-kanpur">Business Websites</a> — Shops, clinics, CAs, travel &amp; service businesses.</li>
+            <li><strong>Local Business Websites:</strong> Shops, clinics, CAs, real-estate advisors &amp; template-free WhatsApp lead flows.</li>
             <li><a href="/services/ecommerce-website-kanpur">E-Commerce (UPI / Razorpay)</a> — Leather, textile, retail stores &amp; WhatsApp ordering.</li>
-            <li><a href="/services/school-coaching-website-kanpur">School &amp; Coaching Portals</a> — Schools &amp; Kakadeo coaching hubs, backed by SGMIC.</li>
-            <li><a href="/services/nextjs-saas-developer-india">Next.js &amp; SaaS Web Apps</a> — Remote startup MVPs, dashboards &amp; full-stack apps.</li>
+            <li><a href="/work/sgmic-kanpur">Schools &amp; Kakadeo Coaching Portals</a> — English/Hindi bilingual portals &amp; admissions, backed by sgmic.in.</li>
+            <li><a href="/saas-software-kanpur">Custom Software &amp; B2B SaaS</a> — Remote React/Next.js startup MVPs, ERPs &amp; dashboards.</li>
           </ul>
         </section>
         <section>
@@ -702,6 +750,261 @@ routeConfigs.push({
         </section>`,
 });
 
+// Primary Local & Statewide App Hub: /app-developer-kanpur
+routeConfigs.push({
+  routePath: '/app-developer-kanpur',
+  title: 'Application Developer in Kanpur & Uttar Pradesh | Kavya Agrawal',
+  description:
+    'Hire Kavya Agrawal, a freelance mobile app developer in Kalyanpur, Kanpur & UP. Android & iOS apps (React Native/Expo), APIs, admin panels & store launch.',
+  ogImage: OG_IMAGES['app-development-kanpur'].url,
+  ogImageAlt: OG_IMAGES['app-development-kanpur'].alt,
+  priority: '0.98',
+  changefreq: 'weekly',
+  sources: ['src/pages/AppDeveloperKanpur.tsx', 'src/data/appDevHub.ts'],
+  schemas: [
+    professionalServiceSchema('₹₹–₹₹₹'),
+    faqSchema(APP_FAQS, `${SITE_URL}/app-developer-kanpur#faq`),
+    breadcrumbSchema([
+      { name: 'Home', url: `${SITE_URL}/` },
+      { name: 'Application Developer in Kanpur & UP', url: `${SITE_URL}/app-developer-kanpur` },
+    ]),
+  ],
+  mainHtml: `
+        <section>
+          <h1>Application Developer in Kanpur &amp; Uttar Pradesh</h1>
+          <p>Kavya Agrawal is a freelance mobile app developer in Kalyanpur, Kanpur (208026) building Android and iOS apps (React Native / Expo &amp; Flutter), backend APIs, Razorpay/UPI checkout, and web admin panels for businesses across Kanpur and Uttar Pradesh.</p>
+          <p><strong>Phone / WhatsApp:</strong> <a href="tel:+918467078545">${PHONE_DISPLAY}</a> · <strong>Location:</strong> Kalyanpur, Kanpur, Uttar Pradesh 208026, India</p>
+        </section>
+        <section>
+          <h2>Why Modern Cross-Platform Apps Beat Agency Retainers</h2>
+          <table>
+            <thead><tr><th>Factor</th><th>Kavya Agrawal (Direct)</th><th>Legacy Local Shop</th><th>Noida / NCR Agency</th></tr></thead>
+            <tbody>
+              ${APP_COMPARISON_ROWS.map(
+                (r) =>
+                  `<tr><td>${escHtml(r.factor)}</td><td>${escHtml(r.freelance)}</td><td>${escHtml(r.localShop)}</td><td>${escHtml(r.ncrAgency)}</td></tr>`
+              ).join('\n              ')}
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h2>Types of Mobile Applications Built</h2>
+          <ul>
+            ${APP_CATEGORIES.map((c) => `<li><strong>${escHtml(c.title)}:</strong> ${escHtml(c.desc)}</li>`).join('\n            ')}
+          </ul>
+          <p><a href="/services/android-ios-app-kanpur">Android &amp; iOS Apps Kanpur</a> | <a href="/services/app-developer-uttar-pradesh">UP Statewide App Development</a> | <a href="/services/school-coaching-app-kanpur">School &amp; Coaching Apps</a></p>
+        </section>
+        <section>
+          <h2>4-Milestone App Build Process</h2>
+          <ol>
+            ${APP_BUILD_PROCESS.map((b) => `<li><strong>${escHtml(b.step)} ${escHtml(b.title)}:</strong> ${escHtml(b.detail)}</li>`).join('\n            ')}
+          </ol>
+        </section>
+        <section>
+          <h2>Mobile App Development Pricing (INR)</h2>
+          <table>
+            <thead><tr><th>Tier</th><th>Price</th><th>Delivery</th><th>Ideal For</th></tr></thead>
+            <tbody>
+              ${APP_PRICING_TIERS.map(
+                (t) =>
+                  `<tr><td>${escHtml(t.name)}</td><td>${escHtml(t.price)}</td><td>${escHtml(t.timeline)}</td><td>${escHtml(t.idealFor)}</td></tr>`
+              ).join('\n              ')}
+              <tr><td>${escHtml(APP_CUSTOM_CALLOUT.name)}</td><td>${escHtml(APP_CUSTOM_CALLOUT.price)} (${escHtml(APP_CUSTOM_CALLOUT.priceNote)})</td><td>${escHtml(APP_CUSTOM_CALLOUT.timeline)}</td><td>${escHtml(APP_CUSTOM_CALLOUT.idealFor)}</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Separate Store &amp; Cloud Costs:</strong> ${escHtml(APP_RECURRING_COSTS.map((r) => `${r.label}: ${r.cost}`).join(' · '))}.</p>
+          <p>${escHtml(APP_TERMS.revisions)} ${escHtml(APP_TERMS.milestones)}</p>
+        </section>
+        <section>
+          <h2>Serving Kanpur &amp; Major Cities Across Uttar Pradesh</h2>
+          <p><strong>Kanpur Localities:</strong> ${escHtml(APP_KANPUR_LOCALITIES.join(', '))}</p>
+          <p><strong>Uttar Pradesh Cities:</strong> ${escHtml(UP_SERVICE_AREAS.join(', '))}</p>
+        </section>
+        <section>
+          <h2>Mobile App Buyer Guides &amp; Web Hub</h2>
+          <p><a href="/blog/mobile-app-development-cost-kanpur-up">Mobile App Development Cost in Kanpur &amp; UP</a> | <a href="/blog/react-native-vs-flutter-vs-native-kanpur">React Native vs Flutter vs Native</a> | <a href="/web-developer-kanpur">Website Developer in Kanpur</a></p>
+        </section>
+        <section>
+          <h2>Frequently Asked Questions</h2>
+          ${APP_FAQS.map(
+            (f) => `<article><h3>${escHtml(f.question)}</h3><p>${escHtml(f.answer)}</p></article>`
+          ).join('\n          ')}
+        </section>`,
+});
+
+// Primary Local & Statewide Custom Software / B2B SaaS Hub: /saas-software-kanpur
+routeConfigs.push({
+  routePath: '/saas-software-kanpur',
+  title: 'Custom Software & B2B SaaS Development Kanpur & UP',
+  description:
+    'Custom business software, ERP, CRM & multi-tenant B2B SaaS development in Kalyanpur, Kanpur & Uttar Pradesh. React, Node/Python & PostgreSQL—100% IP owned.',
+  ogImage: OG_IMAGES['saas-development'].url,
+  ogImageAlt: OG_IMAGES['saas-development'].alt,
+  priority: '0.98',
+  changefreq: 'weekly',
+  sources: ['src/pages/SaasSoftwareKanpur.tsx', 'src/data/saasHub.ts'],
+  schemas: [
+    professionalServiceSchema('₹₹–₹₹₹'),
+    faqSchema(SAAS_FAQS, `${SITE_URL}/saas-software-kanpur#faq`),
+    breadcrumbSchema([
+      { name: 'Home', url: `${SITE_URL}/` },
+      { name: 'Custom Software & B2B SaaS (Kanpur & UP)', url: `${SITE_URL}/saas-software-kanpur` },
+    ]),
+  ],
+  mainHtml: `
+        <section>
+          <h1>Custom Software &amp; B2B SaaS Development in Kanpur &amp; Uttar Pradesh</h1>
+          <p>Kavya Agrawal builds custom internal tools, manufacturing ERPs, CRMs, and multi-tenant B2B SaaS platforms in Kalyanpur, Kanpur (208026) using React, Node.js/Python, and PostgreSQL—with 100% private GitHub IP ownership and zero per-user licensing fees.</p>
+          <p><strong>Phone / WhatsApp:</strong> <a href="tel:+918467078545">${PHONE_DISPLAY}</a> · <strong>Location:</strong> Kalyanpur, Kanpur, Uttar Pradesh 208026, India</p>
+        </section>
+        <section>
+          <h2>Why Direct Engineering Beats Legacy Shops &amp; Heavy Agency Retainers</h2>
+          <table>
+            <thead><tr><th>Factor</th><th>Kavya Agrawal (Direct)</th><th>Legacy Local Shop</th><th>Large NCR Agency</th></tr></thead>
+            <tbody>
+              ${SAAS_COMPARISON_ROWS.map(
+                (r) =>
+                  `<tr><td>${escHtml(r.factor)}</td><td>${escHtml(r.freelance)}</td><td>${escHtml(r.localShop)}</td><td>${escHtml(r.ncrAgency)}</td></tr>`
+              ).join('\n              ')}
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h2>Custom Software &amp; SaaS Systems I Build</h2>
+          <ul>
+            ${SAAS_CATEGORIES.map((c) => `<li><strong>${escHtml(c.title)}:</strong> ${escHtml(c.desc)}</li>`).join('\n            ')}
+          </ul>
+          <p><a href="/services/custom-software-kanpur">Custom Business Software (Kanpur)</a> | <a href="/services/b2b-saas-development-uttar-pradesh">B2B SaaS MVPs (Uttar Pradesh)</a> | <a href="/services/crm-erp-development-kanpur">CRM &amp; ERP Development (Kanpur)</a></p>
+        </section>
+        <section>
+          <h2>Architecture Proof &amp; Case Studies</h2>
+          <p><a href="/work/vectorcyb">VectorCyb B2B SaaS Case Study</a> (Prototype) | <a href="/work/sgmic-kanpur">SGMIC Azad Nagar Kanpur</a> (Delivered Client Build)</p>
+        </section>
+        <section>
+          <h2>Security, IP Ownership &amp; DPDP Act 2023 Readiness</h2>
+          <ul>
+            ${SAAS_SECURITY_POINTS.map((s) => `<li><strong>${escHtml(s.title)}:</strong> ${escHtml(s.desc)}</li>`).join('\n            ')}
+          </ul>
+        </section>
+        <section>
+          <h2>4-Milestone Delivery Process</h2>
+          <ol>
+            ${SAAS_BUILD_PROCESS.map((b) => `<li><strong>${escHtml(b.step)} ${escHtml(b.title)}:</strong> ${escHtml(b.detail)}</li>`).join('\n            ')}
+          </ol>
+        </section>
+        <section>
+          <h2>Custom Software &amp; B2B SaaS Pricing (INR)</h2>
+          <table>
+            <thead><tr><th>Tier</th><th>Price</th><th>Delivery</th><th>Ideal For</th></tr></thead>
+            <tbody>
+              ${SAAS_PRICING_TIERS.map(
+                (t) =>
+                  `<tr><td>${escHtml(t.name)}</td><td>${escHtml(t.price)}</td><td>${escHtml(t.timeline)}</td><td>${escHtml(t.idealFor)}</td></tr>`
+              ).join('\n              ')}
+              <tr><td>${escHtml(SAAS_CUSTOM_CALLOUT.name)}</td><td>${escHtml(SAAS_CUSTOM_CALLOUT.price)} (${escHtml(SAAS_CUSTOM_CALLOUT.priceNote)})</td><td>${escHtml(SAAS_CUSTOM_CALLOUT.timeline)}</td><td>${escHtml(SAAS_CUSTOM_CALLOUT.idealFor)}</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Separate Cloud &amp; AMC Costs:</strong> ${escHtml(SAAS_RECURRING_COSTS.map((r) => `${r.label}: ${r.cost}`).join(' · '))}.</p>
+          <p>${escHtml(SAAS_TERMS.ownership)} ${escHtml(SAAS_TERMS.milestones)}</p>
+        </section>
+        <section>
+          <h2>Kanpur Industrial Zones &amp; Uttar Pradesh Cities Served</h2>
+          <p><strong>Kanpur Industrial Estates &amp; Hubs:</strong> ${escHtml(KANPUR_INDUSTRIAL_ZONES.join(', '))}</p>
+          <p><strong>Uttar Pradesh Cities:</strong> ${escHtml(UP_SOFTWARE_CITIES.join(', '))}</p>
+        </section>
+        <section>
+          <h2>Software &amp; SaaS Buyer Guides &amp; Sister Hubs</h2>
+          <p><a href="/blog/custom-software-saas-cost-kanpur-up">Custom Software &amp; B2B SaaS Cost Guide</a> | <a href="/blog/custom-software-vs-off-the-shelf-kanpur">Build vs Buy Guide</a> | <a href="/web-developer-kanpur">Web Development Hub</a> | <a href="/app-developer-kanpur">App Development Hub</a></p>
+        </section>
+        <section>
+          <h2>Frequently Asked Questions</h2>
+          ${SAAS_FAQS.map(
+            (f) => `<article><h3>${escHtml(f.question)}</h3><p>${escHtml(f.answer)}</p></article>`
+          ).join('\n          ')}
+        </section>`,
+});
+
+// Primary Local & Statewide AI Graphic Design Hub: /graphic-designer-kanpur
+routeConfigs.push({
+  routePath: '/graphic-designer-kanpur',
+  title: 'AI Graphic Designer in Kanpur & UP | Logos, Print & Social',
+  description:
+    'Hire Kavya Agrawal, an AI graphic designer in Kalyanpur, Kanpur & UP. Brand kits, logos, 300 DPI print posters, social media packs & Hindi/English designs.',
+  ogImage: OG_IMAGES.home.url,
+  ogImageAlt: 'AI Graphic Designer in Kanpur and Uttar Pradesh — Kavya Agrawal',
+  priority: '0.96',
+  changefreq: 'weekly',
+  sources: ['src/pages/GraphicDesignerKanpur.tsx', 'src/data/designHub.ts'],
+  schemas: [
+    professionalServiceSchema('₹–₹₹'),
+    faqSchema(DESIGN_FAQS, `${SITE_URL}/graphic-designer-kanpur#faq`),
+    breadcrumbSchema([
+      { name: 'Home', url: `${SITE_URL}/` },
+      { name: 'AI & Graphic Design (Kanpur & UP)', url: `${SITE_URL}/graphic-designer-kanpur` },
+    ]),
+  ],
+  mainHtml: `
+        <section>
+          <h1>AI Graphic Designer &amp; Visual Branding in Kanpur &amp; Uttar Pradesh</h1>
+          <p>Kavya Agrawal delivers AI-accelerated visual branding, logos, 300 DPI CMYK print posters, social media packs, product mockups, and bilingual Hindi/English commercial designs from Kalyanpur, Kanpur (208026) across Uttar Pradesh.</p>
+          <p><strong>Phone / WhatsApp:</strong> <a href="tel:+918467078545">${PHONE_DISPLAY}</a> · <strong>Location:</strong> Kalyanpur, Kanpur, Uttar Pradesh 208026, India</p>
+        </section>
+        <section>
+          <h2>AI-Accelerated Design vs Template Shops &amp; Agencies</h2>
+          <table>
+            <thead><tr><th>Factor</th><th>AI-Accelerated Designer (Direct)</th><th>Cheap Template Shop</th><th>Traditional Agency</th></tr></thead>
+            <tbody>
+              ${DESIGN_COMPARISON_ROWS.map(
+                (r) =>
+                  `<tr><td>${escHtml(r.factor)}</td><td>${escHtml(r.aiDesigner)}</td><td>${escHtml(r.templateShop)}</td><td>${escHtml(r.agency)}</td></tr>`
+              ).join('\n              ')}
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h2>Graphic &amp; AI Design Services</h2>
+          <ul>
+            ${DESIGN_CATEGORIES.map((c) => `<li><strong>${escHtml(c.title)}:</strong> ${escHtml(c.desc)}</li>`).join('\n            ')}
+          </ul>
+        </section>
+        <section>
+          <h2>4-Step Creative Workflow</h2>
+          <ol>
+            ${DESIGN_PROCESS.map((b) => `<li><strong>${escHtml(b.step)} ${escHtml(b.title)}:</strong> ${escHtml(b.detail)}</li>`).join('\n            ')}
+          </ol>
+        </section>
+        <section>
+          <h2>Graphic Design &amp; AI Design Pricing (INR)</h2>
+          <table>
+            <thead><tr><th>Tier</th><th>Price</th><th>Delivery</th><th>Ideal For</th></tr></thead>
+            <tbody>
+              ${DESIGN_PRICING_TIERS.map(
+                (t) =>
+                  `<tr><td>${escHtml(t.name)}</td><td>${escHtml(t.price)}</td><td>${escHtml(t.timeline)}</td><td>${escHtml(t.idealFor)}</td></tr>`
+              ).join('\n              ')}
+              <tr><td>${escHtml(DESIGN_CUSTOM_CALLOUT.name)}</td><td>${escHtml(DESIGN_CUSTOM_CALLOUT.price)} (${escHtml(DESIGN_CUSTOM_CALLOUT.priceNote)})</td><td>${escHtml(DESIGN_CUSTOM_CALLOUT.timeline)}</td><td>${escHtml(DESIGN_CUSTOM_CALLOUT.idealFor)}</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Optional Monthly Retainers:</strong> ${escHtml(DESIGN_RECURRING_PLANS.map((r) => `${r.label}: ${r.price}`).join(' · '))}.</p>
+          <ul>${DESIGN_TERMS.map((t) => `<li>${escHtml(t)}</li>`).join('')}</ul>
+        </section>
+        <section>
+          <h2>Serving Kanpur Localities &amp; Uttar Pradesh Cities</h2>
+          <p><strong>Kanpur Areas:</strong> ${escHtml(DESIGN_KANPUR_LOCALITIES.join(', '))}</p>
+          <p><strong>Uttar Pradesh Cities:</strong> ${escHtml(UP_DESIGN_CITIES.join(', '))}</p>
+        </section>
+        <section>
+          <h2>Design Buyer Guide &amp; Sister Hubs</h2>
+          <p><a href="/blog/graphic-design-ai-design-cost-kanpur-up">Graphic Design &amp; AI Design Charges in Kanpur &amp; UP</a> | <a href="/web-developer-kanpur">Web Development Hub</a> | <a href="/app-developer-kanpur">App Development Hub</a> | <a href="/saas-software-kanpur">Software &amp; SaaS Hub</a></p>
+        </section>
+        <section>
+          <h2>Frequently Asked Questions</h2>
+          ${DESIGN_FAQS.map(
+            (f) => `<article><h3>${escHtml(f.question)}</h3><p>${escHtml(f.answer)}</p></article>`
+          ).join('\n          ')}
+        </section>`,
+});
+
 // Deep Case Study pages: /work/[slug]
 for (const item of workCaseStudies) {
   const ogImg = item.thumbnail ? `${SITE_URL}${item.thumbnail}` : OG_IMAGES.projects.url;
@@ -734,7 +1037,7 @@ for (const item of workCaseStudies) {
           <section><h2>Speed, UX &amp; Local SEO Focus</h2><ul>${item.seoAndPerformance.map((p) => `<li>${escHtml(p)}</li>`).join('')}</ul></section>
           <section><h2>Status &amp; Practical Takeaways</h2><ul>${item.outcomes.map((p) => `<li>${escHtml(p)}</li>`).join('')}</ul></section>
           <p><strong>Tech Stack:</strong> ${escHtml(item.techStack.join(', '))}</p>
-          <p>${item.liveUrl && item.liveUrlVerified ? `<a href="${escHtml(item.liveUrl)}" rel="noopener noreferrer">Live Website</a> | ` : ''}<a href="/services/${escHtml(item.relatedServiceSlug)}">Related Service</a> | <a href="/web-developer-kanpur">Website Developer in Kanpur</a></p>
+          <p>${item.liveUrl && item.liveUrlVerified ? `<a href="${escHtml(item.liveUrl)}" rel="noopener noreferrer">Live Website</a> | ` : ''}<a href="${escHtml(item.relatedServiceSlug.startsWith('/') ? item.relatedServiceSlug : `/services/${item.relatedServiceSlug}`)}">Related Service</a> | <a href="/web-developer-kanpur">Website Developer in Kanpur</a></p>
         </article>`,
   });
 }
@@ -742,9 +1045,9 @@ for (const item of workCaseStudies) {
 // Blog Index: /blog
 routeConfigs.push({
   routePath: '/blog',
-  title: 'Blog & Kanpur Website Buyer Guides | Kavya Agrawal',
+  title: 'Web, App, SaaS & SEO Guides | Kanpur & UP — Kavya Agrawal',
   description:
-    'Practical buyer guides on website development cost in Kanpur, Next.js vs WordPress speed, and local Google Maps SEO for Kanpur businesses.',
+    'Practical INR pricing guides, tech stack comparisons, custom software insights, and local SEO checklists for Kanpur and Uttar Pradesh businesses.',
   ogImage: OG_IMAGES.home.url,
   ogImageAlt: OG_IMAGES.home.alt,
   priority: '0.85',
@@ -758,8 +1061,8 @@ routeConfigs.push({
   ],
   mainHtml: `
         <section>
-          <h1>Kanpur Web Development &amp; SEO Guides</h1>
-          <p>Honest INR pricing breakdowns, architecture comparisons, and local SEO checklists written for Kanpur business owners and startup founders.</p>
+          <h1>Web, App, SaaS &amp; SEO Guides for Kanpur &amp; UP</h1>
+          <p>Honest INR pricing breakdowns, tech comparisons, and local SEO checklists for businesses and founders across Kanpur and Uttar Pradesh.</p>
           ${blogPosts
             .map(
               (post) => `

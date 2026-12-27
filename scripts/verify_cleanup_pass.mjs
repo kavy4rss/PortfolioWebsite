@@ -5,8 +5,8 @@ const distDir = path.resolve('dist');
 const origin = (process.env.VITE_SITE_URL || 'https://kavyagrawal.vercel.app').replace(/\/+$/, '');
 let fails = 0;
 
-// 1. Check ZERO legacy PIN codes or placeholder jargon across active source & dist/
-const badPat = /208002|208001|Pending URL Verification|rkstouristbus/i;
+// 1. Check ZERO legacy PIN codes, placeholder jargon, or dead internal links to removed service slugs
+const badPat = /208002|208001|Pending URL Verification|rkstouristbus|business-website-kanpur|school-coaching-website-kanpur|nextjs-saas-developer-india/i;
 const skipFiles = new Set(['validate_rich_results.mjs', 'verify_cleanup_pass.mjs']);
 
 function scanDir(dir) {
@@ -61,8 +61,13 @@ if (missing.length || nonHtml.length) {
   fails++;
 }
 
-// 3. Verify vercel.json cleanUrls & trailingSlash & zero catch-all rewrites
+// 3. Verify vercel.json cleanUrls & trailingSlash & zero catch-all rewrites & 3 permanent 301 redirects
 const vercel = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
+const expectedRedirects = [
+  ['/services/business-website-kanpur', '/web-developer-kanpur'],
+  ['/services/school-coaching-website-kanpur', '/web-developer-kanpur'],
+  ['/services/nextjs-saas-developer-india', '/saas-software-kanpur'],
+];
 if (vercel.cleanUrls !== true || vercel.trailingSlash !== false) {
   console.log('FAIL vercel.json cleanUrls/trailingSlash mismatch:', vercel.cleanUrls, vercel.trailingSlash);
   fails++;
@@ -73,7 +78,16 @@ if (vercel.cleanUrls !== true || vercel.trailingSlash !== false) {
   console.log('FAIL vercel.json contains catch-all SPA rewrite!');
   fails++;
 } else {
-  console.log('OK   vercel.json: cleanUrls=true, trailingSlash=false, zero catch-all rewrites.');
+  const redirs = Array.isArray(vercel.redirects) ? vercel.redirects : [];
+  const missingRedirs = expectedRedirects.filter(
+    ([src, dst]) => !redirs.some((r) => r.source === src && r.destination === dst && r.permanent === true)
+  );
+  if (missingRedirs.length) {
+    console.log('FAIL vercel.json missing permanent redirects:', missingRedirs);
+    fails++;
+  } else {
+    console.log('OK   vercel.json: cleanUrls=true, trailingSlash=false, zero catch-all rewrites, 3 permanent 301 redirects verified.');
+  }
 }
 
 // 4. Verify custom styled dist/404.html exists with links to / and /web-developer-kanpur + noindex

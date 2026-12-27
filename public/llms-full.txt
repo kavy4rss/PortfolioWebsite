@@ -38,14 +38,47 @@
 - **Domain & Hosting (Client-Owned)**: ₹3,000 – ₹8,000 / year (registered directly in client's name; 100% ownership, zero lock-in).
 - **Optional Monthly Maintenance**: Landing Page ₹1,000 / month · Business / Growth Site ₹1,500 / month · E-Commerce / Custom Web App ₹3,000 / month (uptime monitoring, SSL & security checks, backups, minor text/image updates).
 
-### Dedicated Niche Service Pages (`/services/*`)
-- `/services/business-website-kanpur`: Local shops, clinics, CAs, consultants & service businesses.
+### Mobile Application Development Hub (`/app-developer-kanpur`)
+- **MVP / Utility App (₹35,000 – ₹65,000)**: 5–8 core screens, Android or cross-platform starter, Firebase/Supabase auth, basic push alerts, Play Store submission guide, 3–5 weeks.
+- **Business Growth App (₹75,000 – ₹1,45,000)**: Android + iOS (React Native / Expo), 10–18 screens, OTP/email login, REST API + database, Razorpay/UPI checkout, basic admin web panel, Play/App Store release support, 6–10 weeks.
+- **E-Commerce & On-Demand App (₹1,50,000 – ₹2,80,000)**: Customer app + Web Admin Dashboard, catalog, coupons, push notifications, GST invoice flow, analytics, 10–14 weeks.
+- **Custom Marketplace / SaaS App (₹3,00,000+, scoped quote)**: Multi-role apps, live GPS, chat, offline sync, custom backend scaling, 14–20+ weeks.
+- **Store & Cloud Recurring Costs (Client-Owned)**: Google Play Developer ~₹2,100 ($25 one-time) · Apple Developer Program ~₹8,300/yr ($99/yr) · Backend Hosting/DB ₹0–₹8,000+/mo · SMS/OTP ~₹0.15–₹0.50/SMS · Optional AMC ₹3,000–₹12,000/mo.
+- **Milestones & Revisions**: 2 structured revision rounds per milestone; 40% advance / 30% beta build approval / 30% before store submission.
+- **UP Cities Served**: Kanpur, Lucknow, Unnao, Prayagraj, Varanasi, Agra, Noida, Ghaziabad, Jhansi, Gorakhpur, Meerut.
+
+### Custom Software & B2B SaaS Hub (`/saas-software-kanpur`)
+- **Internal Tool / Automation MVP (₹45,000 – ₹90,000)**: Single-role internal web tool, database + auth, CRUD dashboards, CSV/Excel import-export, automated WhatsApp/email alerts, 3–5 weeks.
+- **Custom Business Software / ERP Module (₹1,00,000 – ₹2,20,000)**: Multi-role RBAC, inventory/billing/CRM/HRM workflows, GST-ready invoice/PDF generation, audit logs, REST APIs, cloud deployment + backups, 6–10 weeks.
+- **B2B SaaS MVP — Multi-Tenant (₹1,80,000 – ₹3,80,000)**: Multi-tenant PostgreSQL schema (RLS), Razorpay/Stripe recurring subscriptions, team seats, onboarding flow, admin console, analytics, 8–14 weeks.
+- **Enterprise ERP / Full SaaS v1 (₹4,00,000+, scoped quote)**: Multi-plant/multi-branch systems, Tally/webhook/barcode integrations, SSO, high-availability scaling, DPDP Act 2023 readiness, 14–24+ weeks.
+- **Separate Cloud & AMC Costs (Client-Owned)**: Cloud Hosting & Managed DB ₹1,500–₹15,000+/mo · Domain/SSL/Transactional Email ₹3,000–₹10,000/yr · AI/WhatsApp/SMS pay-as-you-go · Optional AMC ₹3,500–₹18,000/mo.
+- **IP & Milestones**: 100% private GitHub repo & IP ownership on final payment; zero per-user licensing fees; 2 revision rounds per milestone; 40% advance / 30% core staging demo / 30% production handover.
+- **Kanpur Industrial Zones**: Panki Industrial Area Sites 1–5, Jajmau Leather Cluster, Dada Nagar Industrial Estate, Fazalganj Industrial Area, Rania Industrial Corridor, plus Kalyanpur, Azad Nagar, Kakadeo, Swaroop Nagar, Civil Lines, Govind Nagar, Kidwai Nagar, Shastri Nagar.
+- **UP Cities Served**: Kanpur, Lucknow, Noida, Greater Noida, Ghaziabad, Agra, Prayagraj, Varanasi, Meerut, Jhansi, Gorakhpur, Unnao.
+
+### 4 Consolidated Service Pillars
+- `/web-developer-kanpur`: Website Developer in Kanpur — local shops, clinics, CAs, real estate, schools & Kakadeo coaching portals (bilingual Hindi/English, backed by SGMIC sgmic.in).
+- `/app-developer-kanpur`: Application Developer in Kanpur & Uttar Pradesh — Android & iOS apps (React Native / Expo & Flutter), including school & coaching apps.
+- `/saas-software-kanpur`: Custom Software & B2B SaaS Development — remote React/Next.js App Router, internal tools, ERPs, CRMs & multi-tenant SaaS MVPs (backed by VectorCyb prototype).
 - `/services/ecommerce-website-kanpur`: Leather, textile, retail & food brands with Razorpay/UPI & WhatsApp ordering.
-- `/services/school-coaching-website-kanpur`: Schools & Kakadeo coaching institutes (backed by SGMIC Azad Nagar Kanpur).
-- `/services/nextjs-saas-developer-india`: Remote startup MVPs, TypeScript dashboards, and full-stack SaaS apps.
-- `/services/website-development-kanpur`: General custom website development in Kanpur.
-- `/services/app-development-kanpur`: Cross-platform Flutter Android & iOS mobile app development.
-- `/services/saas-development`: Multi-tenant B2B SaaS engineering & AI integrations.
+
+### AI Graphic Designer & Visual Branding Hub (`/graphic-designer-kanpur`)
+- **Quick Creative Pack (₹1,500 – ₹4,500)**: Single poster/flyer, 300 DPI visiting card, festival banner, or starter pack of 3 social creatives / AI product mockups, 24–72 hrs.
+- **Logo & Brand Identity Kit (₹5,000 – ₹12,000)**: 3 distinct logo concepts, color palette, typography pairing, usage sheet, print + web vector/PNG files, 5–8 days.
+- **AI Campaign & Launch Kit (₹12,000 – ₹28,000)**: AI-assisted product/lifestyle visuals, 10–15 multi-size ad/social creatives, brochure/catalog layout, editable source files, 7–14 days.
+- **Monthly Design Retainer (₹5,000 – ₹15,000 / mo)**: 8–20 social posts/posters per month, festival creatives, ad variants, priority WhatsApp edits (cancel anytime).
+- **Terms**: 2 structured revision rounds included; commercial usage rights transferred on full payment; physical printing cost separate (300 DPI CMYK print-ready files delivered); 50% advance / 50% before unwatermarked export (or 100% upfront under ₹2,000).
+- **Kanpur Areas**: Kalyanpur, Azad Nagar, Kakadeo, Swaroop Nagar, Civil Lines, Govind Nagar, Kidwai Nagar, Panki Industrial Area, Jajmau, Mall Road, Shastri Nagar, Bithoor Road.
+- **UP Cities**: Kanpur, Lucknow, Noida, Ghaziabad, Agra, Prayagraj, Varanasi, Meerut, Jhansi, Gorakhpur, Unnao.
+
+### Additional Specialized Landing Pages (`/services/*`)
+- `/services/custom-software-kanpur`: Internal tools, billing, inventory & Tally/Excel replacements in Kanpur.
+- `/services/b2b-saas-development-uttar-pradesh`: Multi-tenant B2B SaaS MVPs across Uttar Pradesh.
+- `/services/crm-erp-development-kanpur`: Custom CRM, school/coaching ERP & dealer portals (zero per-user seat fees).
+- `/services/android-ios-app-kanpur`: Cross-platform React Native / Expo business & customer apps in Kanpur.
+- `/services/app-developer-uttar-pradesh`: Remote app engineering for startups & SMBs across Uttar Pradesh.
+- `/services/school-coaching-app-kanpur`: Attendance, fee notices, study materials & parent portals for Kanpur schools & Kakadeo coaching hubs.
 
 ---
 
@@ -78,6 +111,11 @@ Intent separation:
 - `/blog/website-development-cost-kanpur`: Website Development Cost in Kanpur (2026–2027 Complete INR Breakdown).
 - `/blog/nextjs-vs-wordpress-kanpur`: React & Next.js vs WordPress for Kanpur Businesses (honestly distinguishing static prerendered React/Vite builds from Next.js App Router SSR/ISR).
 - `/blog/kanpur-google-maps-ranking-guide`: How Kanpur Coaching Institutes & Local Businesses Can Rank Higher on Google Maps.
+- `/blog/mobile-app-development-cost-kanpur-up`: Mobile App Development Cost in Kanpur & UP (2026–2027 INR Guide).
+- `/blog/react-native-vs-flutter-vs-native-kanpur`: React Native vs Flutter vs Native Android/iOS for Indian Businesses.
+- `/blog/custom-software-saas-cost-kanpur-up`: Custom Software & B2B SaaS Development Cost in Kanpur & UP (2026–2027 INR Guide).
+- `/blog/custom-software-vs-off-the-shelf-kanpur`: Custom Software vs Off-the-Shelf SaaS: When Kanpur Businesses Should Build vs Buy.
+- `/blog/graphic-design-ai-design-cost-kanpur-up`: Graphic Design & AI Design Charges in Kanpur & UP (2026–2027 INR Guide).
 
 ---
 

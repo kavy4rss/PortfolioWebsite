@@ -4,16 +4,22 @@
 
 Kavya Agrawal designs and ships fast business websites, custom software, multi-tenant B2B SaaS platforms, on-device AI browser extensions, and cross-platform Flutter mobile apps for clients in Kanpur and worldwide.
 
-## Primary Local & Niche Services
+## 4 Consolidated Service Pillars
 
-- [Website Developer in Kanpur](https://kavyagrawal.vercel.app/web-developer-kanpur): Local hub with transparent INR pricing (Starter Presence ₹8,000–₹15,000, Business Growth ₹22,000–₹35,000, E-Commerce ₹45,000–₹85,000, Custom Web App/SaaS ₹75,000+), optional maintenance (₹1,000–₹3,000/mo), client-owned hosting (₹3,000–₹8,000/yr), 60-second cost estimator, Kanpur service areas, case studies, and buyer FAQs.
-- [Business Website Development in Kanpur](https://kavyagrawal.vercel.app/services/business-website-kanpur): Custom mobile-first sites for shops, clinics, CAs, and local service businesses.
-- [E-Commerce Website Development in Kanpur](https://kavyagrawal.vercel.app/services/ecommerce-website-kanpur): Leather, textile, retail, and food stores with Razorpay/UPI & WhatsApp ordering.
-- [School & Coaching Website Development in Kanpur](https://kavyagrawal.vercel.app/services/school-coaching-website-kanpur): Schools & Kakadeo coaching portals backed by the SGMIC Azad Nagar case study.
-- [Next.js & SaaS Developer India](https://kavyagrawal.vercel.app/services/nextjs-saas-developer-india): Remote startup MVPs, TypeScript dashboards, and full-stack web apps.
-- [Website Development in Kanpur](https://kavyagrawal.vercel.app/services/website-development-kanpur): Custom React, Next.js, and SEO-first business websites for Kanpur companies, schools, restaurants, and startups.
-- [Mobile App Development in Kanpur](https://kavyagrawal.vercel.app/services/app-development-kanpur): Cross-platform Flutter Android & iOS applications with offline-first sync and Razorpay/Stripe payments.
-- [Custom Software & B2B SaaS Development](https://kavyagrawal.vercel.app/services/saas-development): Multi-tenant SaaS architecture, RBAC, PostgreSQL/FastAPI backends, and AI integrations.
+- [Website Developer in Kanpur](https://kavyagrawal.vercel.app/web-developer-kanpur): Local shops, clinics, CAs, real estate, schools & Kakadeo coaching portals (bilingual Hindi/English, backed by SGMIC sgmic.in), Starter Presence ₹8,000–₹15,000, Business Growth ₹22,000–₹35,000, E-Commerce ₹45,000–₹85,000, Custom Web App/SaaS ₹75,000+.
+- [Application Developer in Kanpur & Uttar Pradesh](https://kavyagrawal.vercel.app/app-developer-kanpur): Android & iOS apps (React Native / Expo & Flutter) including business, school & coaching portals across Kanpur and UP (MVP ₹35,000–₹65,000, Business Growth ₹75,000–₹1,45,000, E-Commerce ₹1,50,000–₹2,80,000, Marketplace/SaaS ₹3,00,000+).
+- [Custom Software & B2B SaaS in Kanpur & Uttar Pradesh](https://kavyagrawal.vercel.app/saas-software-kanpur): Remote React/Next.js App Router product engineering, internal tools (₹45,000–₹90,000), ERP/CRM modules (₹1,00,000–₹2,20,000), multi-tenant B2B SaaS MVPs (₹1,80,000–₹3,80,000), Enterprise ERP/SaaS (₹4,00,000+).
+- [E-Commerce Website Development in Kanpur](https://kavyagrawal.vercel.app/services/ecommerce-website-kanpur): Commission-free online stores for leather, textile, retail, and food brands with Razorpay/UPI checkout & WhatsApp ordering.
+- [AI Graphic Designer in Kanpur & Uttar Pradesh](https://kavyagrawal.vercel.app/graphic-designer-kanpur): AI-accelerated branding, logos (₹5,000–₹12,000), quick print/poster packs (₹1,500–₹4,500), AI launch campaigns (₹12,000–₹28,000), monthly retainers (₹5,000–₹15,000/mo), 300 DPI CMYK print setup & bilingual Hindi/English layouts.
+
+## Specialized Service Landing Pages
+
+- [Android & iOS Apps in Kanpur](https://kavyagrawal.vercel.app/services/android-ios-app-kanpur): Cross-platform React Native / Expo business and customer apps.
+- [App Developer in Uttar Pradesh](https://kavyagrawal.vercel.app/services/app-developer-uttar-pradesh): Statewide remote delivery across Lucknow, Unnao, Prayagraj, Varanasi, Agra, Noida, Ghaziabad, Jhansi, Gorakhpur, and Meerut.
+- [School & Coaching Apps in Kanpur](https://kavyagrawal.vercel.app/services/school-coaching-app-kanpur): Attendance, fee notices, study PDFs, and parent/student portals for schools & Kakadeo coaching hubs.
+- [Custom Business Software in Kanpur](https://kavyagrawal.vercel.app/services/custom-software-kanpur): Internal tools, billing, inventory & Tally/Excel replacements for Panki, Jajmau & Dada Nagar industrial units.
+- [B2B SaaS Development in Uttar Pradesh](https://kavyagrawal.vercel.app/services/b2b-saas-development-uttar-pradesh): Multi-tenant PostgreSQL RLS, Razorpay/Stripe subscriptions, and RBAC across UP.
+- [CRM & ERP Development in Kanpur](https://kavyagrawal.vercel.app/services/crm-erp-development-kanpur): Custom CRM, school/coaching ERP & dealer portals with zero per-user licensing fees.
 
 ## Case Studies & Buyer Guides
 
@@ -21,7 +27,7 @@ Kavya Agrawal designs and ships fast business websites, custom software, multi-t
 - [RK Tourist Bus Service](https://kavyagrawal.vercel.app/work/rk-tourist-bus): Travel booking website architecture (domain verification pending).
 - [VectorCyb Case Study](https://kavyagrawal.vercel.app/work/vectorcyb): Full-stack cybersecurity & vector-search SaaS prototype.
 - [ZaikeWala Case Study](https://kavyagrawal.vercel.app/work/zaikewala): Kalyanpur, Kanpur food brand client concept with WhatsApp ordering flow.
-- [Kanpur Buyer Guides (Blog)](https://kavyagrawal.vercel.app/blog): INR website cost breakdown, Next.js vs WordPress comparison, and Google Maps SEO guide.
+- [Kanpur Buyer Guides (Blog)](https://kavyagrawal.vercel.app/blog): INR website cost breakdown, React/Next.js vs WordPress comparison, Google Maps SEO guide, mobile app cost guide, RN vs Flutter vs Native comparison, custom software & SaaS cost guide, Build vs Buy strategy guide, and graphic & AI design charges guide.
 
 ## Core Pages
 

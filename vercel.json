@@ -1,6 +1,23 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/services/business-website-kanpur",
+      "destination": "/web-developer-kanpur",
+      "permanent": true
+    },
+    {
+      "source": "/services/school-coaching-website-kanpur",
+      "destination": "/web-developer-kanpur",
+      "permanent": true
+    },
+    {
+      "source": "/services/nextjs-saas-developer-india",
+      "destination": "/saas-software-kanpur",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

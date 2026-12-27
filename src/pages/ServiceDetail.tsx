@@ -66,7 +66,13 @@ export default function ServiceDetail() {
         <meta name="twitter:image" content={serviceOg.url} />
         <meta name="twitter:image:alt" content={serviceOg.alt} />
         <script type="application/ld+json">{JSON.stringify(serviceSchema(service))}</script>
-        <script type="application/ld+json">{JSON.stringify(professionalServiceSchema())}</script>
+        <script type="application/ld+json">
+          {JSON.stringify(
+            professionalServiceSchema(
+              /(app-|saas|software|crm-erp)/.test(service.slug) ? '₹₹–₹₹₹' : '₹₹'
+            )
+          )}
+        </script>
         <script type="application/ld+json">{JSON.stringify(faqSchema(service.faqs, `${canonicalUrl}#faq`))}</script>
         <script type="application/ld+json">
           {JSON.stringify(

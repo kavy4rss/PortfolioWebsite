@@ -36,24 +36,24 @@ import ObfuscatedEmail from '../components/ui/ObfuscatedEmail';
 
 const NICHE_SERVICES = [
   {
-    slug: 'business-website-kanpur',
-    title: 'Business Websites',
-    desc: 'Shops, clinics, CAs, travel & service businesses.',
+    to: '#pricing',
+    title: 'Local Business Websites',
+    desc: 'Shops, clinics, CAs, real estate & template-free WhatsApp lead flows.',
   },
   {
-    slug: 'ecommerce-website-kanpur',
+    to: '/services/ecommerce-website-kanpur',
     title: 'E-Commerce (UPI / Razorpay)',
     desc: 'Leather, textile, retail stores & WhatsApp ordering.',
   },
   {
-    slug: 'school-coaching-website-kanpur',
-    title: 'School & Coaching Portals',
-    desc: 'Schools & Kakadeo coaching hubs, backed by SGMIC.',
+    to: '/work/sgmic-kanpur',
+    title: 'Schools & Kakadeo Coaching',
+    desc: 'Bilingual Hindi/English portals & admissions, backed by sgmic.in.',
   },
   {
-    slug: 'nextjs-saas-developer-india',
-    title: 'Next.js & SaaS Web Apps',
-    desc: 'Remote startup MVPs, dashboards & full-stack apps.',
+    to: '/saas-software-kanpur',
+    title: 'Custom Software & B2B SaaS',
+    desc: 'Remote React/Next.js startup MVPs, ERPs & dashboards.',
   },
 ];
 
@@ -242,33 +242,85 @@ export default function WebDeveloperKanpur() {
               Pick the package tailored to your industry—from neighborhood service businesses and Kakadeo coaching centres to national Next.js SaaS startups.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {NICHE_SERVICES.map((svc) => (
-                <Link
-                  key={svc.slug}
-                  to={`/services/${svc.slug}`}
-                  className="group rounded-2xl p-6 flex flex-col justify-between gap-4 transition-transform hover:-translate-y-0.5"
-                  style={{
-                    background: 'rgba(20, 22, 31, 0.72)',
-                    border: '1px solid rgba(255, 255, 255, 0.09)',
-                  }}
-                >
-                  <div>
-                    <h3 className="font-display font-semibold text-lg text-white mb-2 group-hover:text-[#F5C518] transition-colors">
-                      {svc.title}
-                    </h3>
-                    <p className="text-sm text-[#B4B4C0] leading-relaxed">{svc.desc}</p>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F5C518]">
-                    View service details
-                    <ArrowRight size={14} aria-hidden="true" />
-                  </span>
-                </Link>
-              ))}
+              {NICHE_SERVICES.map((svc) =>
+                svc.to.startsWith('#') ? (
+                  <a
+                    key={svc.title}
+                    href={svc.to}
+                    className="group rounded-2xl p-6 flex flex-col justify-between gap-4 transition-transform hover:-translate-y-0.5"
+                    style={{
+                      background: 'rgba(20, 22, 31, 0.72)',
+                      border: '1px solid rgba(255, 255, 255, 0.09)',
+                    }}
+                  >
+                    <div>
+                      <h3 className="font-display font-semibold text-lg text-white mb-2 group-hover:text-[#F5C518] transition-colors">
+                        {svc.title}
+                      </h3>
+                      <p className="text-sm text-[#B4B4C0] leading-relaxed">{svc.desc}</p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F5C518]">
+                      See packages
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </span>
+                  </a>
+                ) : (
+                  <Link
+                    key={svc.to}
+                    to={svc.to}
+                    className="group rounded-2xl p-6 flex flex-col justify-between gap-4 transition-transform hover:-translate-y-0.5"
+                    style={{
+                      background: 'rgba(20, 22, 31, 0.72)',
+                      border: '1px solid rgba(255, 255, 255, 0.09)',
+                    }}
+                  >
+                    <div>
+                      <h3 className="font-display font-semibold text-lg text-white mb-2 group-hover:text-[#F5C518] transition-colors">
+                        {svc.title}
+                      </h3>
+                      <p className="text-sm text-[#B4B4C0] leading-relaxed">{svc.desc}</p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F5C518]">
+                      View details
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </span>
+                  </Link>
+                )
+              )}
+            </div>
+
+            <div
+              className="mt-6 rounded-2xl p-6 sm:p-7 grid grid-cols-1 md:grid-cols-2 gap-6"
+              style={{
+                background: 'rgba(20, 22, 31, 0.65)',
+                border: '1px solid rgba(255, 255, 255, 0.08)',
+              }}
+            >
+              <div>
+                <h3 className="font-display font-semibold text-lg text-white mb-2">
+                  Local Shops, Clinics, CAs &amp; Service Businesses
+                </h3>
+                <p className="text-sm text-[#B4B4C0] leading-relaxed">
+                  Clean, template-free mobile sites built for real Kanpur buyer behavior—clear service menus, prominent phone and WhatsApp buttons, local schema markup, and fast everyday 4G/5G performance without fragile WordPress plugins.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-display font-semibold text-lg text-white mb-2">
+                  Schools &amp; Kakadeo Coaching Institutes
+                </h3>
+                <p className="text-sm text-[#B4B4C0] leading-relaxed">
+                  English/Hindi bilingual navigation, clear batch and course structures, facility pages, and direct admission inquiry forms—backed by the live{' '}
+                  <Link to="/work/sgmic-kanpur" className="text-[#F5C518] hover:text-white underline underline-offset-2">
+                    SGMIC Azad Nagar Kanpur (sgmic.in)
+                  </Link>{' '}
+                  case study.
+                </p>
+              </div>
             </div>
           </section>
 
           {/* Transparent INR Pricing */}
-          <section aria-labelledby="pricing-heading">
+          <section id="pricing" aria-labelledby="pricing-heading" className="scroll-mt-28">
             <h2
               id="pricing-heading"
               className="font-display font-bold text-2xl sm:text-3xl text-white mb-3"

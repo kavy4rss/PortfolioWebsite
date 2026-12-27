@@ -5,6 +5,7 @@ import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import PageTransition from './components/layout/PageTransition';
+import ScrollToTop from './components/layout/ScrollToTop';
 import Home from './pages/Home';
 
 import { lazy, Suspense } from 'react';
@@ -22,6 +23,9 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 const ClientConcepts = lazy(() => import('./pages/ClientConcepts'));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
 const WebDeveloperKanpur = lazy(() => import('./pages/WebDeveloperKanpur'));
+const AppDeveloperKanpur = lazy(() => import('./pages/AppDeveloperKanpur'));
+const SaasSoftwareKanpur = lazy(() => import('./pages/SaasSoftwareKanpur'));
+const GraphicDesignerKanpur = lazy(() => import('./pages/GraphicDesignerKanpur'));
 const WorkDetail = lazy(() => import('./pages/WorkDetail'));
 const BlogIndex = lazy(() => import('./pages/BlogIndex'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
@@ -31,6 +35,7 @@ function AppRoutes() {
 
   return (
     <>
+      <ScrollToTop />
       <Navbar />
       <Suspense fallback={<div className="min-h-[100svh]" />}>
       <Routes location={location} key={location.pathname}>
@@ -91,6 +96,30 @@ function AppRoutes() {
             element={
               <PageTransition>
                 <WebDeveloperKanpur />
+              </PageTransition>
+            }
+          />
+          <Route
+            path="/app-developer-kanpur"
+            element={
+              <PageTransition>
+                <AppDeveloperKanpur />
+              </PageTransition>
+            }
+          />
+          <Route
+            path="/saas-software-kanpur"
+            element={
+              <PageTransition>
+                <SaasSoftwareKanpur />
+              </PageTransition>
+            }
+          />
+          <Route
+            path="/graphic-designer-kanpur"
+            element={
+              <PageTransition>
+                <GraphicDesignerKanpur />
               </PageTransition>
             }
           />

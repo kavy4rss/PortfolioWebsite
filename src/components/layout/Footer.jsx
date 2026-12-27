@@ -17,14 +17,18 @@ const quickLinks = [
 
 const serviceLinks = [
   { label: 'Website Developer in Kanpur', to: '/web-developer-kanpur' },
-  { label: 'Business Websites Kanpur', to: '/services/business-website-kanpur' },
-  { label: 'E-Commerce (UPI / Razorpay)', to: '/services/ecommerce-website-kanpur' },
-  { label: 'School & Coaching Portals', to: '/services/school-coaching-website-kanpur' },
-  { label: 'Next.js & SaaS India', to: '/services/nextjs-saas-developer-india' },
-  { label: 'App Development Kanpur', to: '/services/app-development-kanpur' },
+  { label: 'Application Developer in Kanpur', to: '/app-developer-kanpur' },
+  { label: 'Custom Software & B2B SaaS', to: '/saas-software-kanpur' },
+  { label: 'AI & Graphic Design (UP)', to: '/graphic-designer-kanpur' },
+  { label: 'E-Commerce Website Kanpur', to: '/services/ecommerce-website-kanpur' },
 ];
 
 const utilLinks = [
+  { label: 'Software & SaaS Cost Guide', to: '/blog/custom-software-saas-cost-kanpur-up' },
+  { label: 'Graphic & AI Design Guide', to: '/blog/graphic-design-ai-design-cost-kanpur-up' },
+  { label: 'Build vs Buy Guide', to: '/blog/custom-software-vs-off-the-shelf-kanpur' },
+  { label: 'App Cost Guide (UP)', to: '/blog/mobile-app-development-cost-kanpur-up' },
+  { label: 'RN vs Flutter Guide', to: '/blog/react-native-vs-flutter-vs-native-kanpur' },
   { label: 'Resume (PDF)', to: '/resume.pdf' },
   { label: 'Sitemap', to: '/sitemap.xml' },
   { label: 'Privacy Policy', to: '/privacy-policy' },

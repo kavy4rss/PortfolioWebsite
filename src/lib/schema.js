@@ -336,7 +336,7 @@ export function workCaseStudySchema(item) {
  * ProfessionalService Schema: Local SEO entity for Kanpur website,
  * mobile app, and custom software / SaaS development queries.
  */
-export function professionalServiceSchema() {
+export function professionalServiceSchema(priceRange = '₹₹') {
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
@@ -349,7 +349,7 @@ export function professionalServiceSchema() {
     image: OG_IMAGE,
     logo: logoImageObject(),
     telephone: PHONE,
-    priceRange: '₹₹',
+    priceRange,
     address: {
       '@type': 'PostalAddress',
       ...(LOCATION.street ? { streetAddress: LOCATION.street } : {}),

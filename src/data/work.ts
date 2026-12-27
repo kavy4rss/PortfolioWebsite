@@ -59,7 +59,7 @@ export const workCaseStudies: WorkCaseStudy[] = [
       'Delivered as a zero-bloat static build without heavy CMS plugin maintenance overhead.',
     ],
     techStack: ['HTML5', 'CSS3', 'JavaScript', 'Web3Forms', 'Local SEO'],
-    relatedServiceSlug: 'school-coaching-website-kanpur',
+    relatedServiceSlug: '/web-developer-kanpur',
   },
   {
     slug: 'rk-tourist-bus',
@@ -92,7 +92,7 @@ export const workCaseStudies: WorkCaseStudy[] = [
       'Provides a maintainable local-SEO foundation ready to scale across seasonal wedding, pilgrimage, and school-trip charter routes.',
     ],
     techStack: ['React', 'TypeScript', 'Tailwind CSS', 'WhatsApp Booking Flow', 'Local SEO'],
-    relatedServiceSlug: 'business-website-kanpur',
+    relatedServiceSlug: '/web-developer-kanpur',
   },
   {
     slug: 'vectorcyb',
@@ -125,7 +125,7 @@ export const workCaseStudies: WorkCaseStudy[] = [
       'Honestly labeled as a Concept / Prototype — no fabricated enterprise customer numbers or SLA claims.',
     ],
     techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'FastAPI', 'PostgreSQL', 'Qdrant'],
-    relatedServiceSlug: 'nextjs-saas-developer-india',
+    relatedServiceSlug: '/saas-software-kanpur',
   },
   {
     slug: 'zaikewala',

@@ -4,6 +4,29 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
+const serviceSubLinks = [
+  {
+    label: 'Web Development (Kanpur)',
+    to: '/web-developer-kanpur',
+    description: 'Fast React/Next.js sites, e-commerce & SEO',
+  },
+  {
+    label: 'App Development (Kanpur & UP)',
+    to: '/app-developer-kanpur',
+    description: 'Android & iOS apps (React Native / Expo)',
+  },
+  {
+    label: 'Custom Software & SaaS (Kanpur & UP)',
+    to: '/saas-software-kanpur',
+    description: 'ERPs, CRMs & multi-tenant B2B SaaS MVPs',
+  },
+  {
+    label: 'AI & Graphic Design (Kanpur & UP)',
+    to: '/graphic-designer-kanpur',
+    description: 'Logos, AI visuals, print & social packs',
+  },
+];
+
 const projectSubLinks = [
   {
     label: 'Projects',
@@ -20,8 +43,8 @@ const projectSubLinks = [
 const navItems = [
   { type: 'link', label: 'Home', to: '/' },
   { type: 'link', label: 'About', to: '/about' },
-  { type: 'link', label: 'Services', to: '/web-developer-kanpur' },
-  { type: 'dropdown', label: 'Projects', children: projectSubLinks },
+  { type: 'dropdown', id: 'services', label: 'Services', children: serviceSubLinks },
+  { type: 'dropdown', id: 'projects', label: 'Projects', children: projectSubLinks },
   { type: 'link', label: 'Blog', to: '/blog' },
   { type: 'link', label: 'Clients', to: '/clients' },
   { type: 'link', label: 'Contact', to: '/contact' },
@@ -33,6 +56,50 @@ function isProjectsSectionActive(pathname) {
     pathname.startsWith('/projects/') ||
     pathname === '/client-concepts'
   );
+}
+
+function isServicesSectionActive(pathname) {
+  return (
+    pathname === '/web-developer-kanpur' ||
+    pathname === '/app-developer-kanpur' ||
+    pathname === '/saas-software-kanpur' ||
+    pathname === '/graphic-designer-kanpur' ||
+    pathname.startsWith('/services/') ||
+    pathname.startsWith('/work/')
+  );
+}
+
+function isDropdownSubActive(subTo, pathname) {
+  if (subTo === '/projects') {
+    return pathname === '/projects' || pathname.startsWith('/projects/');
+  }
+  if (subTo === '/web-developer-kanpur') {
+    return (
+      pathname === '/web-developer-kanpur' ||
+      pathname === '/services/ecommerce-website-kanpur' ||
+      pathname === '/services/website-development-kanpur' ||
+      pathname.startsWith('/work/')
+    );
+  }
+  if (subTo === '/app-developer-kanpur') {
+    return (
+      pathname === '/app-developer-kanpur' ||
+      pathname === '/services/android-ios-app-kanpur' ||
+      pathname === '/services/app-developer-uttar-pradesh' ||
+      pathname === '/services/school-coaching-app-kanpur' ||
+      pathname === '/services/app-development-kanpur'
+    );
+  }
+  if (subTo === '/saas-software-kanpur') {
+    return (
+      pathname === '/saas-software-kanpur' ||
+      pathname === '/services/custom-software-kanpur' ||
+      pathname === '/services/b2b-saas-development-uttar-pradesh' ||
+      pathname === '/services/crm-erp-development-kanpur' ||
+      pathname === '/services/saas-development'
+    );
+  }
+  return pathname === subTo;
 }
 
 function KALogo({ onClick }) {
@@ -58,7 +125,7 @@ function KALogo({ onClick }) {
   );
 }
 
-function ProjectsDesktopDropdown({ isActive, reducedMotion }) {
+function NavDesktopDropdown({ id, label, items, isActive, reducedMotion }) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef(null);
   const triggerRef = useRef(null);
@@ -154,12 +221,12 @@ function ProjectsDesktopDropdown({ isActive, reducedMotion }) {
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       setOpen(true);
-      focusMenuItem(projectSubLinks.length - 1);
+      focusMenuItem(items.length - 1);
     }
   };
 
   const handleMenuKeyDown = (e) => {
-    const count = projectSubLinks.length;
+    const count = items.length;
     const currentIndex = itemRefs.current.findIndex((el) => el === document.activeElement);
 
     if (e.key === 'ArrowDown') {
@@ -199,16 +266,16 @@ function ProjectsDesktopDropdown({ isActive, reducedMotion }) {
         type="button"
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-controls="projects-desktop-menu"
+        aria-controls={`${id}-desktop-menu`}
         onPointerDown={handleTriggerPointerDown}
         onFocus={handleTriggerFocus}
         onClick={handleTriggerClick}
         onKeyDown={handleTriggerKeyDown}
-        className={`relative inline-flex items-center gap-1.5 text-sm font-medium transition-colors duration-200 py-1.5 px-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0C10] ${
+        className={`relative inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap transition-colors duration-200 py-1.5 px-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0C10] ${
           isActive || open ? 'text-white' : 'text-[#A0A0AA] hover:text-white'
         }`}
       >
-        <span>Projects</span>
+        <span>{label}</span>
         <ChevronDown
           size={14}
           aria-hidden="true"
@@ -226,15 +293,15 @@ function ProjectsDesktopDropdown({ isActive, reducedMotion }) {
       <AnimatePresence>
         {open && (
           <motion.div
-            id="projects-desktop-menu"
+            id={`${id}-desktop-menu`}
             role="menu"
-            aria-label="Projects submenu"
+            aria-label={`${label} submenu`}
             onKeyDown={handleMenuKeyDown}
             initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 8, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.97 }}
             transition={{ duration: reducedMotion ? 0 : 0.18, ease: 'easeOut' }}
-            className="absolute left-1/2 -translate-x-1/2 top-full mt-2.5 w-64 p-2 rounded-2xl shadow-2xl z-50"
+            className="absolute left-1/2 -translate-x-1/2 top-full mt-2.5 w-72 p-2 rounded-2xl shadow-2xl z-50"
             style={{
               background: 'rgba(15, 16, 23, 0.96)',
               backdropFilter: 'blur(20px)',
@@ -243,7 +310,7 @@ function ProjectsDesktopDropdown({ isActive, reducedMotion }) {
               boxShadow: '0 20px 50px rgba(0, 0, 0, 0.6), 0 0 24px rgba(245, 197, 24, 0.08)',
             }}
           >
-            {projectSubLinks.map((sub, idx) => (
+            {items.map((sub, idx) => (
               <NavLink
                 key={sub.to}
                 ref={(el) => {
@@ -254,10 +321,7 @@ function ProjectsDesktopDropdown({ isActive, reducedMotion }) {
                 end={sub.to === '/client-concepts'}
                 onClick={() => closeMenu(false)}
                 className={({ isActive: subActive }) => {
-                  const active =
-                    sub.to === '/projects'
-                      ? location.pathname === '/projects' || location.pathname.startsWith('/projects/')
-                      : subActive;
+                  const active = isDropdownSubActive(sub.to, location.pathname) || subActive;
                   return `flex flex-col gap-0.5 px-3.5 py-2.5 rounded-xl transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518] ${
                     active
                       ? 'bg-[#F5C518]/[0.12] text-white border border-[#F5C518]/30'
@@ -266,10 +330,7 @@ function ProjectsDesktopDropdown({ isActive, reducedMotion }) {
                 }}
               >
                 {({ isActive: subActive }) => {
-                  const active =
-                    sub.to === '/projects'
-                      ? location.pathname === '/projects' || location.pathname.startsWith('/projects/')
-                      : subActive;
+                  const active = isDropdownSubActive(sub.to, location.pathname) || subActive;
                   return (
                     <>
                       <span className="flex items-center justify-between text-sm font-semibold">
@@ -298,15 +359,20 @@ function ProjectsDesktopDropdown({ isActive, reducedMotion }) {
 function DesktopNav({ reducedMotion }) {
   const location = useLocation();
   const projectsActive = isProjectsSectionActive(location.pathname);
+  const servicesActive = isServicesSectionActive(location.pathname);
 
   return (
     <nav className="hidden md:flex items-center gap-4 lg:gap-6" aria-label="Main navigation">
       {navItems.map((item) => {
         if (item.type === 'dropdown') {
+          const active = item.id === 'services' ? servicesActive : projectsActive;
           return (
-            <ProjectsDesktopDropdown
-              key={item.label}
-              isActive={projectsActive}
+            <NavDesktopDropdown
+              key={item.id}
+              id={item.id}
+              label={item.label}
+              items={item.children}
+              isActive={active}
               reducedMotion={reducedMotion}
             />
           );
@@ -378,13 +444,20 @@ function DesktopNav({ reducedMotion }) {
 function MobileDrawer({ open, onClose, reducedMotion }) {
   const location = useLocation();
   const projectsActive = isProjectsSectionActive(location.pathname);
-  const [projectsExpanded, setProjectsExpanded] = useState(projectsActive);
+  const servicesActive = isServicesSectionActive(location.pathname);
+  const [expanded, setExpanded] = useState({
+    projects: projectsActive,
+    services: servicesActive,
+  });
 
   useEffect(() => {
     if (open) {
-      setProjectsExpanded(projectsActive);
+      setExpanded({
+        projects: projectsActive,
+        services: servicesActive,
+      });
     }
-  }, [open, projectsActive]);
+  }, [open, projectsActive, servicesActive]);
 
   useEffect(() => {
     if (!open) return;
@@ -464,15 +537,20 @@ function MobileDrawer({ open, onClose, reducedMotion }) {
             <nav className="flex flex-col gap-2 p-4 flex-1 overflow-y-auto" aria-label="Mobile navigation">
               {navItems.map((item) => {
                 if (item.type === 'dropdown') {
+                  const sectionActive =
+                    item.id === 'services' ? servicesActive : projectsActive;
+                  const isOpen = Boolean(expanded[item.id]);
                   return (
-                    <div key={item.label} className="flex flex-col gap-1">
+                    <div key={item.id} className="flex flex-col gap-1">
                       <button
                         type="button"
-                        aria-expanded={projectsExpanded}
-                        aria-controls="mobile-projects-accordion"
-                        onClick={() => setProjectsExpanded((prev) => !prev)}
+                        aria-expanded={isOpen}
+                        aria-controls={`mobile-${item.id}-accordion`}
+                        onClick={() =>
+                          setExpanded((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
+                        }
                         className={`w-full min-h-[44px] flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518] ${
-                          projectsActive
+                          sectionActive
                             ? 'text-[#F5C518] bg-[#F5C518]/10 border border-[#F5C518]/25'
                             : 'text-[#D4D4DC] hover:text-white hover:bg-white/5 border border-transparent'
                         }`}
@@ -482,15 +560,15 @@ function MobileDrawer({ open, onClose, reducedMotion }) {
                           size={18}
                           aria-hidden="true"
                           className={`transition-transform duration-200 ${
-                            projectsExpanded ? 'rotate-180 text-[#F5C518]' : ''
+                            isOpen ? 'rotate-180 text-[#F5C518]' : ''
                           }`}
                         />
                       </button>
 
                       <AnimatePresence initial={false}>
-                        {projectsExpanded && (
+                        {isOpen && (
                           <motion.div
-                            id="mobile-projects-accordion"
+                            id={`mobile-${item.id}-accordion`}
                             initial={reducedMotion ? { opacity: 1 } : { height: 0, opacity: 0 }}
                             animate={{ height: 'auto', opacity: 1 }}
                             exit={reducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
@@ -498,11 +576,7 @@ function MobileDrawer({ open, onClose, reducedMotion }) {
                             className="overflow-hidden pl-3 ml-3 border-l border-white/10 flex flex-col gap-2 py-1"
                           >
                             {item.children.map((sub) => {
-                              const subActive =
-                                sub.to === '/projects'
-                                  ? location.pathname === '/projects' ||
-                                    location.pathname.startsWith('/projects/')
-                                  : location.pathname === sub.to;
+                              const subActive = isDropdownSubActive(sub.to, location.pathname);
 
                               return (
                                 <Link

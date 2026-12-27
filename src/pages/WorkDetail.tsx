@@ -116,7 +116,11 @@ export default function WorkDetail() {
                 </span>
               )}
               <Link
-                to={`/services/${item.relatedServiceSlug}`}
+                to={
+                  item.relatedServiceSlug.startsWith('/')
+                    ? item.relatedServiceSlug
+                    : `/services/${item.relatedServiceSlug}`
+                }
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm text-white border border-white/25 hover:bg-white/5 transition-colors min-h-[44px]"
               >
                 Explore Similar Service

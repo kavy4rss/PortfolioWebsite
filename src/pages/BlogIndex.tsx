@@ -7,9 +7,9 @@ import { breadcrumbSchema } from '../lib/schema';
 
 export default function BlogIndex() {
   const canonicalUrl = `${SITE_URL}/blog`;
-  const pageTitle = 'Blog & Kanpur Website Buyer Guides | Kavya Agrawal';
+  const pageTitle = 'Web, App, SaaS & SEO Guides | Kanpur & UP — Kavya Agrawal';
   const pageDesc =
-    'Practical buyer guides on website development cost in Kanpur, Next.js vs WordPress speed, and local Google Maps SEO for Kanpur businesses.';
+    'Practical INR pricing guides, tech stack comparisons, custom software insights, and local SEO checklists for Kanpur and Uttar Pradesh businesses.';
 
   return (
     <>
@@ -52,10 +52,10 @@ export default function BlogIndex() {
               className="font-display font-bold tracking-tight text-white mb-4"
               style={{ fontSize: 'clamp(2.1rem, 4.6vw, 3.3rem)' }}
             >
-              Kanpur Web Development &amp; SEO Guides
+              Web, App, SaaS &amp; SEO Guides for Kanpur &amp; UP
             </h1>
             <p className="text-base sm:text-lg text-[#C8C8D2] max-w-[62ch]">
-              Honest INR pricing breakdowns, architecture comparisons, and local SEO checklists written for Kanpur business owners and startup founders.
+              Honest INR pricing breakdowns, tech comparisons, and local SEO checklists for businesses and founders across Kanpur and Uttar Pradesh.
             </p>
           </header>
 
