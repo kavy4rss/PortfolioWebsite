@@ -1,3 +1,10 @@
+import {
+  KANPUR_PRICING_TIERS,
+  KANPUR_CUSTOM_CALLOUT,
+  MAINTENANCE_PLANS,
+  PRICING_TRANSPARENCY,
+} from './kanpurHub';
+
 export interface BlogSection {
   heading: string;
   paragraphs: string[];
@@ -45,21 +52,22 @@ export const blogPosts: BlogPost[] = [
           'If you ask five developers in Kanpur for a website quote, you will often hear prices ranging from ₹3,500 to ₹1,50,000+ with very little explanation of what you actually receive. The real cost depends on three things: whether the site is custom-engineered or template-based, how many pages and integrations you need, and whether technical SEO is built in from day one.',
         ],
         bullets: [
-          'Starter Business Website (₹8,000–₹15,000): 1–5 clean mobile-first pages, WhatsApp/call CTAs, contact form, basic on-page SEO, SSL, and 7–10 day delivery.',
-          'Business Growth Website (₹20,000–₹35,000): 6–12 custom pages, service/locality landing pages, English/Hindi bilingual option, structured JSON-LD schema, analytics, and 10–14 day delivery.',
-          'Custom Web App or E-Commerce (₹45,000+): Product catalogs, Razorpay/UPI checkout, admin dashboards, school/coaching admission workflows, or full-stack SaaS MVPs.',
+          `${KANPUR_PRICING_TIERS[0].name} (${KANPUR_PRICING_TIERS[0].price}): 1–3 clean mobile-first pages, WhatsApp/call CTAs, contact form, basic on-page meta tags, SSL, and ${KANPUR_PRICING_TIERS[0].timeline} delivery.`,
+          `${KANPUR_PRICING_TIERS[1].name} (${KANPUR_PRICING_TIERS[1].price}): 5–10 custom pages, Local SEO + JSON-LD schema (LocalBusiness/FAQPage), Google Search Console & sitemap setup, and ${KANPUR_PRICING_TIERS[1].timeline} delivery.`,
+          `${KANPUR_PRICING_TIERS[2].name} (${KANPUR_PRICING_TIERS[2].price}): Up to 15 pages/templates, product catalog, cart, Razorpay/UPI checkout, basic admin dashboard, GST-ready invoice flow, and ${KANPUR_PRICING_TIERS[2].timeline} delivery.`,
+          `${KANPUR_CUSTOM_CALLOUT.name} (${KANPUR_CUSTOM_CALLOUT.price}): Auth/logins, role-based dashboards, custom database schema, API integrations, and ${KANPUR_CUSTOM_CALLOUT.timeline} delivery.`,
         ],
       },
       {
-        heading: 'Hidden Costs Cheap Templates Often Skip',
+        heading: 'Recurring Costs vs One-Time Build Fees',
         paragraphs: [
-          'A ₹4,000 page-builder website rarely includes proper mobile image optimization, domain/DNS ownership in your name, structured schema markup, or clean security defaults. Over the next 12 months, slow mobile loading and broken plugin updates cost far more in lost phone calls than the initial discount saved.',
+          'Transparent quotes separate one-time development fees from ongoing recurring expenses. A ₹4,000 page-builder website rarely includes mobile image optimization, domain/DNS ownership in your name, structured schema markup, or clean security defaults.',
         ],
         bullets: [
-          'Domain name (.in or .com): Typically ₹500–₹1,200/year paid directly to your registrar so you own it.',
-          'Hosting: Static React/Next.js business sites often run comfortably on affordable or free-tier global edge hosting (Vercel/Netlify), whereas heavy WordPress databases need ongoing managed hosting.',
-          'SSL & Security: Modern edge hosting includes HTTPS automatically with zero plugin patching.',
-          'Content & Photography: Providing real photos of your shop, institute, clinic, or team builds stronger trust than stock photos.',
+          `Domain & Hosting (Client-Owned): ${PRICING_TRANSPARENCY.domainHosting} — registered directly in your name with zero lock-in.`,
+          `Optional Monthly Maintenance: ${MAINTENANCE_PLANS.map((m) => `${m.label} ${m.price}`).join(' | ')}.`,
+          'SSL & Security: Modern edge hosting includes HTTPS automatically with zero fragile PHP plugin patching.',
+          'Content & Photography: Real photos of your shop, institute, clinic, or team convert better than stock images.',
         ],
       },
       {
@@ -70,7 +78,7 @@ export const blogPosts: BlogPost[] = [
         bullets: [
           'Confirm 100% ownership of your domain, hosting account, and Git source repository.',
           'Ask for real mobile-friendly live examples rather than static PDF mockups.',
-          'Clarify revision rounds and milestone payments (for example, 40–50% kickoff, remainder on staging approval before launch).',
+          `${PRICING_TRANSPARENCY.revisions} Standard milestones: ${PRICING_TRANSPARENCY.milestones}`,
         ],
       },
     ],

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
+import { trackConversionEvent } from '../../lib/analytics';
 
 export default function StickyWhatsAppCta({
   label = 'Get Free Kanpur Quote on WhatsApp',
@@ -38,6 +39,7 @@ export default function StickyWhatsAppCta({
         target="_blank"
         rel="noopener noreferrer"
         tabIndex={hideNearFooter ? -1 : 0}
+        onClick={() => trackConversionEvent('sticky_whatsapp_clicked', { label })}
         className="pointer-events-auto w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-full font-semibold text-sm text-[#0B0C10] bg-[#F5C518] hover:bg-[#ffcf2d] shadow-[0_12px_36px_rgba(0,0,0,0.55)] transition-transform hover:-translate-y-0.5 min-h-[48px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0C10]"
       >
         <MessageCircle size={18} aria-hidden="true" />

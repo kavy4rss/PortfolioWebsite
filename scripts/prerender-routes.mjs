@@ -84,7 +84,7 @@ const { services } = await loadModule('src/data/services.ts');
 const { clientConcepts } = await loadModule('src/data/clientConcepts.ts');
 const { workCaseStudies } = await loadModule('src/data/work.ts');
 const { blogPosts } = await loadModule('src/data/blog.ts');
-const { KANPUR_FAQS, KANPUR_LOCALITIES, KANPUR_PRICING_TIERS } = await loadModule('src/data/kanpurHub.ts');
+const { KANPUR_FAQS, KANPUR_LOCALITIES, KANPUR_PRICING_TIERS, KANPUR_CUSTOM_CALLOUT, MAINTENANCE_PLANS, PRICING_TRANSPARENCY } = await loadModule('src/data/kanpurHub.ts');
 
 const showcaseProjects = projects.filter((p) => p.kind === 'showcase');
 const conceptProjects = projects.filter((p) => p.kind !== 'showcase');
@@ -662,8 +662,11 @@ routeConfigs.push({
                 (t) =>
                   `<tr><td>${escHtml(t.name)}</td><td>${escHtml(t.price)}</td><td>${escHtml(t.timeline)}</td><td>${escHtml(t.idealFor)}</td></tr>`
               ).join('\n              ')}
+              <tr><td>${escHtml(KANPUR_CUSTOM_CALLOUT.name)}</td><td>${escHtml(KANPUR_CUSTOM_CALLOUT.price)} (${escHtml(KANPUR_CUSTOM_CALLOUT.priceNote)})</td><td>${escHtml(KANPUR_CUSTOM_CALLOUT.timeline)}</td><td>${escHtml(KANPUR_CUSTOM_CALLOUT.idealFor)}</td></tr>
             </tbody>
           </table>
+          <p><strong>Recurring Costs (Separate):</strong> Domain &amp; Hosting ${escHtml(PRICING_TRANSPARENCY.domainHosting)} (client-owned) · Optional Maintenance: ${escHtml(MAINTENANCE_PLANS.map((m) => `${m.label} ${m.price}`).join(', '))}.</p>
+          <p>${escHtml(PRICING_TRANSPARENCY.revisions)} ${escHtml(PRICING_TRANSPARENCY.milestones)}</p>
         </section>
         <section>
           <h2>Case Studies &amp; Concept Work</h2>
@@ -960,9 +963,134 @@ ${sitemapEntries
 fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf-8');
 fs.writeFileSync(path.join(ROOT_DIR, 'public', 'sitemap.xml'), sitemapXml, 'utf-8');
 
+// Generate styled standalone dist/404.html so Vercel returns HTTP 404 with a branded recovery page
+const notFoundHtml = `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#0B0C10" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>404 — Page Not Found | Kavya Agrawal</title>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(245, 197, 24, 0.14), transparent 70%), #0B0C10;
+        color: #F5F5F7;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .card {
+        width: 100%;
+        max-width: 540px;
+        background: rgba(20, 22, 31, 0.88);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 24px;
+        padding: 36px 28px;
+        text-align: center;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+      .code {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #F5C518;
+        background: rgba(245, 197, 24, 0.12);
+        border: 1px solid rgba(245, 197, 24, 0.3);
+        padding: 6px 14px;
+        border-radius: 999px;
+        margin-bottom: 18px;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(1.8rem, 5vw, 2.5rem);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+      }
+      p {
+        margin: 0 0 28px;
+        font-size: 15px;
+        line-height: 1.6;
+        color: #B4B4C0;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+      }
+      a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 12px 20px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: opacity 0.2s ease, background 0.2s ease;
+      }
+      .primary {
+        background: #F5C518;
+        color: #0B0C10;
+      }
+      .primary:hover { opacity: 0.92; }
+      .secondary {
+        color: #FFFFFF;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        background: transparent;
+      }
+      .secondary:hover { background: rgba(255, 255, 255, 0.06); }
+      .sublinks {
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 13px;
+        color: #8D8D9A;
+      }
+      .sublinks a {
+        min-height: auto;
+        padding: 2px 6px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #D4D4DC;
+      }
+      .sublinks a:hover { color: #F5C518; }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <span class="code">Error 404</span>
+      <h1>Page Not Found</h1>
+      <p>The page you requested could not be found or may have moved. Head back to the portfolio or explore web development services in Kanpur.</p>
+      <div class="actions">
+        <a class="primary" href="/">Back to Home</a>
+        <a class="secondary" href="/web-developer-kanpur">Kanpur Web Services</a>
+      </div>
+      <div class="sublinks">
+        <a href="/projects">Projects</a> ·
+        <a href="/blog">Buyer Guides</a> ·
+        <a href="/contact">Contact</a>
+      </div>
+    </main>
+  </body>
+</html>
+`;
+fs.writeFileSync(path.join(DIST_DIR, '404.html'), notFoundHtml, 'utf-8');
+fs.writeFileSync(path.join(ROOT_DIR, 'public', '404.html'), notFoundHtml, 'utf-8');
+
 // Final build guard: ensure legacy domains never slip into any dist/ text file
 const legacyDomainRe = /kavyagrawal\.dev|kavyagrawal\.netlify\.app/i;
-for (const file of ['index.html', 'sitemap.xml', 'robots.txt', 'llms.txt', 'llms-full.txt']) {
+for (const file of ['index.html', '404.html', 'sitemap.xml', 'robots.txt', 'llms.txt', 'llms-full.txt']) {
   const full = path.join(DIST_DIR, file);
   if (fs.existsSync(full) && legacyDomainRe.test(fs.readFileSync(full, 'utf-8'))) {
     throw new Error(`Forbidden legacy domain found in dist/${file}`);

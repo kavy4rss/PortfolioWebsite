@@ -8,6 +8,7 @@
     "generate:resume": "node scripts/generate-resume.mjs",
     "test:age": "node scripts/test-age.mjs",
     "build": "node scripts/generate-resume.mjs && vite build && node scripts/prerender-routes.mjs",
+    "verify:seo": "node scripts/validate_rich_results.mjs && node scripts/verify_cleanup_pass.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

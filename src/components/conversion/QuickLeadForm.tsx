@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { MessageCircle, CheckCircle2 } from 'lucide-react';
+import { trackConversionEvent } from '../../lib/analytics';
 
 const BUSINESS_TYPES = [
   'Local Shop / Retail Store',
@@ -49,6 +50,10 @@ export default function QuickLeadForm({
 
     const url = `https://wa.me/918467078545?text=${encodeURIComponent(message)}`;
     setSentUrl(url);
+    trackConversionEvent('quick_lead_whatsapp_clicked', {
+      business_type: businessType,
+      context_label: contextLabel,
+    });
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 

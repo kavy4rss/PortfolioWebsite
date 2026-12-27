@@ -1,3 +1,5 @@
+import { KANPUR_PRICING_TIERS, KANPUR_CUSTOM_CALLOUT } from './kanpurHub';
+
 export interface ServiceFAQ {
   question: string;
   answer: string;
@@ -458,8 +460,18 @@ export const services: ServiceItem[] = [
       { title: '04 · Review & Launch', detail: 'Live staging preview, final edits, domain connection, and Google Search Console submission.' },
     ],
     packages: [
-      { tier: 'Starter (₹8,000–₹15,000)', idealFor: 'Clinics, CAs, consultants & local shops', timeline: '7–10 days', highlights: 'Up to 5 pages, WhatsApp/Call CTAs, basic SEO & SSL' },
-      { tier: 'Business Growth (₹20,000–₹35,000)', idealFor: 'Established service firms & multi-area teams', timeline: '10–14 days', highlights: '6–12 pages, bilingual option, schema & analytics' },
+      {
+        tier: `${KANPUR_PRICING_TIERS[0].name} (${KANPUR_PRICING_TIERS[0].price})`,
+        idealFor: KANPUR_PRICING_TIERS[0].idealFor,
+        timeline: KANPUR_PRICING_TIERS[0].timeline,
+        highlights: '1–3 pages, WhatsApp/Call CTAs, basic meta tags & SSL',
+      },
+      {
+        tier: `${KANPUR_PRICING_TIERS[1].name} (${KANPUR_PRICING_TIERS[1].price})`,
+        idealFor: KANPUR_PRICING_TIERS[1].idealFor,
+        timeline: KANPUR_PRICING_TIERS[1].timeline,
+        highlights: '5–10 pages, Local SEO, JSON-LD schema & Search Console setup',
+      },
     ],
     proofLinks: [
       { label: 'SGMIC Kanpur Case Study', to: '/work/sgmic-kanpur', summary: 'Delivered bilingual institutional website for Azad Nagar, Kanpur.' },
@@ -469,7 +481,7 @@ export const services: ServiceItem[] = [
     faqs: [
       {
         question: 'How much does a small business website cost in Kanpur?',
-        answer: 'Starter business websites (1–5 pages) range from ₹8,000 to ₹15,000, while larger Business Growth sites (6–12 pages with bilingual support and deeper local SEO) range from ₹20,000 to ₹35,000.',
+        answer: `${KANPUR_PRICING_TIERS[0].name} (1–3 pages) ranges from ${KANPUR_PRICING_TIERS[0].price}, while ${KANPUR_PRICING_TIERS[1].name} (5–10 pages with Local SEO and JSON-LD schema) ranges from ${KANPUR_PRICING_TIERS[1].price}.`,
       },
       {
         question: 'How long does delivery take?',
@@ -512,8 +524,18 @@ export const services: ServiceItem[] = [
       { title: '04 · Launch & Handover', detail: 'Go live with SSL, analytics, and clear instructions for updating products.' },
     ],
     packages: [
-      { tier: 'WhatsApp Catalog Store (₹20,000–₹35,000)', idealFor: 'Local retail, bakeries & cloud kitchens', timeline: '10–14 days', highlights: 'Browse catalog, cart & one-tap WhatsApp order summary' },
-      { tier: 'Custom E-Commerce (₹45,000+)', idealFor: 'Leather, textile & D2C brands shipping nationwide', timeline: '3–6 weeks', highlights: 'Razorpay/UPI checkout, inventory controls & order admin' },
+      {
+        tier: `${KANPUR_PRICING_TIERS[1].name} Catalog (${KANPUR_PRICING_TIERS[1].price})`,
+        idealFor: 'Local retail, bakeries & cloud kitchens',
+        timeline: KANPUR_PRICING_TIERS[1].timeline,
+        highlights: 'Browse catalog, cart & one-tap WhatsApp order summary',
+      },
+      {
+        tier: `${KANPUR_PRICING_TIERS[2].name} (${KANPUR_PRICING_TIERS[2].price})`,
+        idealFor: KANPUR_PRICING_TIERS[2].idealFor,
+        timeline: KANPUR_PRICING_TIERS[2].timeline,
+        highlights: 'Up to 15 pages/templates, Razorpay/UPI checkout, basic admin & GST invoice flow',
+      },
     ],
     proofLinks: [
       { label: 'ZaikeWala Concept Study', to: '/work/zaikewala', summary: 'Food brand web experience with swipeable menu and WhatsApp cart handoff.' },
@@ -566,8 +588,18 @@ export const services: ServiceItem[] = [
       { title: '04 · Launch & Search Indexing', detail: 'Deploy securely and configure Google Search Console and sitemap.' },
     ],
     packages: [
-      { tier: 'Coaching / Academy Site (₹15,000–₹25,000)', idealFor: 'Kakadeo & local coaching centres', timeline: '10–14 days', highlights: 'Courses, batch timings, inquiry form & local SEO' },
-      { tier: 'Full School Portal (₹25,000–₹45,000+)', idealFor: 'K–12 schools & colleges', timeline: '2–4 weeks', highlights: 'English/Hindi bilingual toggle, admissions hub & facility pages' },
+      {
+        tier: `Coaching / Academy (${KANPUR_PRICING_TIERS[1].price})`,
+        idealFor: 'Kakadeo & local coaching centres',
+        timeline: KANPUR_PRICING_TIERS[1].timeline,
+        highlights: 'Courses, batch timings, inquiry form & local SEO',
+      },
+      {
+        tier: `Full School / Portal (${KANPUR_PRICING_TIERS[2].price})`,
+        idealFor: 'K–12 schools & colleges',
+        timeline: KANPUR_PRICING_TIERS[2].timeline,
+        highlights: 'Bilingual toggle, admissions hub, facility pages & admin options',
+      },
     ],
     proofLinks: [
       { label: 'SGMIC Kanpur Case Study', to: '/work/sgmic-kanpur', summary: 'Live bilingual institutional portal for Azad Nagar, Kanpur (sgmic.in).' },
@@ -619,8 +651,18 @@ export const services: ServiceItem[] = [
       { title: '04 · Deployment & Ownership', detail: 'Clean production release with full repository access and handover notes.' },
     ],
     packages: [
-      { tier: 'Product Frontend / Dashboard (₹45,000+)', idealFor: 'Startups shipping a marketing site or web app UI', timeline: '2–4 weeks', highlights: 'Next.js/React, strict TypeScript, responsive UI & SEO' },
-      { tier: 'Full-Stack SaaS MVP (Custom Quote)', idealFor: 'Founders going from idea to v1 launch', timeline: '4–8 weeks', highlights: 'Auth, database, dashboards, payments & cloud deploy' },
+      {
+        tier: `${KANPUR_PRICING_TIERS[2].name} / Store (${KANPUR_PRICING_TIERS[2].price})`,
+        idealFor: 'Productized stores & marketing + catalog builds',
+        timeline: KANPUR_PRICING_TIERS[2].timeline,
+        highlights: 'Next.js/React, strict TypeScript, payments & admin workflows',
+      },
+      {
+        tier: `${KANPUR_CUSTOM_CALLOUT.name} (${KANPUR_CUSTOM_CALLOUT.price})`,
+        idealFor: KANPUR_CUSTOM_CALLOUT.idealFor,
+        timeline: KANPUR_CUSTOM_CALLOUT.timeline,
+        highlights: 'Auth, role-based dashboards, custom DB schema & API integrations',
+      },
     ],
     proofLinks: [
       { label: 'VectorCyb Case Study', to: '/work/vectorcyb', summary: 'Next.js, FastAPI, PostgreSQL & Qdrant SaaS prototype.' },
@@ -638,7 +680,7 @@ export const services: ServiceItem[] = [
       },
       {
         question: 'How do you scope and price SaaS projects?',
-        answer: 'Custom web applications and SaaS builds start at ₹45,000 and are quoted transparently by milestone after reviewing your MVP scope and integrations.',
+        answer: `${KANPUR_CUSTOM_CALLOUT.name} builds start at ${KANPUR_CUSTOM_CALLOUT.price} (${KANPUR_CUSTOM_CALLOUT.priceNote}) and are quoted transparently by milestone (50% advance, 50% on live staging approval) after reviewing your MVP scope and integrations.`,
       },
     ],
   },

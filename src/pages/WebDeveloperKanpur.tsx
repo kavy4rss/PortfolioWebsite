@@ -20,6 +20,9 @@ import {
   KANPUR_FAQS,
   KANPUR_LOCALITIES,
   KANPUR_PRICING_TIERS,
+  KANPUR_CUSTOM_CALLOUT,
+  MAINTENANCE_PLANS,
+  PRICING_TRANSPARENCY,
 } from '../data/kanpurHub';
 import {
   breadcrumbSchema,
@@ -336,6 +339,102 @@ export default function WebDeveloperKanpur() {
                   </a>
                 </article>
               ))}
+            </div>
+
+            {/* 4th Callout: Custom Web App / SaaS */}
+            <div
+              className="mt-6 rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+              style={{
+                background: 'rgba(20, 22, 31, 0.85)',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+              }}
+            >
+              <div>
+                <div className="flex flex-wrap items-center gap-3 mb-2">
+                  <h3 className="font-display font-bold text-xl sm:text-2xl text-white">
+                    {KANPUR_CUSTOM_CALLOUT.name}
+                  </h3>
+                  <span className="font-display font-bold text-xl text-[#F5C518]">
+                    {KANPUR_CUSTOM_CALLOUT.price}{' '}
+                    <span className="text-xs font-medium text-[#A0A0AA]">
+                      ({KANPUR_CUSTOM_CALLOUT.priceNote})
+                    </span>
+                  </span>
+                </div>
+                <p className="text-sm text-[#B4B4C0] mb-3">
+                  {KANPUR_CUSTOM_CALLOUT.idealFor} · Delivery: {KANPUR_CUSTOM_CALLOUT.timeline}
+                </p>
+                <div className="flex flex-wrap gap-x-5 gap-y-2">
+                  {KANPUR_CUSTOM_CALLOUT.features.map((feat) => (
+                    <span key={feat} className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-[#D4D4DC]">
+                      <CheckCircle2 size={14} className="text-[#F5C518] shrink-0" aria-hidden="true" />
+                      {feat}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <a
+                href={`https://wa.me/918467078545?text=${encodeURIComponent(
+                  `Hi Kavya, I'd like a scoped quote for ${KANPUR_CUSTOM_CALLOUT.name} (${KANPUR_CUSTOM_CALLOUT.price}).`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-white border border-white/25 hover:bg-white/5 transition-colors min-h-[48px]"
+              >
+                Request Scoped Quote
+                <ArrowRight size={15} aria-hidden="true" />
+              </a>
+            </div>
+
+            {/* Included vs Not Included Transparency Block */}
+            <div
+              className="mt-6 rounded-3xl p-6 sm:p-7 grid grid-cols-1 md:grid-cols-2 gap-6"
+              style={{
+                background: 'rgba(11, 12, 16, 0.72)',
+                border: '1px solid rgba(255, 255, 255, 0.08)',
+              }}
+            >
+              <div>
+                <h3 className="font-display font-bold text-base text-white mb-3">
+                  Included in Every One-Time Build
+                </h3>
+                <ul className="space-y-2 text-sm text-[#C8C8D2]">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 size={15} className="text-[#F5C518] shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>100% ownership of source code, domain, and hosting accounts</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 size={15} className="text-[#F5C518] shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{PRICING_TRANSPARENCY.revisions}</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 size={15} className="text-[#F5C518] shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{PRICING_TRANSPARENCY.milestones}</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="font-display font-bold text-base text-white mb-3">
+                  Separate Recurring Costs (Optional / Client-Owned)
+                </h3>
+                <ul className="space-y-2 text-sm text-[#C8C8D2]">
+                  <li>
+                    <strong className="text-white">Domain &amp; Hosting:</strong>{' '}
+                    {PRICING_TRANSPARENCY.domainHosting} (paid directly to your registrar/host)
+                  </li>
+                  {MAINTENANCE_PLANS.map((plan) => (
+                    <li key={plan.label}>
+                      <strong className="text-white">Maintenance ({plan.label}):</strong>{' '}
+                      {plan.price}
+                    </li>
+                  ))}
+                  <li className="text-xs text-[#A0A0AA]">
+                    Paid third-party APIs, SMS credits, or premium stock licenses are billed directly at cost.
+                  </li>
+                </ul>
+              </div>
             </div>
           </section>
 

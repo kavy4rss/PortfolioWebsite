@@ -1,0 +1,32 @@
+name: SEO & Build QA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build & prerender
+        run: npm run build
+
+      - name: Validate JSON-LD structured data
+        run: node scripts/validate_rich_results.mjs
+
+      - name: Verify NAP, sitemap 1:1, 404.html & Vercel routing
+        run: node scripts/verify_cleanup_pass.mjs

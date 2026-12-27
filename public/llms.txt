@@ -6,7 +6,7 @@ Kavya Agrawal designs and ships fast business websites, custom software, multi-t
 
 ## Primary Local & Niche Services
 
-- [Website Developer in Kanpur](https://kavyagrawal.vercel.app/web-developer-kanpur): Local hub with INR pricing tiers, 60-second cost estimator, Kanpur service areas, case studies, and buyer FAQs.
+- [Website Developer in Kanpur](https://kavyagrawal.vercel.app/web-developer-kanpur): Local hub with transparent INR pricing (Starter Presence ₹8,000–₹15,000, Business Growth ₹22,000–₹35,000, E-Commerce ₹45,000–₹85,000, Custom Web App/SaaS ₹75,000+), optional maintenance (₹1,000–₹3,000/mo), client-owned hosting (₹3,000–₹8,000/yr), 60-second cost estimator, Kanpur service areas, case studies, and buyer FAQs.
 - [Business Website Development in Kanpur](https://kavyagrawal.vercel.app/services/business-website-kanpur): Custom mobile-first sites for shops, clinics, CAs, and local service businesses.
 - [E-Commerce Website Development in Kanpur](https://kavyagrawal.vercel.app/services/ecommerce-website-kanpur): Leather, textile, retail, and food stores with Razorpay/UPI & WhatsApp ordering.
 - [School & Coaching Website Development in Kanpur](https://kavyagrawal.vercel.app/services/school-coaching-website-kanpur): Schools & Kakadeo coaching portals backed by the SGMIC Azad Nagar case study.
