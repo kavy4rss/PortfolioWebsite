@@ -31,7 +31,7 @@ export const PHONE = profile.phoneSchema;
 export const PHONE_DISPLAY = profile.phone;
 export const PHONE_HREF = profile.phoneHref;
 export const LOCATION = {
-  street:  '',
+  street:  profile.locality || 'Kalyanpur',
   city:    profile.city,
   region:  profile.region,
   postalCode: profile.postalCode,
@@ -97,7 +97,7 @@ export const DEFAULT_DESCRIPTION =
   'Kavya Agrawal is a website and software developer in Kanpur building fast React, Next.js, Flutter & B2B SaaS apps. Call +91 84670 78545 for a quote.';
 
 // ── Primary Host ──────────────────────────────────────────────────
-export const PRIMARY_URL = 'https://kavyagrawal.vercel.app';
+export const PRIMARY_URL = SITE_URL;
 
 // ── knowsAbout (Person & Organization JSON-LD) ───────────────────
 export const KNOWS_ABOUT = [

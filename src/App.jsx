@@ -21,6 +21,10 @@ const TermsOfService = lazy(() => import('./pages/TermsOfService'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const ClientConcepts = lazy(() => import('./pages/ClientConcepts'));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
+const WebDeveloperKanpur = lazy(() => import('./pages/WebDeveloperKanpur'));
+const WorkDetail = lazy(() => import('./pages/WorkDetail'));
+const BlogIndex = lazy(() => import('./pages/BlogIndex'));
+const BlogPost = lazy(() => import('./pages/BlogPost'));
 
 function AppRoutes() {
   const location = useLocation();
@@ -79,6 +83,38 @@ function AppRoutes() {
                 <Suspense fallback={<div className="min-h-[100svh]" />}>
                   <ServiceDetail />
                 </Suspense>
+              </PageTransition>
+            }
+          />
+          <Route
+            path="/web-developer-kanpur"
+            element={
+              <PageTransition>
+                <WebDeveloperKanpur />
+              </PageTransition>
+            }
+          />
+          <Route
+            path="/work/:slug"
+            element={
+              <PageTransition>
+                <WorkDetail />
+              </PageTransition>
+            }
+          />
+          <Route
+            path="/blog"
+            element={
+              <PageTransition>
+                <BlogIndex />
+              </PageTransition>
+            }
+          />
+          <Route
+            path="/blog/:slug"
+            element={
+              <PageTransition>
+                <BlogPost />
               </PageTransition>
             }
           />

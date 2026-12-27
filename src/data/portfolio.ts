@@ -40,6 +40,14 @@ export interface PortfolioEducationEntry {
   color: string;
 }
 
+// Single canonical origin constant (set VITE_SITE_URL env var when migrating domains)
+const rawSiteUrl =
+  (typeof import.meta !== 'undefined' &&
+    (import.meta as { env?: Record<string, string | undefined> }).env?.VITE_SITE_URL) ||
+  (typeof process !== 'undefined' && process.env?.VITE_SITE_URL) ||
+  'https://kavyagrawal.vercel.app';
+export const SITE_URL = rawSiteUrl.replace(/\/+$/, '');
+
 export const portfolio = {
   showAge: true,
   profile: {
@@ -50,12 +58,13 @@ export const portfolio = {
     headline: 'Website and Software Developer',
     jobTitle: 'Full-Stack Software, Website & B2B SaaS Developer',
     city: 'Kanpur',
+    locality: 'Kalyanpur',
     region: 'Uttar Pradesh',
-    postalCode: '208001',
+    postalCode: '208026',
     country: 'IN',
     countryName: 'India',
-    shortLocation: 'Kanpur, Uttar Pradesh, India',
-    location: 'Kanpur, Uttar Pradesh 208001, India',
+    shortLocation: 'Kalyanpur, Kanpur, Uttar Pradesh, India',
+    location: 'Kalyanpur, Kanpur, Uttar Pradesh 208026, India',
     latitude: 26.4499,
     longitude: 80.3319,
     email: 'kavyagrawalrss@gmail.com',
@@ -64,7 +73,7 @@ export const portfolio = {
     phoneHref: 'tel:+918467078545',
     hours: 'Mon–Sat · 9:00 AM – 8:00 PM IST',
     availability: 'Open to Kanpur local projects, freelance contracts & full-time roles',
-    portfolioUrl: 'https://kavyagrawal.vercel.app',
+    portfolioUrl: SITE_URL,
     links: {
       github: 'https://github.com/kavy4rss',
       linkedin: 'https://www.linkedin.com/in/kavy-agrawal-471739367/',

@@ -22,7 +22,7 @@
 2. Input Address:
    - **City**: Kanpur
    - **State**: Uttar Pradesh
-   - **PIN Code**: 208001
+   - **PIN Code**: 208026
    - **Country**: India
 3. Set Geo-Coordinates in Google Maps pin dropper to match JSON-LD (`26.4499, 80.3319`).
 4. Phone Number: Match the telephone string specified in your `LocalBusiness` schema (`+91-XXXXXXXXXX`).

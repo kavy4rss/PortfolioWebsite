@@ -77,6 +77,21 @@ export default function ProjectDetail() {
             <ArrowLeft size={15} /> Back to Projects
           </motion.button>
 
+          {/* Technical build vs business case study cross-link */}
+          {project.slug === 'vectorcyb' && (
+            <div className="mb-8 rounded-2xl p-4 border border-[#F5C518]/25 bg-[#F5C518]/[0.06] flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm text-[#E4E4EC]">
+                This page covers technical build specs. Looking for product strategy &amp; architecture positioning?
+              </p>
+              <Link
+                to="/work/vectorcyb"
+                className="text-sm font-semibold text-[#F5C518] hover:text-white transition-colors whitespace-nowrap"
+              >
+                Read Case Study →
+              </Link>
+            </div>
+          )}
+
           {/* Project Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}

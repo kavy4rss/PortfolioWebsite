@@ -415,6 +415,233 @@ export const services: ServiceItem[] = [
       },
     ],
   },
+  {
+    slug: 'business-website-kanpur',
+    shortTitle: 'Business Website Kanpur',
+    title: 'Business Website Developer in Kanpur',
+    heroEyebrow: 'Kanpur Business Websites',
+    h1: 'Custom Business Website Design in Kanpur',
+    metaTitle: 'Business Website Developer in Kanpur | Kavya Agrawal',
+    metaDescription:
+      'Custom, mobile-first websites for Kanpur shops, clinics, CAs, and local service businesses with WhatsApp leads and local SEO.',
+    schemaName: 'Business Website Design in Kanpur — Kavya Agrawal',
+    serviceType: 'Business Website Development',
+    areaServed: ['Kanpur', 'Kanpur Nagar', 'Kalyanpur', 'Swaroop Nagar', 'Civil Lines', 'Govind Nagar', 'Uttar Pradesh'],
+    leadSummary:
+      'Clean, fast-loading websites tailored for Kanpur shops, clinics, chartered accountants, real-estate advisors, and local service businesses—built to convert phone and WhatsApp visitors without template bloat.',
+    overviewParagraphs: [
+      'Local buyers in Kanpur decide within seconds whether your business looks credible. A sluggish WordPress template with tiny text, broken forms, and buried phone numbers sends customers straight back to Google.',
+      'I build purposeful business websites with clear service pages, prominent call and WhatsApp buttons, local schema markup, and full ownership of your domain, hosting, and source code.',
+    ],
+    deliverables: [
+      {
+        title: 'Mobile-First Responsive Design',
+        detail: 'Layouts engineered for everyday Android and iPhone screens with legible typography and comfortable tap targets.',
+      },
+      {
+        title: 'Direct Call & WhatsApp Lead Capture',
+        detail: 'Sticky call/WhatsApp triggers and concise quote forms so inquiries arrive directly on your phone.',
+      },
+      {
+        title: 'Local SEO & Schema Foundation',
+        detail: 'Clean heading structure, Kanpur service-area context, XML sitemap, and LocalBusiness JSON-LD.',
+      },
+      {
+        title: 'Ownership & Edge Hosting Setup',
+        detail: 'Domain in your name, HTTPS enabled by default, and fast global edge deployment with zero plugin patching.',
+      },
+    ],
+    processSteps: [
+      { title: '01 · Discovery Call', detail: 'Brief call or Kanpur meeting to gather services, photos, and target customer areas.' },
+      { title: '02 · Copy & Layout Draft', detail: 'Clear structure putting trust signals, services, and CTAs upfront.' },
+      { title: '03 · Build & SEO Wiring', detail: 'Clean React/TypeScript build, compressed WebP images, and metadata/schema setup.' },
+      { title: '04 · Review & Launch', detail: 'Live staging preview, final edits, domain connection, and Google Search Console submission.' },
+    ],
+    packages: [
+      { tier: 'Starter (₹8,000–₹15,000)', idealFor: 'Clinics, CAs, consultants & local shops', timeline: '7–10 days', highlights: 'Up to 5 pages, WhatsApp/Call CTAs, basic SEO & SSL' },
+      { tier: 'Business Growth (₹20,000–₹35,000)', idealFor: 'Established service firms & multi-area teams', timeline: '10–14 days', highlights: '6–12 pages, bilingual option, schema & analytics' },
+    ],
+    proofLinks: [
+      { label: 'SGMIC Kanpur Case Study', to: '/work/sgmic-kanpur', summary: 'Delivered bilingual institutional website for Azad Nagar, Kanpur.' },
+      { label: 'ZaikeWala Concept Study', to: '/work/zaikewala', summary: 'Kalyanpur, Kanpur food brand concept with live hours and WhatsApp flow.' },
+    ],
+    techStack: ['React 18', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Local SEO', 'JSON-LD'],
+    faqs: [
+      {
+        question: 'How much does a small business website cost in Kanpur?',
+        answer: 'Starter business websites (1–5 pages) range from ₹8,000 to ₹15,000, while larger Business Growth sites (6–12 pages with bilingual support and deeper local SEO) range from ₹20,000 to ₹35,000.',
+      },
+      {
+        question: 'How long does delivery take?',
+        answer: 'Most business websites launch within 7 to 14 days once your basic content, services list, and photos are shared.',
+      },
+      {
+        question: 'Can we meet in person in Kanpur or coordinate on WhatsApp?',
+        answer: 'Yes. I am based in Kalyanpur, Kanpur and available for both in-person consultations across Kanpur and fast WhatsApp coordination.',
+      },
+    ],
+  },
+  {
+    slug: 'ecommerce-website-kanpur',
+    shortTitle: 'E-Commerce Website Kanpur',
+    title: 'E-Commerce Website Developer in Kanpur',
+    heroEyebrow: 'Kanpur Retail & D2C Commerce',
+    h1: 'Custom E-Commerce Websites in Kanpur with UPI & Razorpay',
+    metaTitle: 'E-Commerce Website Developer in Kanpur | UPI & Razorpay',
+    metaDescription:
+      'Build fast online stores in Kanpur for leather, textile, retail, and food brands with Razorpay/UPI checkout and WhatsApp ordering.',
+    schemaName: 'E-Commerce Website Development in Kanpur — Kavya Agrawal',
+    serviceType: 'E-Commerce Development',
+    areaServed: ['Kanpur', 'Jajmau', 'Panki Industrial Area', 'Kidwai Nagar', 'Govind Nagar', 'Uttar Pradesh', 'India'],
+    leadSummary:
+      'Commission-free online stores built for Kanpur leather exporters, textile sellers, retail stores, and food kitchens—featuring fast mobile product browsing, Razorpay/UPI checkout, and WhatsApp order confirmation.',
+    overviewParagraphs: [
+      'Selling only through marketplaces or chat messages squeezes margins and makes repeat ordering messy. A custom storefront puts your brand, catalog, and customer relationships directly under your control.',
+      'Depending on your stage, we can build a lean WhatsApp-order storefront for fast local sales or a full Razorpay/UPI online store with category filters, cart management, and shipping details.',
+    ],
+    deliverables: [
+      { title: 'Fast Mobile Catalog & Filters', detail: 'Quick category browsing, clean product cards, and compressed WebP product imagery.' },
+      { title: 'UPI, Razorpay & WhatsApp Checkout', detail: 'Support direct Razorpay/UPI payments, COD confirmation, or instant WhatsApp cart handoffs.' },
+      { title: 'Stock & Order Clarity', detail: 'Structured product variants, SKU tracking, and clean order summary notifications.' },
+      { title: 'Product SEO Foundations', detail: 'Readable URLs, descriptive image alt text, Open Graph sharing cards, and clean category structure.' },
+    ],
+    processSteps: [
+      { title: '01 · Catalog & Payment Planning', detail: 'Define categories, variants, shipping zones, and UPI/Razorpay or WhatsApp checkout flow.' },
+      { title: '02 · Storefront UX & Cart', detail: 'Mobile-first shopping flow designed to cut drop-offs between product view and order.' },
+      { title: '03 · Payment & Order Wiring', detail: 'Test Razorpay/UPI webhooks or WhatsApp order handoff end-to-end.' },
+      { title: '04 · Launch & Handover', detail: 'Go live with SSL, analytics, and clear instructions for updating products.' },
+    ],
+    packages: [
+      { tier: 'WhatsApp Catalog Store (₹20,000–₹35,000)', idealFor: 'Local retail, bakeries & cloud kitchens', timeline: '10–14 days', highlights: 'Browse catalog, cart & one-tap WhatsApp order summary' },
+      { tier: 'Custom E-Commerce (₹45,000+)', idealFor: 'Leather, textile & D2C brands shipping nationwide', timeline: '3–6 weeks', highlights: 'Razorpay/UPI checkout, inventory controls & order admin' },
+    ],
+    proofLinks: [
+      { label: 'ZaikeWala Concept Study', to: '/work/zaikewala', summary: 'Food brand web experience with swipeable menu and WhatsApp cart handoff.' },
+      { label: 'Craft Stock Manager', to: '/projects/craftstockmanager', summary: 'Offline-first browser inventory & FIFO batch demo.' },
+    ],
+    techStack: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Razorpay / UPI', 'WhatsApp Ordering'],
+    faqs: [
+      {
+        question: 'Can customers pay via UPI, PhonePe, Google Pay, and cards?',
+        answer: 'Yes. Custom e-commerce builds integrate Razorpay or Stripe to support UPI apps, debit/credit cards, and netbanking seamlessly.',
+      },
+      {
+        question: 'Can small Kanpur stores start with WhatsApp ordering before full online checkout?',
+        answer: 'Absolutely. Many local retailers and food kitchens start with a fast catalog + cart that sends structured order details straight to WhatsApp with zero payment-gateway fees.',
+      },
+      {
+        question: 'Do you support pan-India shipping setups?',
+        answer: 'Yes. Checkout forms can capture PIN codes, delivery addresses, and tiered shipping rates suitable for shipping across Uttar Pradesh and India.',
+      },
+    ],
+  },
+  {
+    slug: 'school-coaching-website-kanpur',
+    shortTitle: 'School & Coaching Sites',
+    title: 'School & Coaching Institute Website Developer in Kanpur',
+    heroEyebrow: 'Kanpur Education Portals',
+    h1: 'School & Kakadeo Coaching Institute Websites in Kanpur',
+    metaTitle: 'School & Coaching Website Developer Kanpur',
+    metaDescription:
+      'Bilingual websites and admission portals for Kanpur schools and Kakadeo coaching institutes. Backed by the live SGMIC Azad Nagar case study.',
+    schemaName: 'School & Coaching Website Development in Kanpur — Kavya Agrawal',
+    serviceType: 'Educational Website Development',
+    areaServed: ['Kanpur', 'Azad Nagar', 'Kakadeo', 'Kalyanpur', 'Shastri Nagar', 'Swaroop Nagar', 'Uttar Pradesh'],
+    leadSummary:
+      'Trust-building websites and admission portals designed for Kanpur schools and Kakadeo coaching institutes—with English/Hindi bilingual support, batch/course clarity, and direct inquiry forms.',
+    overviewParagraphs: [
+      'Parents and students comparing schools in Azad Nagar or JEE/NEET/competitive exam coaching in Kakadeo check websites on their phones before visiting campus. Clear course structures, real campus photos, faculty info, and straightforward admission steps make a measurable difference.',
+      'This service is backed by real local delivery: the official bilingual website for Saraswati Gyan Mandir Inter College (SGMIC) in Azad Nagar, Kanpur.',
+    ],
+    deliverables: [
+      { title: 'English & Hindi Bilingual Support', detail: 'Smooth language switching so both parents and students navigate comfortably.' },
+      { title: 'Admissions & Batch Inquiry Flow', detail: 'Clear step-by-step admission guides, document checklists, and mobile-friendly inquiry forms.' },
+      { title: 'Facilities, Faculty & Notice Sections', detail: 'Structured showcases for labs, libraries, classrooms, results, and announcements.' },
+      { title: 'Local Search Readiness', detail: 'Clean institutional metadata for locality-specific searches across Kanpur.' },
+    ],
+    processSteps: [
+      { title: '01 · Content & Campus Gathering', detail: 'Collect courses/classes, admission rules, campus photos, and contact numbers.' },
+      { title: '02 · Information Architecture', detail: 'Organize pages so parents find admissions, facilities, and directions in two taps.' },
+      { title: '03 · Bilingual Build & Forms', detail: 'Build responsive frontend, language switcher, and validated admission inquiry forms.' },
+      { title: '04 · Launch & Search Indexing', detail: 'Deploy securely and configure Google Search Console and sitemap.' },
+    ],
+    packages: [
+      { tier: 'Coaching / Academy Site (₹15,000–₹25,000)', idealFor: 'Kakadeo & local coaching centres', timeline: '10–14 days', highlights: 'Courses, batch timings, inquiry form & local SEO' },
+      { tier: 'Full School Portal (₹25,000–₹45,000+)', idealFor: 'K–12 schools & colleges', timeline: '2–4 weeks', highlights: 'English/Hindi bilingual toggle, admissions hub & facility pages' },
+    ],
+    proofLinks: [
+      { label: 'SGMIC Kanpur Case Study', to: '/work/sgmic-kanpur', summary: 'Live bilingual institutional portal for Azad Nagar, Kanpur (sgmic.in).' },
+    ],
+    techStack: ['HTML5', 'React', 'Next.js', 'Tailwind CSS', 'Web3Forms', 'Bilingual i18n', 'Local SEO'],
+    faqs: [
+      {
+        question: 'Can our school website work in both English and Hindi?',
+        answer: 'Yes. Just like the live SGMIC Azad Nagar Kanpur portal, we can build clean English and Hindi switching across your core informational and admission pages.',
+      },
+      {
+        question: 'Can parents submit admission inquiries directly online?',
+        answer: 'Yes. Every site includes a validated, spam-protected inquiry form plus direct phone and WhatsApp buttons.',
+      },
+      {
+        question: 'Do you build websites for coaching institutes in Kakadeo and Kalyanpur?',
+        answer: 'Yes. I work directly with coaching centres, tuition academies, and schools across Kakadeo, Kalyanpur, Azad Nagar, Shastri Nagar, and wider Kanpur.',
+      },
+    ],
+  },
+  {
+    slug: 'nextjs-saas-developer-india',
+    shortTitle: 'Next.js & SaaS India',
+    title: 'Next.js & Full-Stack SaaS Developer in India',
+    heroEyebrow: 'National & Remote Engineering',
+    h1: 'Freelance Next.js & Full-Stack SaaS Developer in India',
+    metaTitle: 'Next.js & SaaS Developer India | Kavya Agrawal',
+    metaDescription:
+      'Hire a remote freelance Next.js, React, TypeScript, and full-stack SaaS developer in India for MVPs, dashboards, and AI web apps.',
+    schemaName: 'Next.js & Full-Stack SaaS Development India — Kavya Agrawal',
+    serviceType: 'SaaS & Web Application Development',
+    areaServed: ['India', 'Kanpur', 'Lucknow', 'Delhi NCR', 'Bengaluru', 'Mumbai', 'Worldwide'],
+    leadSummary:
+      'Remote product engineering for Indian startups and global founders needing clean Next.js App Router applications, TypeScript dashboards, REST/FastAPI backends, and maintainable SaaS MVPs.',
+    overviewParagraphs: [
+      'Early-stage teams need reliable engineering velocity without agency handoffs or messy prototypes that have to be rewritten three months later. I write strict TypeScript, modular UI systems, and clean database schemas built for real iteration.',
+      'From multi-tenant SaaS layouts like VectorCyb to interactive browser tools like FreelanceCRM and Craft Stock Manager, every engagement delivers full Git ownership and clear technical documentation.',
+    ],
+    deliverables: [
+      { title: 'React / Next.js App Router Frontends', detail: 'Type-safe UI systems, accessible components, SSR/SSG optimization, and clean Core Web Vitals.' },
+      { title: 'Backend & Database Architecture', detail: 'Node.js, Python FastAPI, PostgreSQL, Supabase/Firebase auth, and clean validation boundaries.' },
+      { title: 'Payments & AI Workflows', detail: 'Razorpay/Stripe integration patterns and Gemini/vector-search API endpoints.' },
+      { title: 'Direct Remote Collaboration', detail: 'Transparent GitHub PRs, Vercel staging previews, and crisp weekly milestones across IST and global time zones.' },
+    ],
+    processSteps: [
+      { title: '01 · Spec & Architecture Review', detail: 'Clarify MVP scope, user roles, data model, and third-party integrations.' },
+      { title: '02 · Iterative Builds', detail: 'Ship working vertical slices early onto live Vercel preview URLs.' },
+      { title: '03 · QA & Hardening', detail: 'Type checks, responsive testing, SEO/security headers, and error handling.' },
+      { title: '04 · Deployment & Ownership', detail: 'Clean production release with full repository access and handover notes.' },
+    ],
+    packages: [
+      { tier: 'Product Frontend / Dashboard (₹45,000+)', idealFor: 'Startups shipping a marketing site or web app UI', timeline: '2–4 weeks', highlights: 'Next.js/React, strict TypeScript, responsive UI & SEO' },
+      { tier: 'Full-Stack SaaS MVP (Custom Quote)', idealFor: 'Founders going from idea to v1 launch', timeline: '4–8 weeks', highlights: 'Auth, database, dashboards, payments & cloud deploy' },
+    ],
+    proofLinks: [
+      { label: 'VectorCyb Case Study', to: '/work/vectorcyb', summary: 'Next.js, FastAPI, PostgreSQL & Qdrant SaaS prototype.' },
+      { label: 'FreelanceCRM Showcase', to: '/projects/freelancer-crm', summary: 'Auth-gated React/TypeScript CRM demo.' },
+    ],
+    techStack: ['Next.js', 'React 18', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Python / FastAPI', 'PostgreSQL', 'Qdrant'],
+    faqs: [
+      {
+        question: 'Do you collaborate remotely with startups across India and abroad?',
+        answer: 'Yes. Based in Kanpur (IST), I work smoothly with remote founders across Bengaluru, Delhi NCR, Mumbai, and international time zones via GitHub, Slack/WhatsApp, and regular video check-ins.',
+      },
+      {
+        question: 'Do I get full ownership of the codebase and deployments?',
+        answer: 'Always. All work is committed directly to your Git repository with clean README documentation and deployments connected to your own cloud accounts.',
+      },
+      {
+        question: 'How do you scope and price SaaS projects?',
+        answer: 'Custom web applications and SaaS builds start at ₹45,000 and are quoted transparently by milestone after reviewing your MVP scope and integrations.',
+      },
+    ],
+  },
 ];
 
 export function getServiceBySlug(slug: string): ServiceItem | undefined {

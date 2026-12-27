@@ -38,6 +38,19 @@ const ROUTE_LASTMOD = {
   '/services/website-development-kanpur': '2026-12-23',
   '/services/app-development-kanpur': '2026-12-23',
   '/services/saas-development': '2026-12-23',
+  '/services/business-website-kanpur': '2026-12-27',
+  '/services/ecommerce-website-kanpur': '2026-12-27',
+  '/services/school-coaching-website-kanpur': '2026-12-27',
+  '/services/nextjs-saas-developer-india': '2026-12-27',
+  '/web-developer-kanpur': '2026-12-27',
+  '/work/sgmic-kanpur': '2026-12-27',
+  '/work/rk-tourist-bus': '2026-12-27',
+  '/work/vectorcyb': '2026-12-27',
+  '/work/zaikewala': '2026-12-27',
+  '/blog': '2026-12-27',
+  '/blog/website-development-cost-kanpur': '2026-12-27',
+  '/blog/nextjs-vs-wordpress-kanpur': '2026-12-27',
+  '/blog/kanpur-google-maps-ranking-guide': '2026-12-27',
   '/projects/vectorcyb': '2026-12-23',
   '/projects/freelancer-crm': '2026-12-19',
   '/projects/signal-scout': '2026-12-23',
@@ -55,6 +68,7 @@ function getLastModDate(routePath) {
 const { SITE_URL, EMAIL, PHONE_DISPLAY, OG_IMAGES } = await loadModule('src/seo.config.js');
 const { projects } = await loadModule('src/data/projects.js');
 const {
+  blogPostingSchema,
   breadcrumbSchema,
   clientConceptsCollectionSchema,
   faqSchema,
@@ -64,9 +78,13 @@ const {
   serviceSchema,
   softwareApplicationSchema,
   organizationSchema,
+  workCaseStudySchema,
 } = await loadModule('src/lib/schema.js');
 const { services } = await loadModule('src/data/services.ts');
 const { clientConcepts } = await loadModule('src/data/clientConcepts.ts');
+const { workCaseStudies } = await loadModule('src/data/work.ts');
+const { blogPosts } = await loadModule('src/data/blog.ts');
+const { KANPUR_FAQS, KANPUR_LOCALITIES, KANPUR_PRICING_TIERS } = await loadModule('src/data/kanpurHub.ts');
 
 const showcaseProjects = projects.filter((p) => p.kind === 'showcase');
 const conceptProjects = projects.filter((p) => p.kind !== 'showcase');
@@ -111,11 +129,14 @@ const navHtml = `
 
 const footerHtml = `
       <footer>
-        <p>&copy; 2026 Kavya Agrawal — Kanpur, Uttar Pradesh 208001, India. Phone: <a href="tel:+918467078545">${PHONE_DISPLAY}</a> | <a href="/contact">Contact Form</a></p>
+        <p>&copy; 2026 Kavya Agrawal — Kalyanpur, Kanpur, Uttar Pradesh 208026, India. Phone: <a href="tel:+918467078545">${PHONE_DISPLAY}</a> | <a href="/contact">Contact Form</a></p>
         <nav aria-label="Footer navigation">
-          <a href="/services/website-development-kanpur">Website Development Kanpur</a> |
-          <a href="/services/app-development-kanpur">App Development Kanpur</a> |
-          <a href="/services/saas-development">SaaS Development</a> |
+          <a href="/web-developer-kanpur">Website Developer in Kanpur</a> |
+          <a href="/services/business-website-kanpur">Business Websites</a> |
+          <a href="/services/ecommerce-website-kanpur">E-Commerce</a> |
+          <a href="/services/school-coaching-website-kanpur">School &amp; Coaching Portals</a> |
+          <a href="/services/nextjs-saas-developer-india">Next.js &amp; SaaS India</a> |
+          <a href="/blog">Buyer Guides</a> |
           <a href="/projects">Projects</a> |
           <a href="/client-concepts">Client Concepts</a> |
           <a href="/clients">Clients</a> |
@@ -194,6 +215,12 @@ function buildRouteDocument(baseHtml, routeConfig) {
 }
 
 let baseHtml = fs.readFileSync(DIST_INDEX, 'utf-8');
+
+// Allow one-env-var domain migration via VITE_SITE_URL (defaults to https://kavyagrawal.vercel.app)
+const DEFAULT_SITE_URL = 'https://kavyagrawal.vercel.app';
+if (SITE_URL !== DEFAULT_SITE_URL) {
+  baseHtml = baseHtml.split(DEFAULT_SITE_URL).join(SITE_URL);
+}
 
 // Inline main stylesheet (~8.8 kB gzip) to eliminate render-blocking CSS request with zero FOUC/CLS
 const cssLinkMatch = baseHtml.match(/<link\s+rel="stylesheet"[^>]*href="(\/assets\/index-[^"]+\.css)"[^>]*>/i);
@@ -429,7 +456,7 @@ const routeConfigs = [
             <li><strong>Name:</strong> Kavya Agrawal</li>
             <li><strong>Phone:</strong> <a href="tel:+918467078545">${PHONE_DISPLAY}</a></li>
             <li><strong>Email:</strong> Available via the <a href="/contact">contact form</a> (protected from scrapers)</li>
-            <li><strong>Location:</strong> Kanpur, Uttar Pradesh 208001, India</li>
+            <li><strong>Location:</strong> Kalyanpur, Kanpur, Uttar Pradesh 208026, India</li>
             <li><strong>Hours:</strong> Mon–Sat · 9:00 AM – 8:00 PM IST</li>
             <li><strong>Availability:</strong> Open to Kanpur local projects, freelance contracts, and full-time roles.</li>
           </ul>
@@ -529,7 +556,7 @@ for (const svc of services) {
     schemas: [
       serviceSchema(svc),
       professionalServiceSchema(),
-      faqSchema(svc.faqs),
+      faqSchema(svc.faqs, `${SITE_URL}/services/${svc.slug}#faq`),
       breadcrumbSchema([
         { name: 'Home', url: `${SITE_URL}/` },
         { name: svc.shortTitle, url: `${SITE_URL}/services/${svc.slug}` },
@@ -587,8 +614,199 @@ for (const svc of services) {
         </section>
         <section>
           <h2>Start Your Project</h2>
-          <p>Kavya Agrawal · Kanpur, Uttar Pradesh — Call <a href="tel:+918467078545">${PHONE_DISPLAY}</a> or <a href="/contact">send your project brief</a>.</p>
+          <p>Kavya Agrawal · Kalyanpur, Kanpur, Uttar Pradesh 208026 — Call <a href="tel:+918467078545">${PHONE_DISPLAY}</a> or <a href="/contact">send your project brief</a>.</p>
         </section>`,
+  });
+}
+
+// Primary Local Money Page: /web-developer-kanpur
+routeConfigs.push({
+  routePath: '/web-developer-kanpur',
+  title: 'Website Developer in Kanpur | Freelance Web Designer',
+  description:
+    'Hire Kavya Agrawal, a freelance website developer in Kalyanpur, Kanpur. Fast React/Next.js business sites, e-commerce, school portals & local SEO.',
+  ogImage: OG_IMAGES['website-development-kanpur'].url,
+  ogImageAlt: OG_IMAGES['website-development-kanpur'].alt,
+  priority: '0.98',
+  changefreq: 'weekly',
+  sources: ['src/pages/WebDeveloperKanpur.tsx', 'src/data/kanpurHub.ts'],
+  schemas: [
+    professionalServiceSchema(),
+    faqSchema(KANPUR_FAQS, `${SITE_URL}/web-developer-kanpur#faq`),
+    breadcrumbSchema([
+      { name: 'Home', url: `${SITE_URL}/` },
+      { name: 'Website Developer in Kanpur', url: `${SITE_URL}/web-developer-kanpur` },
+    ]),
+  ],
+  mainHtml: `
+        <section>
+          <h1>Website Developer in Kanpur Built for Real Business Inquiries</h1>
+          <p>Kavya Agrawal is a freelance web developer and full-stack engineer based in Kalyanpur, Kanpur (208026). Fast React and Next.js business websites, e-commerce stores with UPI/Razorpay, school and coaching portals, and local SEO built for real WhatsApp and phone leads.</p>
+          <p><strong>Phone / WhatsApp:</strong> <a href="tel:+918467078545">${PHONE_DISPLAY}</a> · <strong>Location:</strong> Kalyanpur, Kanpur, Uttar Pradesh 208026, India</p>
+        </section>
+        <section>
+          <h2>Web Development Services in Kanpur</h2>
+          <ul>
+            <li><a href="/services/business-website-kanpur">Business Websites</a> — Shops, clinics, CAs, travel &amp; service businesses.</li>
+            <li><a href="/services/ecommerce-website-kanpur">E-Commerce (UPI / Razorpay)</a> — Leather, textile, retail stores &amp; WhatsApp ordering.</li>
+            <li><a href="/services/school-coaching-website-kanpur">School &amp; Coaching Portals</a> — Schools &amp; Kakadeo coaching hubs, backed by SGMIC.</li>
+            <li><a href="/services/nextjs-saas-developer-india">Next.js &amp; SaaS Web Apps</a> — Remote startup MVPs, dashboards &amp; full-stack apps.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Transparent Website Development Pricing (INR)</h2>
+          <table>
+            <thead><tr><th>Tier</th><th>Price</th><th>Delivery</th><th>Best For</th></tr></thead>
+            <tbody>
+              ${KANPUR_PRICING_TIERS.map(
+                (t) =>
+                  `<tr><td>${escHtml(t.name)}</td><td>${escHtml(t.price)}</td><td>${escHtml(t.timeline)}</td><td>${escHtml(t.idealFor)}</td></tr>`
+              ).join('\n              ')}
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h2>Case Studies &amp; Concept Work</h2>
+          <ul>
+            ${workCaseStudies
+              .map(
+                (w) =>
+                  `<li><a href="/work/${escHtml(w.slug)}"><strong>${escHtml(w.title)}</strong></a> (${escHtml(w.status)}) — ${escHtml(w.headline)}</li>`
+              )
+              .join('\n            ')}
+          </ul>
+        </section>
+        <section>
+          <h2>Areas Served Across Kanpur Nagar &amp; Remote India</h2>
+          <p>${escHtml(KANPUR_LOCALITIES.join(', '))}</p>
+        </section>
+        <section>
+          <h2>Kanpur Website Buyer Guides</h2>
+          <ul>
+            ${blogPosts
+              .map(
+                (b) =>
+                  `<li><a href="/blog/${escHtml(b.slug)}">${escHtml(b.title)}</a> — ${escHtml(b.excerpt)}</li>`
+              )
+              .join('\n            ')}
+          </ul>
+        </section>
+        <section>
+          <h2>Frequently Asked Questions</h2>
+          ${KANPUR_FAQS.map(
+            (f) => `<article><h3>${escHtml(f.question)}</h3><p>${escHtml(f.answer)}</p></article>`
+          ).join('\n          ')}
+        </section>`,
+});
+
+// Deep Case Study pages: /work/[slug]
+for (const item of workCaseStudies) {
+  const ogImg = item.thumbnail ? `${SITE_URL}${item.thumbnail}` : OG_IMAGES.projects.url;
+  routeConfigs.push({
+    routePath: `/work/${item.slug}`,
+    title: item.metaTitle,
+    description: item.metaDescription,
+    ogType: 'article',
+    ogImage: ogImg,
+    ogImageAlt: item.thumbnailAlt || item.title,
+    priority: '0.85',
+    changefreq: 'monthly',
+    sources: ['src/pages/WorkDetail.tsx', 'src/data/work.ts'],
+    schemas: [
+      workCaseStudySchema(item),
+      breadcrumbSchema([
+        { name: 'Home', url: `${SITE_URL}/` },
+        { name: 'Kanpur Web Developer', url: `${SITE_URL}/web-developer-kanpur` },
+        { name: item.title, url: `${SITE_URL}/work/${item.slug}` },
+      ]),
+    ],
+    mainHtml: `
+        <article>
+          <h1>${escHtml(item.slug === 'vectorcyb' ? `${item.title} Case Study` : item.title)}</h1>
+          <p><strong>Status:</strong> ${escHtml(item.status)} · <strong>Location:</strong> ${escHtml(item.location)}</p>
+          <p>${escHtml(item.headline)}</p>
+          ${item.thumbnail ? `<img src="${escHtml(item.thumbnail)}" alt="${escHtml(item.thumbnailAlt || item.title)}" width="1200" height="750" decoding="async" />` : ''}
+          <section><h2>The Problem</h2><p>${escHtml(item.problem)}</p></section>
+          <section><h2>Architecture &amp; Implementation</h2><ul>${item.architecture.map((p) => `<li>${escHtml(p)}</li>`).join('')}</ul></section>
+          <section><h2>Speed, UX &amp; Local SEO Focus</h2><ul>${item.seoAndPerformance.map((p) => `<li>${escHtml(p)}</li>`).join('')}</ul></section>
+          <section><h2>Status &amp; Practical Takeaways</h2><ul>${item.outcomes.map((p) => `<li>${escHtml(p)}</li>`).join('')}</ul></section>
+          <p><strong>Tech Stack:</strong> ${escHtml(item.techStack.join(', '))}</p>
+          <p>${item.liveUrl && item.liveUrlVerified ? `<a href="${escHtml(item.liveUrl)}" rel="noopener noreferrer">Live Website</a> | ` : ''}<a href="/services/${escHtml(item.relatedServiceSlug)}">Related Service</a> | <a href="/web-developer-kanpur">Website Developer in Kanpur</a></p>
+        </article>`,
+  });
+}
+
+// Blog Index: /blog
+routeConfigs.push({
+  routePath: '/blog',
+  title: 'Blog & Kanpur Website Buyer Guides | Kavya Agrawal',
+  description:
+    'Practical buyer guides on website development cost in Kanpur, Next.js vs WordPress speed, and local Google Maps SEO for Kanpur businesses.',
+  ogImage: OG_IMAGES.home.url,
+  ogImageAlt: OG_IMAGES.home.alt,
+  priority: '0.85',
+  changefreq: 'weekly',
+  sources: ['src/pages/BlogIndex.tsx', 'src/data/blog.ts'],
+  schemas: [
+    breadcrumbSchema([
+      { name: 'Home', url: `${SITE_URL}/` },
+      { name: 'Blog', url: `${SITE_URL}/blog` },
+    ]),
+  ],
+  mainHtml: `
+        <section>
+          <h1>Kanpur Web Development &amp; SEO Guides</h1>
+          <p>Honest INR pricing breakdowns, architecture comparisons, and local SEO checklists written for Kanpur business owners and startup founders.</p>
+          ${blogPosts
+            .map(
+              (post) => `
+          <article>
+            <h2><a href="/blog/${escHtml(post.slug)}">${escHtml(post.title)}</a></h2>
+            <p>${escHtml(post.excerpt)}</p>
+            <p><a href="/blog/${escHtml(post.slug)}">Read full guide</a></p>
+          </article>`
+            )
+            .join('\n')}
+        </section>`,
+});
+
+// Blog Posts: /blog/[slug]
+for (const post of blogPosts) {
+  routeConfigs.push({
+    routePath: `/blog/${post.slug}`,
+    title: post.metaTitle,
+    description: post.metaDescription,
+    ogType: 'article',
+    ogImage: post.ogImage ? `${SITE_URL}${post.ogImage}` : OG_IMAGES.home.url,
+    ogImageAlt: post.title,
+    priority: '0.8',
+    changefreq: 'monthly',
+    sources: ['src/pages/BlogPost.tsx', 'src/data/blog.ts'],
+    schemas: [
+      blogPostingSchema(post),
+      breadcrumbSchema([
+        { name: 'Home', url: `${SITE_URL}/` },
+        { name: 'Blog', url: `${SITE_URL}/blog` },
+        { name: post.shortTitle, url: `${SITE_URL}/blog/${post.slug}` },
+      ]),
+    ],
+    mainHtml: `
+        <article>
+          <h1>${escHtml(post.title)}</h1>
+          <p>${escHtml(post.excerpt)}</p>
+          <p><time datetime="${escHtml(post.publishedAt)}">${escHtml(post.publishedAt)}</time> · ${escHtml(post.readTime)}</p>
+          ${post.sections
+            .map(
+              (s) => `
+          <section>
+            <h2>${escHtml(s.heading)}</h2>
+            ${s.paragraphs.map((p) => `<p>${escHtml(p)}</p>`).join('\n            ')}
+            ${s.bullets ? `<ul>${s.bullets.map((b) => `<li>${escHtml(b)}</li>`).join('')}</ul>` : ''}
+          </section>`
+            )
+            .join('\n')}
+          <p><a href="${escHtml(post.ctaHref)}">${escHtml(post.ctaLabel)}</a> | <a href="/blog">All Buyer Guides</a></p>
+        </article>`,
   });
 }
 

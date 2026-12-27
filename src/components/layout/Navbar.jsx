@@ -20,7 +20,9 @@ const projectSubLinks = [
 const navItems = [
   { type: 'link', label: 'Home', to: '/' },
   { type: 'link', label: 'About', to: '/about' },
+  { type: 'link', label: 'Services', to: '/web-developer-kanpur' },
   { type: 'dropdown', label: 'Projects', children: projectSubLinks },
+  { type: 'link', label: 'Blog', to: '/blog' },
   { type: 'link', label: 'Clients', to: '/clients' },
   { type: 'link', label: 'Contact', to: '/contact' },
 ];
@@ -298,7 +300,7 @@ function DesktopNav({ reducedMotion }) {
   const projectsActive = isProjectsSectionActive(location.pathname);
 
   return (
-    <nav className="hidden md:flex items-center gap-7" aria-label="Main navigation">
+    <nav className="hidden md:flex items-center gap-4 lg:gap-6" aria-label="Main navigation">
       {navItems.map((item) => {
         if (item.type === 'dropdown') {
           return (
@@ -315,16 +317,35 @@ function DesktopNav({ reducedMotion }) {
             <NavLink
               to={item.to}
               end={item.to === '/'}
-              className={({ isActive }) =>
-                `relative text-sm font-medium transition-colors duration-200 py-1.5 px-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0C10] ${
-                  isActive ? 'text-white' : 'text-[#A0A0AA] hover:text-white'
-                }`
-              }
+              className={({ isActive }) => {
+                const servicesActive =
+                  item.to === '/web-developer-kanpur' &&
+                  (isActive ||
+                    location.pathname.startsWith('/services/') ||
+                    location.pathname.startsWith('/work/'));
+                const blogActive =
+                  item.to === '/blog' &&
+                  (isActive || location.pathname.startsWith('/blog/'));
+                const finalActive = servicesActive || blogActive || isActive;
+                return `relative text-sm font-medium whitespace-nowrap transition-colors duration-200 py-1.5 px-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0C10] ${
+                  finalActive ? 'text-white' : 'text-[#A0A0AA] hover:text-white'
+                }`;
+              }}
             >
-              {({ isActive }) => (
+              {({ isActive }) => {
+                const servicesActive =
+                  item.to === '/web-developer-kanpur' &&
+                  (isActive ||
+                    location.pathname.startsWith('/services/') ||
+                    location.pathname.startsWith('/work/'));
+                const blogActive =
+                  item.to === '/blog' &&
+                  (isActive || location.pathname.startsWith('/blog/'));
+                const finalActive = servicesActive || blogActive || isActive;
+                return (
                 <>
                   {item.label}
-                  {isActive && (
+                  {finalActive && (
                     <motion.span
                       layoutId="nav-underline"
                       className="absolute -bottom-1 left-0 right-0 h-[2px] rounded-full"
@@ -332,7 +353,8 @@ function DesktopNav({ reducedMotion }) {
                     />
                   )}
                 </>
-              )}
+                );
+              }}
             </NavLink>
           </div>
         );
@@ -511,13 +533,22 @@ function MobileDrawer({ open, onClose, reducedMotion }) {
                     to={item.to}
                     end={item.to === '/'}
                     onClick={onClose}
-                    className={({ isActive }) =>
-                      `min-h-[44px] flex items-center px-4 py-3 rounded-xl text-base font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518] ${
-                        isActive
+                    className={({ isActive }) => {
+                      const servicesActive =
+                        item.to === '/web-developer-kanpur' &&
+                        (isActive ||
+                          location.pathname.startsWith('/services/') ||
+                          location.pathname.startsWith('/work/'));
+                      const blogActive =
+                        item.to === '/blog' &&
+                        (isActive || location.pathname.startsWith('/blog/'));
+                      const finalActive = servicesActive || blogActive || isActive;
+                      return `min-h-[44px] flex items-center px-4 py-3 rounded-xl text-base font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518] ${
+                        finalActive
                           ? 'text-[#F5C518] bg-[#F5C518]/[0.12] border border-[#F5C518]/30'
                           : 'text-[#D4D4DC] hover:text-white hover:bg-white/5 border border-transparent'
-                      }`
-                    }
+                      }`;
+                    }}
                   >
                     {item.label}
                   </NavLink>

@@ -11,13 +11,17 @@ const quickLinks = [
   { label: 'Projects', to: '/projects' },
   { label: 'Client Concepts', to: '/client-concepts' },
   { label: 'Clients', to: '/clients' },
+  { label: 'Buyer Guides', to: '/blog' },
   { label: 'Contact', to: '/contact' },
 ];
 
 const serviceLinks = [
-  { label: 'Website Development Kanpur', to: '/services/website-development-kanpur' },
+  { label: 'Website Developer in Kanpur', to: '/web-developer-kanpur' },
+  { label: 'Business Websites Kanpur', to: '/services/business-website-kanpur' },
+  { label: 'E-Commerce (UPI / Razorpay)', to: '/services/ecommerce-website-kanpur' },
+  { label: 'School & Coaching Portals', to: '/services/school-coaching-website-kanpur' },
+  { label: 'Next.js & SaaS India', to: '/services/nextjs-saas-developer-india' },
   { label: 'App Development Kanpur', to: '/services/app-development-kanpur' },
-  { label: 'Software & SaaS Development', to: '/services/saas-development' },
 ];
 
 const utilLinks = [

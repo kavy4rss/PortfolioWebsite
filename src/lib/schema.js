@@ -260,11 +260,11 @@ export function breadcrumbSchema(items) {
 /**
  * FAQPage Schema: Q&A markup for answer engines (Perplexity, SearchGPT, Claude, Gemini).
  */
-export function faqSchema(faqsList) {
+export function faqSchema(faqsList, id = `${SITE_URL}/#faq`) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    '@id': `${SITE_URL}/#faq`,
+    '@id': id,
     mainEntity: faqsList.map(({ question, answer }) => ({
       '@type': 'Question',
       name: question,
@@ -273,6 +273,62 @@ export function faqSchema(faqsList) {
         text: answer,
       },
     })),
+  };
+}
+
+/**
+ * BlogPosting Schema: Valid Article markup for /blog/[slug] buyer guides.
+ */
+export function blogPostingSchema(post) {
+  const url = `${SITE_URL}/blog/${post.slug}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: post.title,
+    description: post.metaDescription,
+    url,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': url,
+    },
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt || post.publishedAt,
+    author: {
+      '@id': `${SITE_URL}/#person`,
+    },
+    publisher: {
+      '@id': `${SITE_URL}/#organization`,
+    },
+    image: post.ogImage ? `${SITE_URL}${post.ogImage}` : OG_IMAGE,
+    keywords: (post.tags || []).join(', '),
+    inLanguage: 'en-IN',
+  };
+}
+
+/**
+ * Work Case Study Schema: Honest CreativeWork markup for /work/[slug].
+ */
+export function workCaseStudySchema(item) {
+  const url = `${SITE_URL}/work/${item.slug}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    '@id': `${url}#case-study`,
+    name: item.title,
+    headline: item.headline,
+    description: item.metaDescription,
+    url,
+    genre: item.category,
+    author: {
+      '@id': `${SITE_URL}/#person`,
+    },
+    publisher: {
+      '@id': `${SITE_URL}/#organization`,
+    },
+    keywords: (item.techStack || []).join(', '),
+    image: item.thumbnail ? `${SITE_URL}${item.thumbnail}` : OG_IMAGE,
+    ...(item.liveUrl && item.liveUrlVerified ? { sameAs: item.liveUrl } : {}),
   };
 }
 
@@ -288,12 +344,12 @@ export function professionalServiceSchema() {
     name: BUSINESS_NAME,
     alternateName: [PERSON_NAME, 'Kavya Agrawal Kanpur'],
     description:
-      'Custom website development, cross-platform Flutter mobile app development, and B2B SaaS engineering in Kanpur, Uttar Pradesh, India.',
+      'Custom website development, cross-platform Flutter mobile app development, and B2B SaaS engineering in Kalyanpur, Kanpur, Uttar Pradesh, India.',
     url: `${SITE_URL}/`,
     image: OG_IMAGE,
     logo: logoImageObject(),
     telephone: PHONE,
-    priceRange: '$$',
+    priceRange: '₹₹',
     address: {
       '@type': 'PostalAddress',
       ...(LOCATION.street ? { streetAddress: LOCATION.street } : {}),
@@ -308,6 +364,7 @@ export function professionalServiceSchema() {
       longitude: LOCATION.longitude,
     },
     areaServed: [
+      { '@type': 'AdministrativeArea', name: 'Kanpur Nagar' },
       { '@type': 'City', name: 'Kanpur' },
       { '@type': 'State', name: 'Uttar Pradesh' },
       { '@type': 'Country', name: 'India' },
