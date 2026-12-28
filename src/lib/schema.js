@@ -29,6 +29,16 @@ function logoImageObject() {
 }
 
 /**
+ * Ensure JSON-LD datetime fields always include time and timezone offset (ISO 8601).
+ */
+function toIsoDateTime(value) {
+  if (!value) return value;
+  const s = String(value).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return `${s}T00:00:00+05:30`;
+  return s;
+}
+
+/**
  * Normalize country values to a 2-letter ISO string for PostalAddress.addressCountry.
  */
 function normalizeCountryCode(country) {
@@ -159,8 +169,8 @@ export function profilePageSchema() {
     name: `${PERSON_NAME} — Developer Portfolio & SaaS Architecture`,
     description:
       'Official portfolio of Kavya Agrawal showcasing B2B SaaS platforms, full-stack web apps, Flutter mobile apps, and AI engineering work.',
-    dateCreated: '2024-01-15',
-    dateModified: '2026-12-25',
+    dateCreated: '2024-01-15T00:00:00+05:30',
+    dateModified: '2026-12-28T00:00:00+05:30',
     speakable: {
       '@type': 'SpeakableSpecification',
       cssSelector: ['h1', '#hero-summary', '#faq-heading'],
@@ -292,8 +302,8 @@ export function blogPostingSchema(post) {
       '@type': 'WebPage',
       '@id': url,
     },
-    datePublished: post.publishedAt,
-    dateModified: post.updatedAt || post.publishedAt,
+    datePublished: toIsoDateTime(post.publishedAt),
+    dateModified: toIsoDateTime(post.updatedAt || post.publishedAt),
     author: {
       '@id': `${SITE_URL}/#person`,
     },

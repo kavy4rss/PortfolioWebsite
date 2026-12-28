@@ -52,6 +52,9 @@ for (const file of files) {
 
     const nodes = Array.isArray(data['@graph']) ? data['@graph'] : [data];
 
+    const dateFields = new Set(['dateCreated', 'dateModified', 'datePublished', 'uploadDate']);
+    const isoDateTimeRe = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
+
     const checkRecursive = (obj, loc) => {
       if (!obj || typeof obj !== 'object') return;
       if (Array.isArray(obj)) {
@@ -63,6 +66,10 @@ for (const file of files) {
         errors++;
       }
       for (const [k, v] of Object.entries(obj)) {
+        if (dateFields.has(k) && (typeof v !== 'string' || !isoDateTimeRe.test(v))) {
+          console.log(`FAIL [${rel}] ${loc}.${k} = ${JSON.stringify(v)} (expected full ISO 8601 datetime with timezone)`);
+          errors++;
+        }
         checkRecursive(v, `${loc}.${k}`);
       }
     };
