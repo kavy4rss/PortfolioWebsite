@@ -7,10 +7,23 @@ Disallow: /api/
 Disallow: /dashboard/
 Disallow: /auth/
 Disallow: /admin/
-Disallow: /_next/
 
 # ── Primary Search Crawlers ─────────────────────────────────────
 User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /auth/
+Disallow: /admin/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /auth/
+Disallow: /admin/
+
+User-agent: DuckAssistBot
 Allow: /
 Disallow: /api/
 Disallow: /dashboard/

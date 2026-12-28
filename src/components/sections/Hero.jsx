@@ -74,8 +74,8 @@ export default function Hero() {
               <Badge variant="success">Open to Freelance &amp; Full-time</Badge>
             </div>
 
-            <span className="block text-lg font-body text-slate-300">
-              Hi, I&apos;m 👋
+            <span className="block text-sm font-semibold tracking-[0.18em] uppercase text-[#F5C518]">
+              Hi, I&apos;m
             </span>
 
             <h1 id="hero-heading" className="flex flex-col gap-3">
@@ -94,8 +94,8 @@ export default function Hero() {
             </h1>
 
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="warning">Principal Full Stack Developer</Badge>
-              <Badge variant="info">B2B SaaS Architect</Badge>
+              <Badge variant="warning">Full-Stack &amp; SaaS Engineer</Badge>
+              <Badge variant="info">Kanpur &amp; Remote</Badge>
             </div>
 
             <div className="flex flex-col gap-3 max-w-xl">
@@ -112,11 +112,18 @@ export default function Hero() {
               <Link
                 to="/projects"
                 id="hero-view-projects"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-pill font-semibold text-black text-sm transition-transform duration-200 hover:scale-105 hover:shadow-glow-yellow w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 min-h-[48px] rounded-pill font-semibold text-black text-sm transition-transform duration-200 hover:scale-[1.03] hover:shadow-glow-yellow w-full sm:w-auto"
                 style={{ background: 'linear-gradient(135deg, #F5C518, #FFE57F)' }}
               >
                 <ExternalLink size={15} aria-hidden="true" />
                 View Projects
+              </Link>
+              <Link
+                to="/web-developer-kanpur#estimator"
+                id="hero-estimate-link"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-pill font-semibold text-sm border border-white/30 text-white hover:border-[#F5C518] hover:text-[#F5C518] bg-transparent transition-colors duration-200 w-full sm:w-auto"
+              >
+                Estimate Cost
               </Link>
               <a
                 href="/resume.pdf"
@@ -124,14 +131,37 @@ export default function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 id="hero-download-resume"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-pill font-semibold text-sm border border-yellow-400/40 text-slate-300 hover:text-white hover:border-yellow-400 bg-transparent transition-transform duration-200 hover:scale-105 w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-pill font-semibold text-sm border border-yellow-400/40 text-slate-200 hover:text-white hover:border-yellow-400 bg-transparent transition-colors duration-200 w-full sm:w-auto"
                 aria-label={`Download ${portfolio.profile.name} Resume PDF`}
                 title="Download Resume PDF"
               >
                 <Download size={15} aria-hidden="true" />
-                Download Resume
+                Resume PDF
               </a>
             </div>
+
+            {/* 3-second fast paths to live proof & Kanpur/UP service hubs */}
+            <nav
+              aria-label="Quick service and proof links"
+              className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs text-[#A0A0AA]"
+            >
+              <span className="uppercase tracking-[0.14em] text-[#A0A0AA]">Quick paths:</span>
+              <Link to="/web-developer-kanpur" className="text-[#E5E5EA] hover:text-[#F5C518] underline decoration-white/20 underline-offset-4 transition-colors">
+                Web Dev
+              </Link>
+              <Link to="/app-developer-kanpur" className="text-[#E5E5EA] hover:text-[#F5C518] underline decoration-white/20 underline-offset-4 transition-colors">
+                App Dev
+              </Link>
+              <Link to="/saas-software-kanpur" className="text-[#E5E5EA] hover:text-[#F5C518] underline decoration-white/20 underline-offset-4 transition-colors">
+                SaaS &amp; ERP
+              </Link>
+              <Link to="/graphic-designer-kanpur" className="text-[#E5E5EA] hover:text-[#F5C518] underline decoration-white/20 underline-offset-4 transition-colors">
+                AI Design
+              </Link>
+              <Link to="/work/sgmic-kanpur" className="text-[#F5C518] hover:text-white underline decoration-[#F5C518]/40 underline-offset-4 transition-colors">
+                SGMIC Case Study
+              </Link>
+            </nav>
           </div>
 
           {/* ── Right: Photo + Lazy 3D Decor ── */}
@@ -183,7 +213,7 @@ export default function Hero() {
 
       {/* Scroll indicator — pure CSS compositor animation, anchored bottom center */}
       <div className="hidden lg:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-2 pointer-events-none z-10">
-        <span className="text-xs tracking-[0.2em] uppercase" style={{ color: '#6B6B7A' }}>Scroll</span>
+        <span className="text-xs tracking-[0.2em] uppercase" style={{ color: '#A0A0AA' }}>Scroll</span>
         <div className="scroll-bob">
           <ArrowDown size={16} style={{ color: '#F5C518' }} aria-hidden="true" />
         </div>

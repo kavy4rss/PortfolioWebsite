@@ -29,8 +29,10 @@ import {
 import {
   breadcrumbSchema,
   faqSchema,
+  hubServiceSchema,
   professionalServiceSchema,
 } from '../lib/schema';
+import AtAGlanceBox from '../components/conversion/AtAGlanceBox';
 import DesignCostEstimator from '../components/conversion/DesignCostEstimator';
 import QuickLeadForm from '../components/conversion/QuickLeadForm';
 import StickyWhatsAppCta from '../components/conversion/StickyWhatsAppCta';
@@ -67,8 +69,20 @@ export default function GraphicDesignerKanpur() {
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDesc} />
         <meta name="twitter:image" content={OG_IMAGES.home.url} />
+        <meta name="twitter:image:alt" content="AI Graphic Designer in Kanpur and Uttar Pradesh — Kavya Agrawal" />
         <script type="application/ld+json">
           {JSON.stringify(professionalServiceSchema('₹–₹₹'))}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify(
+            hubServiceSchema({
+              path: '/graphic-designer-kanpur',
+              name: 'AI Graphic Design & Visual Branding in Kanpur & Uttar Pradesh',
+              serviceType: 'Logo Design, Print Collateral, AI Visuals & Social Media Creatives',
+              description: pageDesc,
+              areaServed: ['Kanpur Nagar', 'Kanpur', 'Uttar Pradesh', 'India'],
+            })
+          )}
         </script>
         <script type="application/ld+json">
           {JSON.stringify(faqSchema(DESIGN_FAQS, `${canonicalUrl}#faq`))}
@@ -159,6 +173,19 @@ export default function GraphicDesignerKanpur() {
               />
             </div>
           </section>
+
+          {/* AEO / GEO Extractable Quick Answer Block */}
+          <AtAGlanceBox
+            id="design-at-a-glance"
+            title="AI & Graphic Design in Kanpur & UP — At a Glance"
+            summary="Kavya Agrawal combines AI-accelerated visual concepts with human art direction to deliver logos, brand kits, 300 DPI CMYK print posters, product mockups, social media packs, and bilingual Hindi/English commercial creatives from Kalyanpur, Kanpur (208026) across Uttar Pradesh."
+            items={[
+              { label: 'Typical INR Range', value: '₹1,500 – ₹28,000 (Retainer ₹5k–₹15k/mo)' },
+              { label: 'Turnaround Time', value: '24–72 hrs (Quick) · 5–8 days (Brand Kit)' },
+              { label: 'Print & File Specs', value: '300 DPI CMYK + editable source files' },
+              { label: 'Commercial Rights', value: '2 revisions · full rights on payment' },
+            ]}
+          />
 
           {/* Comparison Table */}
           <section aria-labelledby="design-comparison-heading">

@@ -107,7 +107,7 @@ Intent separation:
 ---
 
 ## 4. Kanpur Buyer Guides (`/blog` & `/blog/*`)
-- `/blog`: Index of practical Kanpur web development and SEO guides.
+- `/blog`: Filterable index of 49 guides (8 Kanpur/UP local buyer guides + 41 interactive checklists, quizzes, estimators, scorecards, comparisons, and templates).
 - `/blog/website-development-cost-kanpur`: Website Development Cost in Kanpur (2026–2027 Complete INR Breakdown).
 - `/blog/nextjs-vs-wordpress-kanpur`: React & Next.js vs WordPress for Kanpur Businesses (honestly distinguishing static prerendered React/Vite builds from Next.js App Router SSR/ISR).
 - `/blog/kanpur-google-maps-ranking-guide`: How Kanpur Coaching Institutes & Local Businesses Can Rank Higher on Google Maps.
@@ -116,6 +116,14 @@ Intent separation:
 - `/blog/custom-software-saas-cost-kanpur-up`: Custom Software & B2B SaaS Development Cost in Kanpur & UP (2026–2027 INR Guide).
 - `/blog/custom-software-vs-off-the-shelf-kanpur`: Custom Software vs Off-the-Shelf SaaS: When Kanpur Businesses Should Build vs Buy.
 - `/blog/graphic-design-ai-design-cost-kanpur-up`: Graphic Design & AI Design Charges in Kanpur & UP (2026–2027 INR Guide).
+
+### Interactive SEO & AI-Search Playbooks (41 New Guides)
+- **Website Development (8):** `/blog/website-cost-calculator-guide-india`, `/blog/custom-website-vs-wordpress-wix`, `/blog/react-vite-vs-nextjs-seo`, `/blog/whatsapp-ordering-website-vs-zomato`, `/blog/website-redesign-checklist-no-seo-loss`, `/blog/high-converting-landing-page-anatomy`, `/blog/school-college-website-features-india`, `/blog/ecommerce-website-requirements-india`
+- **App Development (7):** `/blog/flutter-vs-react-native-2026`, `/blog/pwa-vs-native-mobile-app`, `/blog/mobile-app-development-cost-india`, `/blog/play-store-launch-checklist`, `/blog/offline-first-app-architecture`, `/blog/mobile-app-performance-cold-start`, `/blog/android-app-for-local-business-kanpur`
+- **Software Engineering (7):** `/blog/build-vs-buy-software-decision-framework`, `/blog/how-to-write-a-software-prd`, `/blog/rest-api-security-checklist`, `/blog/dpdp-act-2023-compliance-websites-india`, `/blog/headless-api-first-architecture-guide`, `/blog/erp-automation-for-manufacturing-kanpur`, `/blog/ci-cd-deployment-checklist-startups`
+- **AI, Agents & Vibe Coding (6):** `/blog/ai-chatbot-website-lead-generation`, `/blog/rag-vs-fine-tuning-guide`, `/blog/mcp-model-context-protocol-explained`, `/blog/ai-coding-workflow-security-checklist`, `/blog/ai-business-automation-ideas-smes`, `/blog/ai-design-system-prompt-guide`
+- **SEO, AEO & GEO Ranking (7):** `/blog/seo-vs-aeo-vs-geo-explained`, `/blog/how-to-rank-in-google-ai-overviews`, `/blog/core-web-vitals-inp-lcp-cls-guide`, `/blog/seo-cost-kanpur-uttar-pradesh`, `/blog/local-seo-google-business-profile-checklist`, `/blog/json-ld-schema-generator-templates`, `/blog/technical-seo-audit-checklist-40-points`
+- **SaaS Strategy & Growth (6):** `/blog/how-to-build-a-b2b-saas-mvp`, `/blog/saas-pricing-models-guide`, `/blog/multi-tenant-saas-architecture-basics`, `/blog/saas-mvp-cost-india-2026`, `/blog/saas-onboarding-activation-checklist`, `/blog/saas-security-soc2-readiness-checklist`
 
 ---
 
@@ -126,7 +134,7 @@ Intent separation:
 
 ### Static Discovery Endpoints
 - `/robots.txt`: Crawler permissions referencing `sitemap.xml`.
-- `/sitemap.xml`: 32 canonical HTML routes mapped 1:1 to `dist/*.html` (`index.html` + 31 prerendered flat route files).
+- `/sitemap.xml`: 84 canonical HTML routes mapped 1:1 to `dist/*.html` (`index.html` + 83 prerendered flat route files).
 - `/llms.txt`: Concise plain-text context summary.
 - `/llms-full.txt`: This full technical & service reference document.
 - `/resume.pdf`: Auto-generated ATS-readable resume built from `src/data/portfolio.ts`.

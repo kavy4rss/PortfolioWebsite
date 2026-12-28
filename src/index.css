@@ -204,6 +204,7 @@ h1, h2, h3, h4, h5, h6 {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
   .marquee-track, .marquee-track-reverse {
     animation: none !important;
@@ -212,8 +213,8 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ─── Focus Visible ──────────────────────────────────────────── */
 :focus-visible {
-  outline: 2px solid #F5C518;
-  outline-offset: 3px;
+  outline: 2px solid var(--accent-yellow);
+  outline-offset: 2px;
   border-radius: 4px;
 }
 
@@ -280,24 +281,6 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: inherit;
 }
 
-/* ─── Achievement marquee pause on hover ─────────────────────── */
-.achievement-track {
-  display: flex;
-  animation: marquee-left 35s linear infinite;
-  width: max-content;
-}
-
-.achievement-track-slow {
-  display: flex;
-  animation: marquee-left 50s linear infinite reverse;
-  width: max-content;
-}
-
-.achievement-strip:hover .achievement-track,
-.achievement-strip:hover .achievement-track-slow {
-  animation-play-state: paused;
-}
-
 /* ─── Rotating holo border ────────────────────────────────────── */
 @keyframes holo-rotate {
   0%   { background-position: 0% 50%; }
@@ -331,25 +314,6 @@ h1, h2, h3, h4, h5, h6 {
 }
 .skip-link:focus {
   left: 16px;
-}
-
-/* ─── Focus visible ring ───────────────────────────────────────── */
-:focus-visible {
-  outline: 2px solid var(--accent-yellow);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-/* ─── prefers-reduced-motion ───────────────────────────────────── */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
 }
 
 /* ─── Utility: Hide scrollbars cleanly (mobile filter chips) ─── */

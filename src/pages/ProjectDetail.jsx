@@ -210,11 +210,11 @@ export default function ProjectDetail() {
                 <h3 className="font-display font-bold text-sm text-white">Project Info</h3>
                 <div className="flex flex-col gap-3 text-sm">
                   <div>
-                    <p className="text-xs mb-1" style={{ color: '#6B6B7A' }}>Role</p>
+                    <p className="text-xs mb-1 text-[#A0A0AA]">Role</p>
                     <p style={{ color: '#F5F5F7' }}>{project.role}</p>
                   </div>
                   <div>
-                    <p className="text-xs mb-1" style={{ color: '#6B6B7A' }}>Category</p>
+                    <p className="text-xs mb-1 text-[#A0A0AA]">Category</p>
                     <p style={{ color: '#F5F5F7' }}>{project.category}</p>
                   </div>
                 </div>
@@ -241,7 +241,7 @@ export default function ProjectDetail() {
                 {related.map((p) => (
                   <Link key={p.id} to={`/projects/${p.slug}`} className="glass-card p-4 flex flex-col gap-2 transition-all duration-200">
                     <p className="font-display font-semibold text-sm text-white">{p.title}</p>
-                    <p className="text-xs" style={{ color: '#6B6B7A' }}>{p.tagline}</p>
+                    <p className="text-xs text-[#A0A0AA]">{p.tagline}</p>
                   </Link>
                 ))}
               </div>

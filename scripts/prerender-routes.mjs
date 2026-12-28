@@ -28,11 +28,11 @@ function loadModule(relPath) {
 // would otherwise collapse every URL to the build date.
 const ROUTE_LASTMOD = {
   '/': '2026-12-23',
-  '/about': '2026-12-23',
+  '/about': '2026-12-28',
   '/projects': '2026-12-23',
   '/client-concepts': '2026-12-23',
   '/clients': '2026-12-23',
-  '/contact': '2026-12-18',
+  '/contact': '2026-12-28',
   '/privacy-policy': '2026-12-23',
   '/terms-of-service': '2026-12-23',
   '/services/website-development-kanpur': '2026-12-23',
@@ -45,15 +45,15 @@ const ROUTE_LASTMOD = {
   '/services/custom-software-kanpur': '2026-12-27',
   '/services/b2b-saas-development-uttar-pradesh': '2026-12-27',
   '/services/crm-erp-development-kanpur': '2026-12-27',
-  '/web-developer-kanpur': '2026-12-27',
-  '/app-developer-kanpur': '2026-12-27',
-  '/saas-software-kanpur': '2026-12-27',
-  '/graphic-designer-kanpur': '2026-12-27',
+  '/web-developer-kanpur': '2026-12-28',
+  '/app-developer-kanpur': '2026-12-28',
+  '/saas-software-kanpur': '2026-12-28',
+  '/graphic-designer-kanpur': '2026-12-28',
   '/work/sgmic-kanpur': '2026-12-27',
   '/work/rk-tourist-bus': '2026-12-27',
   '/work/vectorcyb': '2026-12-27',
   '/work/zaikewala': '2026-12-27',
-  '/blog': '2026-12-27',
+  '/blog': '2026-12-28',
   '/blog/website-development-cost-kanpur': '2026-12-27',
   '/blog/nextjs-vs-wordpress-kanpur': '2026-12-27',
   '/blog/kanpur-google-maps-ranking-guide': '2026-12-27',
@@ -83,6 +83,7 @@ const {
   breadcrumbSchema,
   clientConceptsCollectionSchema,
   faqSchema,
+  hubServiceSchema,
   personSchema,
   professionalServiceSchema,
   projectItemListSchema,
@@ -164,11 +165,14 @@ const navHtml = `
           <ul>
             <li><a href="/">Home</a></li>
             <li><a href="/about">About</a></li>
+            <li><a href="/web-developer-kanpur">Website Developer in Kanpur</a></li>
+            <li><a href="/app-developer-kanpur">Application Developer in Kanpur</a></li>
+            <li><a href="/saas-software-kanpur">Custom Software &amp; B2B SaaS</a></li>
+            <li><a href="/graphic-designer-kanpur">AI &amp; Graphic Design</a></li>
+            <li><a href="/services/ecommerce-website-kanpur">E-Commerce Website Kanpur</a></li>
             <li><a href="/projects">Projects</a></li>
             <li><a href="/client-concepts">Client Concepts</a></li>
-            <li><a href="/services/website-development-kanpur">Website Development Kanpur</a></li>
-            <li><a href="/services/app-development-kanpur">App Development Kanpur</a></li>
-            <li><a href="/services/saas-development">SaaS Development</a></li>
+            <li><a href="/blog">Buyer Guides</a></li>
             <li><a href="/clients">Clients</a></li>
             <li><a href="/contact">Contact</a></li>
           </ul>
@@ -334,7 +338,7 @@ const routeConfigs = [
             <li><strong>SGM International School</strong> (2020 – Present): Class 5th to Present — Commerce stream with Computer Science (India).</li>
             <li><strong>Woodbine Gardenia School</strong> (2013 – 2020): PG to Class 4th (India).</li>
           </ul>
-          <p><a href="/services/website-development-kanpur">Website Development in Kanpur</a> | <a href="/services/app-development-kanpur">App Development in Kanpur</a> | <a href="/services/saas-development">SaaS Development</a> | <a href="/contact">Contact Kavya Agrawal</a> | <a href="/resume.pdf">Resume (PDF)</a></p>
+          <p><a href="/web-developer-kanpur">Website Developer in Kanpur</a> | <a href="/app-developer-kanpur">Application Developer in Kanpur &amp; UP</a> | <a href="/saas-software-kanpur">Custom Software &amp; B2B SaaS</a> | <a href="/graphic-designer-kanpur">AI &amp; Graphic Design</a> | <a href="/contact">Contact Kavya Agrawal</a> | <a href="/resume.pdf">Resume (PDF)</a></p>
         </section>`,
   },
   {
@@ -511,9 +515,11 @@ const routeConfigs = [
           <h2>Kanpur &amp; Global Development Services</h2>
           <p>Based in Kanpur, Uttar Pradesh, I meet local business owners in person across Kanpur Nagar and collaborate remotely with startup teams worldwide. Every engagement includes transparent milestones, clean source-code ownership, and post-launch technical support.</p>
           <ul>
-            <li><a href="/services/website-development-kanpur">Website Development in Kanpur</a> — Custom React, Next.js, and SEO-first business websites for local companies, schools, and restaurants.</li>
-            <li><a href="/services/app-development-kanpur">Mobile App Development in Kanpur</a> — Cross-platform Flutter Android and iOS apps with offline-first storage and Razorpay or Stripe payments.</li>
-            <li><a href="/services/saas-development">Custom Software &amp; B2B SaaS Development</a> — Multi-tenant web applications, dashboards, FastAPI or Node.js backends, and PostgreSQL architecture.</li>
+            <li><a href="/web-developer-kanpur">Website Developer in Kanpur</a> — Custom React, Next.js, and SEO-first business websites for local companies, schools, and restaurants.</li>
+            <li><a href="/app-developer-kanpur">Application Developer in Kanpur &amp; UP</a> — Cross-platform React Native / Expo and Flutter Android &amp; iOS apps with Razorpay/UPI checkout.</li>
+            <li><a href="/saas-software-kanpur">Custom Software &amp; B2B SaaS Development</a> — Multi-tenant web applications, ERPs, CRMs, FastAPI or Node.js backends, and PostgreSQL architecture.</li>
+            <li><a href="/graphic-designer-kanpur">AI &amp; Graphic Design (Kanpur &amp; UP)</a> — Logos, brand kits, 300 DPI print posters, social packs, and bilingual creatives.</li>
+            <li><a href="/services/ecommerce-website-kanpur">E-Commerce Website Kanpur</a> — Commission-free online stores with Razorpay/UPI &amp; WhatsApp ordering.</li>
           </ul>
           <h2>Project Inquiry Types</h2>
           <p>Common requests include full-stack web apps, SaaS platforms, Flutter mobile apps, payment gateway integrations, AI integrations, and technical consultations. Your submitted details are kept private and never shared.</p>
@@ -680,6 +686,14 @@ routeConfigs.push({
   sources: ['src/pages/WebDeveloperKanpur.tsx', 'src/data/kanpurHub.ts'],
   schemas: [
     professionalServiceSchema(),
+    hubServiceSchema({
+      path: '/web-developer-kanpur',
+      name: 'Website Development in Kanpur',
+      serviceType: 'Website Development & Local SEO',
+      description:
+        'Hire Kavya Agrawal, a freelance website developer in Kalyanpur, Kanpur. Fast React/Next.js business sites, e-commerce, school portals & local SEO.',
+      areaServed: ['Kanpur Nagar', 'Kanpur', 'Uttar Pradesh', 'India'],
+    }),
     faqSchema(KANPUR_FAQS, `${SITE_URL}/web-developer-kanpur#faq`),
     breadcrumbSchema([
       { name: 'Home', url: `${SITE_URL}/` },
@@ -691,6 +705,15 @@ routeConfigs.push({
           <h1>Website Developer in Kanpur Built for Real Business Inquiries</h1>
           <p>Kavya Agrawal is a freelance web developer and full-stack engineer based in Kalyanpur, Kanpur (208026). Fast React and Next.js business websites, e-commerce stores with UPI/Razorpay, school and coaching portals, and local SEO built for real WhatsApp and phone leads.</p>
           <p><strong>Phone / WhatsApp:</strong> <a href="tel:+918467078545">${PHONE_DISPLAY}</a> · <strong>Location:</strong> Kalyanpur, Kanpur, Uttar Pradesh 208026, India</p>
+        </section>
+        <section>
+          <h2>Website Development in Kanpur — At a Glance</h2>
+          <dl>
+            <dt>Typical INR Range</dt><dd>₹8,000 – ₹85,000 (Web Apps ₹75,000+)</dd>
+            <dt>Delivery Timeline</dt><dd>3–7 days (Starter) · 10–15 days (Growth)</dd>
+            <dt>Core Tech Stack</dt><dd>React, Next.js, TypeScript, Tailwind CSS</dd>
+            <dt>Location &amp; Terms</dt><dd>Kalyanpur, Kanpur 208026 · 50/50 split</dd>
+          </dl>
         </section>
         <section>
           <h2>Web Development Services in Kanpur</h2>
@@ -735,6 +758,16 @@ routeConfigs.push({
           <h2>Kanpur Website Buyer Guides</h2>
           <ul>
             ${blogPosts
+              .filter((b) =>
+                [
+                  'website-development-cost-kanpur',
+                  'nextjs-vs-wordpress-kanpur',
+                  'kanpur-google-maps-ranking-guide',
+                  'website-cost-calculator-guide-india',
+                  'whatsapp-ordering-website-vs-zomato',
+                  'local-seo-google-business-profile-checklist',
+                ].includes(b.slug)
+              )
               .map(
                 (b) =>
                   `<li><a href="/blog/${escHtml(b.slug)}">${escHtml(b.title)}</a> — ${escHtml(b.excerpt)}</li>`
@@ -753,7 +786,7 @@ routeConfigs.push({
 // Primary Local & Statewide App Hub: /app-developer-kanpur
 routeConfigs.push({
   routePath: '/app-developer-kanpur',
-  title: 'Application Developer in Kanpur & Uttar Pradesh | Kavya Agrawal',
+  title: 'Application Developer in Kanpur & UP | Android & iOS',
   description:
     'Hire Kavya Agrawal, a freelance mobile app developer in Kalyanpur, Kanpur & UP. Android & iOS apps (React Native/Expo), APIs, admin panels & store launch.',
   ogImage: OG_IMAGES['app-development-kanpur'].url,
@@ -763,6 +796,14 @@ routeConfigs.push({
   sources: ['src/pages/AppDeveloperKanpur.tsx', 'src/data/appDevHub.ts'],
   schemas: [
     professionalServiceSchema('₹₹–₹₹₹'),
+    hubServiceSchema({
+      path: '/app-developer-kanpur',
+      name: 'Mobile Application Development in Kanpur & Uttar Pradesh',
+      serviceType: 'Android & iOS Mobile App Development',
+      description:
+        'Hire Kavya Agrawal, a freelance mobile app developer in Kalyanpur, Kanpur & UP. Android & iOS apps (React Native/Expo), APIs, admin panels & store launch.',
+      areaServed: ['Kanpur Nagar', 'Kanpur', 'Uttar Pradesh', 'India'],
+    }),
     faqSchema(APP_FAQS, `${SITE_URL}/app-developer-kanpur#faq`),
     breadcrumbSchema([
       { name: 'Home', url: `${SITE_URL}/` },
@@ -774,6 +815,15 @@ routeConfigs.push({
           <h1>Application Developer in Kanpur &amp; Uttar Pradesh</h1>
           <p>Kavya Agrawal is a freelance mobile app developer in Kalyanpur, Kanpur (208026) building Android and iOS apps (React Native / Expo &amp; Flutter), backend APIs, Razorpay/UPI checkout, and web admin panels for businesses across Kanpur and Uttar Pradesh.</p>
           <p><strong>Phone / WhatsApp:</strong> <a href="tel:+918467078545">${PHONE_DISPLAY}</a> · <strong>Location:</strong> Kalyanpur, Kanpur, Uttar Pradesh 208026, India</p>
+        </section>
+        <section>
+          <h2>Mobile App Development in Kanpur &amp; UP — At a Glance</h2>
+          <dl>
+            <dt>Typical INR Range</dt><dd>₹35,000 – ₹2,80,000+ (MVP to Store)</dd>
+            <dt>Delivery Timeline</dt><dd>3–5 wks (MVP) · 6–10 wks (Growth)</dd>
+            <dt>Core Tech Stack</dt><dd>React Native / Expo, Flutter, Firebase</dd>
+            <dt>Service Area</dt><dd>Kanpur 208026 &amp; 11+ UP cities</dd>
+          </dl>
         </section>
         <section>
           <h2>Why Modern Cross-Platform Apps Beat Agency Retainers</h2>
@@ -845,6 +895,14 @@ routeConfigs.push({
   sources: ['src/pages/SaasSoftwareKanpur.tsx', 'src/data/saasHub.ts'],
   schemas: [
     professionalServiceSchema('₹₹–₹₹₹'),
+    hubServiceSchema({
+      path: '/saas-software-kanpur',
+      name: 'Custom Software & B2B SaaS Development in Kanpur & Uttar Pradesh',
+      serviceType: 'Custom Software, ERP, CRM & B2B SaaS Engineering',
+      description:
+        'Custom business software, ERP, CRM & multi-tenant B2B SaaS development in Kalyanpur, Kanpur & Uttar Pradesh. React, Node/Python & PostgreSQL—100% IP owned.',
+      areaServed: ['Kanpur Nagar', 'Kanpur', 'Uttar Pradesh', 'India'],
+    }),
     faqSchema(SAAS_FAQS, `${SITE_URL}/saas-software-kanpur#faq`),
     breadcrumbSchema([
       { name: 'Home', url: `${SITE_URL}/` },
@@ -856,6 +914,15 @@ routeConfigs.push({
           <h1>Custom Software &amp; B2B SaaS Development in Kanpur &amp; Uttar Pradesh</h1>
           <p>Kavya Agrawal builds custom internal tools, manufacturing ERPs, CRMs, and multi-tenant B2B SaaS platforms in Kalyanpur, Kanpur (208026) using React, Node.js/Python, and PostgreSQL—with 100% private GitHub IP ownership and zero per-user licensing fees.</p>
           <p><strong>Phone / WhatsApp:</strong> <a href="tel:+918467078545">${PHONE_DISPLAY}</a> · <strong>Location:</strong> Kalyanpur, Kanpur, Uttar Pradesh 208026, India</p>
+        </section>
+        <section>
+          <h2>Custom Software &amp; B2B SaaS in Kanpur &amp; UP — At a Glance</h2>
+          <dl>
+            <dt>Typical INR Range</dt><dd>₹45,000 – ₹3,80,000+ (Enterprise ₹4L+)</dd>
+            <dt>Delivery Timeline</dt><dd>3–5 wks (Tool) · 8–14 wks (SaaS MVP)</dd>
+            <dt>Core Tech Stack</dt><dd>React, Next.js, Node/Python, PostgreSQL</dd>
+            <dt>Ownership &amp; Security</dt><dd>100% GitHub IP · RBAC &amp; RLS ready</dd>
+          </dl>
         </section>
         <section>
           <h2>Why Direct Engineering Beats Legacy Shops &amp; Heavy Agency Retainers</h2>
@@ -937,6 +1004,14 @@ routeConfigs.push({
   sources: ['src/pages/GraphicDesignerKanpur.tsx', 'src/data/designHub.ts'],
   schemas: [
     professionalServiceSchema('₹–₹₹'),
+    hubServiceSchema({
+      path: '/graphic-designer-kanpur',
+      name: 'AI Graphic Design & Visual Branding in Kanpur & Uttar Pradesh',
+      serviceType: 'Logo Design, Print Collateral, AI Visuals & Social Media Creatives',
+      description:
+        'Hire Kavya Agrawal, an AI graphic designer in Kalyanpur, Kanpur & UP. Brand kits, logos, 300 DPI print posters, social media packs & Hindi/English designs.',
+      areaServed: ['Kanpur Nagar', 'Kanpur', 'Uttar Pradesh', 'India'],
+    }),
     faqSchema(DESIGN_FAQS, `${SITE_URL}/graphic-designer-kanpur#faq`),
     breadcrumbSchema([
       { name: 'Home', url: `${SITE_URL}/` },
@@ -948,6 +1023,15 @@ routeConfigs.push({
           <h1>AI Graphic Designer &amp; Visual Branding in Kanpur &amp; Uttar Pradesh</h1>
           <p>Kavya Agrawal delivers AI-accelerated visual branding, logos, 300 DPI CMYK print posters, social media packs, product mockups, and bilingual Hindi/English commercial designs from Kalyanpur, Kanpur (208026) across Uttar Pradesh.</p>
           <p><strong>Phone / WhatsApp:</strong> <a href="tel:+918467078545">${PHONE_DISPLAY}</a> · <strong>Location:</strong> Kalyanpur, Kanpur, Uttar Pradesh 208026, India</p>
+        </section>
+        <section>
+          <h2>AI &amp; Graphic Design in Kanpur &amp; UP — At a Glance</h2>
+          <dl>
+            <dt>Typical INR Range</dt><dd>₹1,500 – ₹28,000 (Retainer ₹5k–₹15k/mo)</dd>
+            <dt>Turnaround Time</dt><dd>24–72 hrs (Quick) · 5–8 days (Brand Kit)</dd>
+            <dt>Print &amp; File Specs</dt><dd>300 DPI CMYK + editable source files</dd>
+            <dt>Commercial Rights</dt><dd>2 revisions · full rights on payment</dd>
+          </dl>
         </section>
         <section>
           <h2>AI-Accelerated Design vs Template Shops &amp; Agencies</h2>
@@ -1047,7 +1131,7 @@ routeConfigs.push({
   routePath: '/blog',
   title: 'Web, App, SaaS & SEO Guides | Kanpur & UP — Kavya Agrawal',
   description:
-    'Practical INR pricing guides, tech stack comparisons, custom software insights, and local SEO checklists for Kanpur and Uttar Pradesh businesses.',
+    'Practical INR pricing guides, interactive checklists, tech comparisons, AI workflows, and local SEO playbooks for Kanpur, UP, and Indian founders.',
   ogImage: OG_IMAGES.home.url,
   ogImageAlt: OG_IMAGES.home.alt,
   priority: '0.85',
@@ -1078,6 +1162,10 @@ routeConfigs.push({
 
 // Blog Posts: /blog/[slug]
 for (const post of blogPosts) {
+  if (!ROUTE_LASTMOD[`/blog/${post.slug}`]) {
+    ROUTE_LASTMOD[`/blog/${post.slug}`] = post.updatedAt || post.publishedAt || '2026-12-28';
+  }
+  const canonical = `${SITE_URL}/blog/${post.slug}`;
   routeConfigs.push({
     routePath: `/blog/${post.slug}`,
     title: post.metaTitle,
@@ -1093,14 +1181,26 @@ for (const post of blogPosts) {
       breadcrumbSchema([
         { name: 'Home', url: `${SITE_URL}/` },
         { name: 'Blog', url: `${SITE_URL}/blog` },
-        { name: post.shortTitle, url: `${SITE_URL}/blog/${post.slug}` },
+        { name: post.shortTitle, url: canonical },
       ]),
+      ...(post.faqs && post.faqs.length > 0 ? [faqSchema(post.faqs, `${canonical}#faq`)] : []),
     ],
     mainHtml: `
         <article>
           <h1>${escHtml(post.title)}</h1>
           <p>${escHtml(post.excerpt)}</p>
           <p><time datetime="${escHtml(post.publishedAt)}">${escHtml(post.publishedAt)}</time> · ${escHtml(post.readTime)}</p>
+          ${
+            post.directAnswer
+              ? `<section>
+            <h2>Direct Answer (TL;DR)</h2>
+            <p>${escHtml(post.directAnswer.summary)}</p>
+            <dl>
+              ${post.directAnswer.facts.map((f) => `<dt>${escHtml(f.label)}</dt><dd>${escHtml(f.value)}</dd>`).join('\n              ')}
+            </dl>
+          </section>`
+              : ''
+          }
           ${post.sections
             .map(
               (s) => `
@@ -1111,6 +1211,14 @@ for (const post of blogPosts) {
           </section>`
             )
             .join('\n')}
+          ${
+            post.faqs && post.faqs.length > 0
+              ? `<section>
+            <h2>Frequently Asked Questions</h2>
+            ${post.faqs.map((f) => `<details><summary>${escHtml(f.question)}</summary><p>${escHtml(f.answer)}</p></details>`).join('\n            ')}
+          </section>`
+              : ''
+          }
           <p><a href="${escHtml(post.ctaHref)}">${escHtml(post.ctaLabel)}</a> | <a href="/blog">All Buyer Guides</a></p>
         </article>`,
   });
