@@ -133,7 +133,7 @@ function AboutTab() {
           <div key={v.label} className="glass-card p-5 flex flex-col gap-2">
             <div style={{ color: '#F5C518' }}>{v.icon}</div>
             <p className="font-display font-semibold text-sm text-white">{v.label}</p>
-            <p className="text-xs" style={{ color: '#6B6B7A' }}>{v.desc}</p>
+            <p className="text-xs text-[#A0A0AA]">{v.desc}</p>
           </div>
         ))}
       </div>
@@ -225,7 +225,7 @@ function InterestCard({ item, index }) {
           >
             {item.label}
           </h3>
-          <p className="text-xs leading-relaxed" style={{ color: isHovered ? '#D0D0D8' : '#6B6B7A' }}>
+          <p className="text-xs leading-relaxed" style={{ color: isHovered ? '#D0D0D8' : '#A0A0AA' }}>
             {item.description}
           </p>
         </div>
@@ -312,7 +312,7 @@ function EducationTab() {
                     {item.period}
                   </span>
                 </div>
-                <p className="text-xs" style={{ color: '#6B6B7A' }}>📍 {item.location}</p>
+                <p className="text-xs text-[#A0A0AA]">📍 {item.location}</p>
                 {item.highlights && item.highlights.length > 0 && (
                   <ul className="flex flex-col gap-1.5 mt-1">
                     {item.highlights.map((h) => (

@@ -181,14 +181,20 @@ export default function Contact() {
                   Based in Kanpur, Uttar Pradesh, I meet local business owners in person across Kanpur Nagar and collaborate remotely with startup teams worldwide. Every engagement includes transparent milestones, clean source-code ownership, and post-launch technical support.
                 </p>
                 <div className="flex flex-col gap-2 pt-1 text-xs">
-                  <Link to="/services/website-development-kanpur" className="inline-flex items-center gap-1.5 text-[#F5C518] hover:text-white transition-colors">
-                    Website Development in Kanpur <ArrowRight size={12} />
+                  <Link to="/web-developer-kanpur" className="inline-flex items-center gap-1.5 text-[#F5C518] hover:text-white transition-colors">
+                    Website Developer in Kanpur <ArrowRight size={12} aria-hidden="true" />
                   </Link>
-                  <Link to="/services/app-development-kanpur" className="inline-flex items-center gap-1.5 text-[#F5C518] hover:text-white transition-colors">
-                    Mobile App Development in Kanpur <ArrowRight size={12} />
+                  <Link to="/app-developer-kanpur" className="inline-flex items-center gap-1.5 text-[#F5C518] hover:text-white transition-colors">
+                    Mobile App Development in Kanpur &amp; UP <ArrowRight size={12} aria-hidden="true" />
                   </Link>
-                  <Link to="/services/saas-development" className="inline-flex items-center gap-1.5 text-[#F5C518] hover:text-white transition-colors">
-                    Custom Software &amp; SaaS Engineering <ArrowRight size={12} />
+                  <Link to="/saas-software-kanpur" className="inline-flex items-center gap-1.5 text-[#F5C518] hover:text-white transition-colors">
+                    Custom Software &amp; B2B SaaS <ArrowRight size={12} aria-hidden="true" />
+                  </Link>
+                  <Link to="/graphic-designer-kanpur" className="inline-flex items-center gap-1.5 text-[#F5C518] hover:text-white transition-colors">
+                    AI &amp; Graphic Design (Kanpur &amp; UP) <ArrowRight size={12} aria-hidden="true" />
+                  </Link>
+                  <Link to="/services/ecommerce-website-kanpur" className="inline-flex items-center gap-1.5 text-[#F5C518] hover:text-white transition-colors">
+                    E-Commerce Website Kanpur <ArrowRight size={12} aria-hidden="true" />
                   </Link>
                 </div>
               </div>
@@ -279,7 +285,7 @@ export default function Contact() {
                   )}
                 </AnimatePresence>
 
-                <p className="text-xs text-center" style={{ color: '#6B6B7A' }}>
+                <p className="text-xs text-center text-[#A0A0AA]">
                   Your information is kept private and never shared.
                 </p>
               </form>

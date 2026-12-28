@@ -27,8 +27,10 @@ import {
 import {
   breadcrumbSchema,
   faqSchema,
+  hubServiceSchema,
   professionalServiceSchema,
 } from '../lib/schema';
+import AtAGlanceBox from '../components/conversion/AtAGlanceBox';
 import AppCostEstimator from '../components/conversion/AppCostEstimator';
 import QuickLeadForm from '../components/conversion/QuickLeadForm';
 import StickyWhatsAppCta from '../components/conversion/StickyWhatsAppCta';
@@ -55,7 +57,7 @@ const APP_NICHE_SERVICES = [
 export default function AppDeveloperKanpur() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const canonicalUrl = `${SITE_URL}/app-developer-kanpur`;
-  const pageTitle = 'Application Developer in Kanpur & Uttar Pradesh | Kavya Agrawal';
+  const pageTitle = 'Application Developer in Kanpur & UP | Android & iOS';
   const pageDesc =
     'Hire Kavya Agrawal, a freelance mobile app developer in Kalyanpur, Kanpur & UP. Android & iOS apps (React Native/Expo), APIs, admin panels & store launch.';
 
@@ -88,6 +90,17 @@ export default function AppDeveloperKanpur() {
         <meta name="twitter:image:alt" content={OG_IMAGES['app-development-kanpur'].alt} />
         <script type="application/ld+json">
           {JSON.stringify(professionalServiceSchema('₹₹–₹₹₹'))}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify(
+            hubServiceSchema({
+              path: '/app-developer-kanpur',
+              name: 'Mobile Application Development in Kanpur & Uttar Pradesh',
+              serviceType: 'Android & iOS Mobile App Development',
+              description: pageDesc,
+              areaServed: ['Kanpur Nagar', 'Kanpur', 'Uttar Pradesh', 'India'],
+            })
+          )}
         </script>
         <script type="application/ld+json">
           {JSON.stringify(faqSchema(APP_FAQS, `${canonicalUrl}#faq`))}
@@ -178,6 +191,19 @@ export default function AppDeveloperKanpur() {
               />
             </div>
           </section>
+
+          {/* AEO / GEO Extractable Quick Answer Block */}
+          <AtAGlanceBox
+            id="app-at-a-glance"
+            title="Mobile App Development in Kanpur & UP — At a Glance"
+            summary="Kavya Agrawal builds cross-platform Android and iOS apps (React Native / Expo & Flutter), REST APIs, Razorpay/UPI checkout, and admin web dashboards for Kanpur businesses, schools, coaching institutes, and startups across Uttar Pradesh—with full Play Store, App Store, and source-code ownership."
+            items={[
+              { label: 'Typical INR Range', value: '₹35,000 – ₹2,80,000+ (MVP to Store)' },
+              { label: 'Delivery Timeline', value: '3–5 wks (MVP) · 6–10 wks (Growth)' },
+              { label: 'Core Tech Stack', value: 'React Native / Expo, Flutter, Firebase' },
+              { label: 'Service Area', value: 'Kanpur 208026 & 11+ UP cities' },
+            ]}
+          />
 
           {/* Comparison Table */}
           <section aria-labelledby="app-comparison-heading">

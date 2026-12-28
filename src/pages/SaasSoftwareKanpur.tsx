@@ -30,8 +30,10 @@ import {
 import {
   breadcrumbSchema,
   faqSchema,
+  hubServiceSchema,
   professionalServiceSchema,
 } from '../lib/schema';
+import AtAGlanceBox from '../components/conversion/AtAGlanceBox';
 import SaasCostEstimator from '../components/conversion/SaasCostEstimator';
 import QuickLeadForm from '../components/conversion/QuickLeadForm';
 import StickyWhatsAppCta from '../components/conversion/StickyWhatsAppCta';
@@ -91,6 +93,17 @@ export default function SaasSoftwareKanpur() {
         <meta name="twitter:image:alt" content={OG_IMAGES['saas-development'].alt} />
         <script type="application/ld+json">
           {JSON.stringify(professionalServiceSchema('₹₹–₹₹₹'))}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify(
+            hubServiceSchema({
+              path: '/saas-software-kanpur',
+              name: 'Custom Software & B2B SaaS Development in Kanpur & Uttar Pradesh',
+              serviceType: 'Custom Software, ERP, CRM & B2B SaaS Engineering',
+              description: pageDesc,
+              areaServed: ['Kanpur Nagar', 'Kanpur', 'Uttar Pradesh', 'India'],
+            })
+          )}
         </script>
         <script type="application/ld+json">
           {JSON.stringify(faqSchema(SAAS_FAQS, `${canonicalUrl}#faq`))}
@@ -181,6 +194,19 @@ export default function SaasSoftwareKanpur() {
               />
             </div>
           </section>
+
+          {/* AEO / GEO Extractable Quick Answer Block */}
+          <AtAGlanceBox
+            id="saas-at-a-glance"
+            title="Custom Software & B2B SaaS in Kanpur & UP — At a Glance"
+            summary="Kavya Agrawal designs and engineers internal automation tools, manufacturing ERPs, custom CRMs, and multi-tenant B2B SaaS MVPs for Kanpur industrial zones (Panki, Jajmau, Dada Nagar) and founders across Uttar Pradesh. Clients retain 100% private GitHub IP ownership with zero per-user licensing fees."
+            items={[
+              { label: 'Typical INR Range', value: '₹45,000 – ₹3,80,000+ (Enterprise ₹4L+)' },
+              { label: 'Delivery Timeline', value: '3–5 wks (Tool) · 8–14 wks (SaaS MVP)' },
+              { label: 'Core Tech Stack', value: 'React, Next.js, Node/Python, Postgres' },
+              { label: 'Ownership & Security', value: '100% GitHub IP · RBAC & RLS ready' },
+            ]}
+          />
 
           {/* Comparison Table */}
           <section aria-labelledby="saas-comparison-heading">

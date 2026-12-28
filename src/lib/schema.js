@@ -397,22 +397,22 @@ export function professionalServiceSchema(priceRange = '₹₹') {
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Software, Website & App Development Services',
+      name: 'Software, Website, App & AI Design Services',
       itemListElement: [
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
             name: 'Website Development in Kanpur',
-            url: `${SITE_URL}/services/website-development-kanpur`,
+            url: `${SITE_URL}/web-developer-kanpur`,
           },
         },
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Mobile App Development in Kanpur',
-            url: `${SITE_URL}/services/app-development-kanpur`,
+            name: 'Mobile App Development in Kanpur & Uttar Pradesh',
+            url: `${SITE_URL}/app-developer-kanpur`,
           },
         },
         {
@@ -420,11 +420,60 @@ export function professionalServiceSchema(priceRange = '₹₹') {
           itemOffered: {
             '@type': 'Service',
             name: 'Custom Software & B2B SaaS Development',
-            url: `${SITE_URL}/services/saas-development`,
+            url: `${SITE_URL}/saas-software-kanpur`,
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'AI Graphic Design & Visual Branding in Kanpur & UP',
+            url: `${SITE_URL}/graphic-designer-kanpur`,
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'E-Commerce Website Development in Kanpur',
+            url: `${SITE_URL}/services/ecommerce-website-kanpur`,
           },
         },
       ],
     },
+  };
+}
+
+/**
+ * Hub Service Schema: Explicit Service entity for top-level canonical service hubs
+ * (/web-developer-kanpur, /app-developer-kanpur, /saas-software-kanpur, /graphic-designer-kanpur)
+ * linking cleanly back to #localbusiness and #person.
+ */
+export function hubServiceSchema({
+  path,
+  name,
+  serviceType,
+  description,
+  areaServed = ['Kanpur Nagar', 'Kanpur', 'Uttar Pradesh', 'India'],
+  offers,
+}) {
+  const url = `${SITE_URL}${path}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name,
+    serviceType,
+    description,
+    url,
+    provider: {
+      '@id': `${SITE_URL}/#localbusiness`,
+    },
+    areaServed: areaServed.map((area) => ({
+      '@type': area === 'India' ? 'Country' : area === 'Uttar Pradesh' ? 'State' : 'City',
+      name: area,
+    })),
+    ...(offers ? { offers } : {}),
   };
 }
 

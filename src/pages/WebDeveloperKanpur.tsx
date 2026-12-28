@@ -27,8 +27,10 @@ import {
 import {
   breadcrumbSchema,
   faqSchema,
+  hubServiceSchema,
   professionalServiceSchema,
 } from '../lib/schema';
+import AtAGlanceBox from '../components/conversion/AtAGlanceBox';
 import CostEstimator from '../components/conversion/CostEstimator';
 import QuickLeadForm from '../components/conversion/QuickLeadForm';
 import StickyWhatsAppCta from '../components/conversion/StickyWhatsAppCta';
@@ -107,6 +109,17 @@ export default function WebDeveloperKanpur() {
         <meta name="twitter:image" content={OG_IMAGES['website-development-kanpur'].url} />
         <meta name="twitter:image:alt" content={OG_IMAGES['website-development-kanpur'].alt} />
         <script type="application/ld+json">{JSON.stringify(professionalServiceSchema())}</script>
+        <script type="application/ld+json">
+          {JSON.stringify(
+            hubServiceSchema({
+              path: '/web-developer-kanpur',
+              name: 'Website Development in Kanpur',
+              serviceType: 'Website Development & Local SEO',
+              description: pageDesc,
+              areaServed: ['Kanpur Nagar', 'Kanpur', 'Uttar Pradesh', 'India'],
+            })
+          )}
+        </script>
         <script type="application/ld+json">
           {JSON.stringify(faqSchema(KANPUR_FAQS, `${canonicalUrl}#faq`))}
         </script>
@@ -196,6 +209,19 @@ export default function WebDeveloperKanpur() {
               />
             </div>
           </section>
+
+          {/* AEO / GEO Extractable Quick Answer Block */}
+          <AtAGlanceBox
+            id="web-at-a-glance"
+            title="Website Development in Kanpur — At a Glance"
+            summary="Kavya Agrawal builds custom React and Next.js business websites, Razorpay/UPI e-commerce stores, and bilingual school or coaching portals from Kalyanpur, Kanpur (208026). Every build includes mobile-first UX, direct WhatsApp/phone CTAs, clean on-page SEO, and 100% client ownership of domain, hosting, and source code."
+            items={[
+              { label: 'Typical INR Range', value: '₹8,000 – ₹85,000 (Web Apps ₹75k+)' },
+              { label: 'Delivery Timeline', value: '3–7 days (Starter) · 10–15 days (Growth)' },
+              { label: 'Core Tech Stack', value: 'React, Next.js, TypeScript, Tailwind' },
+              { label: 'Location & Terms', value: 'Kalyanpur, Kanpur 208026 · 50/50 split' },
+            ]}
+          />
 
           {/* Pain Points */}
           <section aria-labelledby="pain-points-heading">
@@ -522,7 +548,7 @@ export default function WebDeveloperKanpur() {
                       <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/5 text-[#F5C518] border border-[#F5C518]/25">
                         {item.status}
                       </span>
-                      <span className="text-xs text-[#8D8D9A]">{item.location}</span>
+                      <span className="text-xs text-[#A0A0AA]">{item.location}</span>
                     </div>
                     <h3 className="font-display font-bold text-xl text-white mb-2 group-hover:text-[#F5C518] transition-colors">
                       {item.title}
@@ -595,7 +621,18 @@ export default function WebDeveloperKanpur() {
               </Link>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {blogPosts.map((post) => (
+              {blogPosts
+                .filter((p) =>
+                  [
+                    'website-development-cost-kanpur',
+                    'nextjs-vs-wordpress-kanpur',
+                    'kanpur-google-maps-ranking-guide',
+                    'website-cost-calculator-guide-india',
+                    'whatsapp-ordering-website-vs-zomato',
+                    'local-seo-google-business-profile-checklist',
+                  ].includes(p.slug)
+                )
+                .map((post) => (
                 <Link
                   key={post.slug}
                   to={`/blog/${post.slug}`}

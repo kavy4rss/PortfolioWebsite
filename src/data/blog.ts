@@ -23,31 +23,34 @@ import {
   DESIGN_TERMS,
 } from './designHub';
 
-export interface BlogSection {
-  heading: string;
-  paragraphs: string[];
-  bullets?: string[];
-}
+import { webBlogPosts } from './blogs/web';
+import { appBlogPosts } from './blogs/app';
+import { softwareBlogPosts } from './blogs/software';
+import { aiBlogPosts } from './blogs/ai';
+import { seoBlogPosts } from './blogs/seo';
+import { saasBlogPosts } from './blogs/saas';
+import type { BlogPost } from './blogTypes';
 
-export interface BlogPost {
-  slug: string;
-  title: string;
-  shortTitle: string;
-  metaTitle: string;
-  metaDescription: string;
-  excerpt: string;
-  category: string;
-  readTime: string;
-  publishedAt: string;
-  updatedAt: string;
-  ogImage: string;
-  tags: string[];
-  sections: BlogSection[];
-  ctaLabel: string;
-  ctaHref: string;
-}
+export type {
+  BlogPost,
+  BlogSection,
+  BlogFaq,
+  BlogDirectAnswer,
+  BlogProofLink,
+} from './blogTypes';
 
-export const blogPosts: BlogPost[] = [
+export const BLOG_PILLARS = [
+  'All',
+  'Website',
+  'App',
+  'Software',
+  'AI',
+  'SEO & Ranking',
+  'SaaS',
+  'Local Guides',
+] as const;
+
+const coreKanpurGuides: BlogPost[] = [
   {
     slug: 'website-development-cost-kanpur',
     title: 'Website Development Cost in Kanpur (2026–2027 Complete INR Breakdown)',
@@ -430,6 +433,16 @@ export const blogPosts: BlogPost[] = [
     ctaLabel: 'Estimate Your Design Cost in INR',
     ctaHref: '/graphic-designer-kanpur#design-estimator',
   },
+];
+
+export const blogPosts: BlogPost[] = [
+  ...coreKanpurGuides,
+  ...webBlogPosts,
+  ...appBlogPosts,
+  ...softwareBlogPosts,
+  ...aiBlogPosts,
+  ...seoBlogPosts,
+  ...saasBlogPosts,
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { socialLinks, contactInfo } from '../../data/social';
 import { useCopyrightYear } from '../../hooks/useCopyrightYear';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import ObfuscatedEmail from '../ui/ObfuscatedEmail';
 
 const quickLinks = [
@@ -50,6 +51,7 @@ function KALogoSmall() {
 
 export default function Footer() {
   const year = useCopyrightYear();
+  const reducedMotion = useReducedMotion();
 
   return (
     <footer
@@ -115,9 +117,9 @@ export default function Footer() {
                     target={isExternal ? '_blank' : undefined}
                     rel={isExternal ? 'noopener noreferrer' : undefined}
                     aria-label={name}
-                    whileHover={{ y: -3, scale: 1.1 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="w-10 h-10 rounded-xl flex items-center justify-center transition-colors duration-200"
+                    whileHover={reducedMotion ? undefined : { y: -3, scale: 1.08 }}
+                    whileTap={reducedMotion ? undefined : { scale: 0.95 }}
+                    className="w-11 h-11 rounded-xl flex items-center justify-center transition-colors duration-200 hover:border-[#F5C518]/35"
                     style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}
                   >
                     <Icon size={16} style={{ color: '#A0A0AA' }} />
@@ -194,15 +196,15 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom bar */}
+        {/* Bottom bar (WCAG AA contrast >= 4.5:1) */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-12 pt-8 border-t border-white/5">
-          <p className="text-xs text-[#6B6B7A]">
+          <p className="text-xs text-[#A0A0AA]">
             © {year} Kavya Agrawal. All rights reserved. · Updated{' '}
-            <time dateTime="2026-12-23">Dec 2026</time>
+            <time dateTime="2026-12-28">Dec 2026</time>
           </p>
-          <p className="text-xs text-[#6B6B7A]">
+          <p className="text-xs text-[#A0A0AA]">
             Kanpur, Uttar Pradesh ·{' '}
-            <span className="text-[#F5C518]">Website, App &amp; SaaS Development</span>
+            <span className="text-[#F5C518]">Website, App, SaaS &amp; AI Design</span>
           </p>
         </div>
       </div>
