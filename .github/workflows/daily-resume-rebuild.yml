@@ -15,8 +15,21 @@ jobs:
           VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
         run: |
           if [ -z "$VERCEL_DEPLOY_HOOK_URL" ]; then
-            echo "VERCEL_DEPLOY_HOOK_URL secret is not configured. Skipping deploy hook call."
+            echo "::error::Secret VERCEL_DEPLOY_HOOK_URL is missing or empty. Add it under GitHub Repo → Settings → Secrets and variables → Actions → New repository secret."
             exit 1
           fi
-          curl -fsS -X POST "$VERCEL_DEPLOY_HOOK_URL"
-          echo "Vercel rebuild triggered successfully."
+
+          HTTP_CODE=$(curl -sS -o /tmp/response.txt -w "%{http_code}" -X POST "$VERCEL_DEPLOY_HOOK_URL") || {
+            echo "::error::curl request to Vercel Deploy Hook failed before receiving an HTTP response."
+            rm -f /tmp/response.txt
+            exit 1
+          }
+
+          rm -f /tmp/response.txt
+
+          if [ "$HTTP_CODE" -lt 200 ] || [ "$HTTP_CODE" -ge 300 ]; then
+            echo "::error::Vercel Deploy Hook returned HTTP $HTTP_CODE (expected 2xx). Verify the deploy hook URL is active and not revoked."
+            exit 1
+          fi
+
+          echo "Vercel rebuild triggered successfully (HTTP $HTTP_CODE)."
