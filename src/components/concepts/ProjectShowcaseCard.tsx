@@ -211,6 +211,7 @@ export default function ProjectShowcaseCard({
                 href={item.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`Open live preview for ${item.title}`}
                 className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-black transition-transform [@media(hover:hover)]:hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518]"
                 style={{ background: 'linear-gradient(135deg, #F5C518, #FFE57F)' }}
               >
@@ -220,6 +221,7 @@ export default function ProjectShowcaseCard({
             ) : item.detailRoute ? (
               <Link
                 to={item.detailRoute}
+                aria-label={`View details for ${item.title}`}
                 className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-black transition-transform [@media(hover:hover)]:hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518]"
                 style={{ background: 'linear-gradient(135deg, #F5C518, #FFE57F)' }}
               >
@@ -238,6 +240,7 @@ export default function ProjectShowcaseCard({
             <button
               type="button"
               onClick={(e) => onSelect(item, e.currentTarget)}
+              aria-label={`View details for ${item.title}`}
               className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-white bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.1] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518]"
             >
               <Eye size={14} aria-hidden="true" />
