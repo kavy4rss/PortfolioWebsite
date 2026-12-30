@@ -97,6 +97,7 @@ Intent separation:
 ### Technical Showcase & Concept Specs (`/projects/*`)
 - **FreelanceCRM** (`/projects/freelancer-crm`) — *Live Demo (Auth Required)* (`https://freelancercrm-ten.vercel.app/`).
 - **Craft Stock Manager** (`/projects/craftstockmanager`) — *Live Demo (LocalStorage)* (`https://craftstockmanager.vercel.app/`).
+- **AarogyaCare Clinic & Diagnostics** (`/projects/aarogyacare`) — *Portfolio Showcase / Live Demo (Not a Client Project)* (`https://healthcare-website-project.vercel.app/`). Self-built multi-vertical healthcare demo for clinics, hospitals, dentists, and diagnostic labs with appointment booking, lab test discovery, simulated OTP, PDF reports, RBAC, and privacy-aware UX.
 - **VectorCyb** (`/projects/vectorcyb`) — *Concept / Prototype* technical build breakdown.
 - **Signal Scout** (`/projects/signal-scout`) — *Prototype* Manifest V3 Chrome extension using Gemini Nano.
 - **Funnel Fix Pro** (`/projects/funnelfixpro`) — *Interactive Demo (Mock Audit)* (`https://funnelfixpro.vercel.app/`).
@@ -134,7 +135,7 @@ Intent separation:
 
 ### Static Discovery Endpoints
 - `/robots.txt`: Crawler permissions referencing `sitemap.xml`.
-- `/sitemap.xml`: 84 canonical HTML routes mapped 1:1 to `dist/*.html` (`index.html` + 83 prerendered flat route files).
+- `/sitemap.xml`: 85 canonical HTML routes mapped 1:1 to `dist/*.html` (`index.html` + 84 prerendered flat route files).
 - `/llms.txt`: Concise plain-text context summary.
 - `/llms-full.txt`: This full technical & service reference document.
 - `/resume.pdf`: Auto-generated ATS-readable resume built from `src/data/portfolio.ts`.

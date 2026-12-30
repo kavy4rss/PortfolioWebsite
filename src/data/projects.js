@@ -343,6 +343,54 @@ export const projects = [
     featured: false,
     comingSoon: true,
   },
+  {
+    id: 9,
+    slug: 'aarogyacare',
+    title: 'AarogyaCare Clinic & Diagnostics',
+    metaTitle: 'AarogyaCare Healthcare SaaS Demo — Kavya Agrawal',
+    metaDescription:
+      'AarogyaCare is a multi-vertical healthcare web app demo for clinics, hospitals, dentists, and labs featuring appointment booking and localStorage workflows.',
+    demoLabel: 'Live Demo (Local Storage)',
+    ogImage: '/og/projects.jpg',
+    ogAlt: 'AarogyaCare Clinic & Diagnostics multi-vertical healthcare web application demo by Kavya Agrawal',
+    kind: 'showcase',
+    status: 'Showcase',
+    datePublished: '2026-12-30T00:00:00+05:30',
+    dateModified: '2026-12-30T00:00:00+05:30',
+    tagline:
+      'Multi-vertical healthcare demo for hospitals, clinics, dentists, and diagnostic labs with client-side booking and report workflows',
+    category: 'Web Application / Healthcare SaaS Showcase',
+    tags: ['SaaS', 'Web'],
+    cardTags: ['React', 'Healthcare Demo', 'LocalStorage', 'RBAC'],
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'LocalStorage', 'Simulated OTP', 'PDF Reports', 'RBAC'],
+    applicationCategory: 'HealthApplication',
+    operatingSystem: 'Web Browser',
+    whatItIs:
+      'AarogyaCare Clinic & Diagnostics is a self-built portfolio showcase web application (not a client project) created as a demo for hospitals, clinics, dentists, and diagnostic labs.',
+    whoItsFor:
+      'Built purely as a portfolio showcase demonstrating multi-vertical healthcare booking, lab discovery, and privacy-aware patient/staff workflows in the browser.',
+    measurableCapability:
+      'Personal showcase running completely in the browser via a localStorage repository layer (zero SQL backend required for instant demoing), featuring simulated OTP login, role-based patient/staff views, and PDF report previews.',
+    description:
+      'A self-built portfolio showcase (not a client project) demonstrating a multi-vertical healthcare web platform with appointment booking, lab test discovery, report management, and privacy-first workflows running completely in the browser via localStorage. Adaptable across clinics, hospitals, dentists, and diagnostic labs, with simulated OTP authentication and sample data.',
+    problem:
+      'Local clinics, dental practices, and diagnostic labs often rely on slow brochure websites and scattered phone calls for appointment scheduling, test discovery, and report sharing.',
+    solution:
+      'Built an adaptable multi-vertical healthcare demo platform running entirely in the browser via a clean localStorage repository layer so teams can test appointment booking, lab test browsing, role-based workflows, and privacy-aware notifications instantly without backend setup.',
+    role: 'Solo Developer (Portfolio Showcase)',
+    features: [
+      'Multi-vertical layout adaptable for clinics, hospitals, dentists, and diagnostic labs',
+      'Interactive appointment booking and lab test browsing flows',
+      'Client-side localStorage repository layer (zero SQL backend required for instant demoing)',
+      'Simulated OTP login, notifications (omitting sensitive test names), PDF report views, and role-based access (patient / staff)',
+      'Responsive UI, accessibility, SEO meta tags, and privacy-aware UX (ConsentLog, PatientFeedback)',
+    ],
+    color: '#14B8A6',
+    liveUrl: 'https://healthcare-website-project.vercel.app/',
+    githubUrl: '#',
+    featured: false,
+    comingSoon: false,
+  },
 ];
 
 export const projectCategories = ['All', 'SaaS', 'Productivity', 'Inventory', 'Web', 'App', 'AI'];

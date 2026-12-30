@@ -132,6 +132,21 @@ export const portfolio = {
       showOnResume: true,
     },
     {
+      slug: 'aarogyacare',
+      title: 'AarogyaCare Clinic & Diagnostics',
+      category: 'Web Application / Healthcare SaaS',
+      status: 'Live Demo',
+      statusNote: 'Local Storage Demo',
+      summary: 'Personal portfolio showcase (not a client project) for clinics, hospitals, dentists, and diagnostic labs.',
+      resumeLines: [
+        'Self-built browser showcase with appointment booking, lab test discovery, and PDF report views via localStorage.',
+        'Includes simulated OTP login, patient/staff role-based access, and privacy-aware notifications and consent logs.',
+      ],
+      tech: ['React', 'TypeScript', 'Tailwind CSS', 'LocalStorage', 'RBAC'],
+      url: 'https://healthcare-website-project.vercel.app/',
+      showOnResume: true,
+    },
+    {
       slug: 'vectorcyb',
       title: 'VectorCyb',
       category: 'SaaS / AI',

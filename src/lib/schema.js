@@ -217,6 +217,8 @@ export function softwareApplicationSchema(project) {
       '@id': `${SITE_URL}/#organization`,
     },
     keywords: (project.tags || []).concat(project.tech || []).join(', '),
+    ...(project.datePublished ? { datePublished: toIsoDateTime(project.datePublished) } : {}),
+    ...(project.dateModified ? { dateModified: toIsoDateTime(project.dateModified) } : {}),
     ...(project.githubUrl && project.githubUrl !== '#' ? { sameAs: project.githubUrl } : {}),
   };
 }
