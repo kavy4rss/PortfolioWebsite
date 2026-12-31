@@ -119,7 +119,7 @@ export default function ProjectShowcaseCard({
               <span className="font-display font-bold text-lg text-white/95 tracking-tight">
                 {item.title}
               </span>
-              <span className="text-xs font-medium text-[#9A9AA6] mt-1">
+              <span className="text-xs font-medium text-[#A8A8B3] mt-1">
                 {item.category}
               </span>
             </div>
@@ -167,12 +167,36 @@ export default function ProjectShowcaseCard({
           {/* Title & Summary */}
           <div className="flex flex-col gap-1.5">
             <h2 className="font-display font-bold text-lg sm:text-xl text-white leading-snug">
-              {item.title}
+              {item.detailRoute ? (
+                <Link
+                  to={item.detailRoute}
+                  aria-label={`Read case study for ${item.title}`}
+                  className="hover:text-[#F5C518] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518] rounded-md"
+                >
+                  {item.title}
+                </Link>
+              ) : (
+                item.title
+              )}
             </h2>
-            <p className="text-base leading-relaxed text-[#A0A0AA] line-clamp-2 max-w-[65ch]">
+            <p className="text-base leading-relaxed text-[#A8A8B3] line-clamp-2 max-w-[65ch]">
               {item.summary}
             </p>
           </div>
+
+          {/* Direct case-study link for showcase items so /projects/<slug> gets strong crawlable anchor equity */}
+          {item.detailRoute && !item.featuredProjectSlug && (
+            <div>
+              <Link
+                to={item.detailRoute}
+                aria-label={`Read full case study for ${item.title}`}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F5C518] hover:text-white transition-colors py-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518]"
+              >
+                <span>Read case study</span>
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </Link>
+            </div>
+          )}
 
           {/* Cross-reference for Funnel Fix Pro & Vyoamax on /client-concepts */}
           {item.featuredProjectSlug && (

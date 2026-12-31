@@ -331,6 +331,7 @@ export default function ConceptDetailModal({
                   href={concept.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`Open live preview for ${concept.title}`}
                   className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-pill text-sm font-semibold text-black transition-transform [@media(hover:hover)]:hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518]"
                   style={{ background: 'linear-gradient(135deg, #F5C518, #FFE57F)' }}
                 >

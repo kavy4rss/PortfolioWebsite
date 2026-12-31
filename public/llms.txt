@@ -55,7 +55,7 @@ Kavya Agrawal designs and ships fast business websites, custom software, multi-t
 - [Signal Scout](https://kavyagrawal.vercel.app/projects/signal-scout): Privacy-first Manifest V3 Chrome Extension scoring social feed credibility on-device with Google Gemini Nano.
 - [Funnel Fix Pro](https://kavyagrawal.vercel.app/projects/funnelfixpro): AI-driven lead qualification and revenue operations platform built with React 18, TypeScript, and Zod.
 - [Craft Stock Manager](https://kavyagrawal.vercel.app/projects/craftstockmanager): Offline-first inventory and stock tracker demo for small craft businesses using LocalStorage ([Live](https://craftstockmanager.vercel.app/)).
-- [AarogyaCare Clinic & Diagnostics](https://kavyagrawal.vercel.app/projects/aarogyacare): Self-built portfolio showcase (not a client project) demonstrating a multi-vertical healthcare web app using browser localStorage workflows ([Live](https://healthcare-website-project.vercel.app/)).
+- [AarogyaCare Clinic & Diagnostics](https://kavyagrawal.vercel.app/projects/aarogyacare): Multi-vertical healthcare demo for hospitals, clinics, dentists, and diagnostic labs using client-side localStorage workflows ([Live](https://healthcare-website-project.vercel.app/)).
 - [SafeGuard AI](https://kavyagrawal.vercel.app/projects/safeguard): Cross-platform Flutter security app detecting SMS phishing and scams using Aho-Corasick matching and Gemini 1.5 Flash.
 
 ## Client Concepts
