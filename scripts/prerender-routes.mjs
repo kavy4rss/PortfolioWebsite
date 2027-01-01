@@ -668,6 +668,18 @@ for (const svc of services) {
             .join('\n          ')}
         </section>
         <section>
+          <h2>Related Services</h2>
+          <ul>
+            ${services
+              .filter((other) => other.slug !== svc.slug)
+              .map(
+                (other) =>
+                  `<li><a href="/services/${escHtml(other.slug)}"><strong>${escHtml(other.shortTitle)}</strong></a> — ${escHtml(other.leadSummary)}</li>`
+              )
+              .join('\n            ')}
+          </ul>
+        </section>
+        <section>
           <h2>Start Your Project</h2>
           <p>Kavya Agrawal · Kalyanpur, Kanpur, Uttar Pradesh 208026 — Call <a href="tel:+918467078545">${PHONE_DISPLAY}</a> or <a href="/contact">send your project brief</a>.</p>
         </section>`,
@@ -998,8 +1010,8 @@ routeConfigs.push({
   title: 'AI Graphic Designer in Kanpur & UP | Logos, Print & Social',
   description:
     'Hire Kavya Agrawal, an AI graphic designer in Kalyanpur, Kanpur & UP. Brand kits, logos, 300 DPI print posters, social media packs & Hindi/English designs.',
-  ogImage: OG_IMAGES.home.url,
-  ogImageAlt: 'AI Graphic Designer in Kanpur and Uttar Pradesh — Kavya Agrawal',
+  ogImage: OG_IMAGES['graphic-designer-kanpur'].url,
+  ogImageAlt: OG_IMAGES['graphic-designer-kanpur'].alt,
   priority: '0.96',
   changefreq: 'weekly',
   sources: ['src/pages/GraphicDesignerKanpur.tsx', 'src/data/designHub.ts'],
@@ -1133,8 +1145,8 @@ routeConfigs.push({
   title: 'Web, App, SaaS & SEO Guides | Kanpur & UP — Kavya Agrawal',
   description:
     'Practical INR pricing guides, interactive checklists, tech comparisons, AI workflows, and local SEO playbooks for Kanpur, UP, and Indian founders.',
-  ogImage: OG_IMAGES.home.url,
-  ogImageAlt: OG_IMAGES.home.alt,
+  ogImage: OG_IMAGES.blog.url,
+  ogImageAlt: OG_IMAGES.blog.alt,
   priority: '0.85',
   changefreq: 'weekly',
   sources: ['src/pages/BlogIndex.tsx', 'src/data/blog.ts'],
@@ -1162,11 +1174,31 @@ routeConfigs.push({
 });
 
 // Blog Posts: /blog/[slug]
-for (const post of blogPosts) {
+for (let postIdx = 0; postIdx < blogPosts.length; postIdx++) {
+  const post = blogPosts[postIdx];
   if (!ROUTE_LASTMOD[`/blog/${post.slug}`]) {
     ROUTE_LASTMOD[`/blog/${post.slug}`] = post.updatedAt || post.publishedAt || '2026-12-28';
   }
   const canonical = `${SITE_URL}/blog/${post.slug}`;
+
+  // Ring-connected related guides (guarantees every blog post gets 2+ dofollow incoming links)
+  const pickedRelated = (post.relatedSlugs || [])
+    .map((s) => blogPosts.find((p) => p.slug === s))
+    .filter((p) => p && p.slug !== post.slug);
+  const ringRelated = [];
+  for (let offset = 1; offset <= 3; offset++) {
+    const candidate = blogPosts[(postIdx + offset) % blogPosts.length];
+    if (
+      candidate &&
+      candidate.slug !== post.slug &&
+      !pickedRelated.some((x) => x.slug === candidate.slug) &&
+      !ringRelated.some((x) => x.slug === candidate.slug)
+    ) {
+      ringRelated.push(candidate);
+    }
+  }
+  const relatedList = [...pickedRelated, ...ringRelated].slice(0, 4);
+
   routeConfigs.push({
     routePath: `/blog/${post.slug}`,
     title: post.metaTitle,
@@ -1220,13 +1252,30 @@ for (const post of blogPosts) {
           </section>`
               : ''
           }
+          ${
+            post.proofLinks && post.proofLinks.length > 0
+              ? `<section>
+            <h2>Related Proof &amp; Service Pages</h2>
+            <ul>
+              ${post.proofLinks.map((pl) => `<li><a href="${escHtml(pl.href)}">${escHtml(pl.label)}</a></li>`).join('\n              ')}
+            </ul>
+          </section>`
+              : ''
+          }
+          <section>
+            <h2>Related Guides</h2>
+            <ul>
+              ${relatedList.map((r) => `<li><a href="/blog/${escHtml(r.slug)}">${escHtml(r.title)}</a></li>`).join('\n              ')}
+            </ul>
+          </section>
           <p><a href="${escHtml(post.ctaHref)}">${escHtml(post.ctaLabel)}</a> | <a href="/blog">All Buyer Guides</a></p>
         </article>`,
   });
 }
 
 // Individual Project Detail pages (problem, solution, features, tech stack, screenshots, links)
-for (const project of projects) {
+for (let projIdx = 0; projIdx < projects.length; projIdx++) {
+  const project = projects[projIdx];
   const ogImg = project.ogImage ? `${SITE_URL}${project.ogImage}` : OG_IMAGES.projects.url;
   const ogImgAlt = project.ogAlt || `${project.title} built by Kavya Agrawal`;
   const metaDesc = project.metaDescription || project.tagline;
@@ -1292,6 +1341,16 @@ for (const project of projects) {
                 ? `<a href="${escHtml(project.githubUrl)}" rel="noopener noreferrer">GitHub Repository</a> | `
                 : ''
             }<a href="/projects">Back to Projects</a> | <a href="/contact">Discuss a Similar Build</a></p>
+          </section>
+          <section>
+            <h2>Related Projects</h2>
+            <ul>
+              ${[1, 2, 3]
+                .map((offset) => projects[(projIdx + offset) % projects.length])
+                .filter((p) => p && p.id !== project.id)
+                .map((p) => `<li><a href="/projects/${escHtml(p.slug)}"><strong>${escHtml(p.title)}</strong></a> — ${escHtml(p.tagline)}</li>`)
+                .join('\n              ')}
+            </ul>
           </section>
         </article>`,
   });

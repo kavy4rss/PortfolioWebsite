@@ -63,13 +63,13 @@ export default function GraphicDesignerKanpur() {
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDesc} />
-        <meta property="og:image" content={OG_IMAGES.home.url} />
-        <meta property="og:image:alt" content="AI Graphic Designer in Kanpur and Uttar Pradesh — Kavya Agrawal" />
+        <meta property="og:image" content={OG_IMAGES['graphic-designer-kanpur'].url} />
+        <meta property="og:image:alt" content={OG_IMAGES['graphic-designer-kanpur'].alt} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDesc} />
-        <meta name="twitter:image" content={OG_IMAGES.home.url} />
-        <meta name="twitter:image:alt" content="AI Graphic Designer in Kanpur and Uttar Pradesh — Kavya Agrawal" />
+        <meta name="twitter:image" content={OG_IMAGES['graphic-designer-kanpur'].url} />
+        <meta name="twitter:image:alt" content={OG_IMAGES['graphic-designer-kanpur'].alt} />
         <script type="application/ld+json">
           {JSON.stringify(professionalServiceSchema('₹–₹₹'))}
         </script>

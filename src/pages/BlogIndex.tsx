@@ -49,12 +49,13 @@ export default function BlogIndex() {
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDesc} />
-        <meta property="og:image" content={OG_IMAGES.home.url} />
-        <meta property="og:image:alt" content={OG_IMAGES.home.alt} />
+        <meta property="og:image" content={OG_IMAGES.blog.url} />
+        <meta property="og:image:alt" content={OG_IMAGES.blog.alt} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDesc} />
-        <meta name="twitter:image" content={OG_IMAGES.home.url} />
+        <meta name="twitter:image" content={OG_IMAGES.blog.url} />
+        <meta name="twitter:image:alt" content={OG_IMAGES.blog.alt} />
         <script type="application/ld+json">
           {JSON.stringify(
             breadcrumbSchema([

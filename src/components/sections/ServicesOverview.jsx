@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowRight, Globe, Smartphone, Layers, ShoppingBag } from 'lucide-react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
@@ -70,7 +70,7 @@ export default function ServicesOverview() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {CORE_SERVICES.map(({ slug, to, title, summary, Icon }, idx) => (
-            <motion.div
+            <m.div
               key={slug}
               initial={reducedMotion ? false : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -108,7 +108,7 @@ export default function ServicesOverview() {
                   </span>
                 </div>
               </Link>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

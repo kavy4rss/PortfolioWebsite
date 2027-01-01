@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
@@ -11,16 +11,25 @@ const PAGE_NAMES = {
   '/client-concepts': 'Client Concepts',
   '/clients':         'Clients',
   '/contact':         'Contact',
+  '/blog':            'Buyer Guides',
+  '/web-developer-kanpur': 'Web Development',
+  '/app-developer-kanpur': 'App Development',
+  '/saas-software-kanpur': 'Software & SaaS',
+  '/graphic-designer-kanpur': 'AI & Design',
   '/privacy-policy':  'Privacy Policy',
   '/terms-of-service':'Terms of Service',
   '/services/website-development-kanpur': 'Website Development',
   '/services/app-development-kanpur': 'App Development',
   '/services/saas-development': 'SaaS Development',
+  '/services/ecommerce-website-kanpur': 'E-Commerce',
 };
 
 function getPageName(pathname) {
   if (PAGE_NAMES[pathname]) return PAGE_NAMES[pathname];
   if (pathname.startsWith('/projects/')) return 'Project Details';
+  if (pathname.startsWith('/work/')) return 'Case Study';
+  if (pathname.startsWith('/blog/')) return 'Guide';
+  if (pathname.startsWith('/services/')) return 'Service';
   return 'Loading';
 }
 
@@ -74,12 +83,12 @@ function SweepOverlay({ pageName, onComplete }) {
   }, []);
 
   return (
-    <motion.div
+    <m.div
       className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden pointer-events-none"
       style={{ isolation: 'isolate' }}
     >
       {/* ── Yellow fill panel ── */}
-      <motion.div
+      <m.div
         className="absolute inset-0 origin-left"
         initial={{ scaleX: 0 }}
         animate={
@@ -98,7 +107,7 @@ function SweepOverlay({ pageName, onComplete }) {
       />
 
       {/* ── Subtle noise / grain over yellow ── */}
-      <motion.div
+      <m.div
         className="absolute inset-0"
         initial={{ scaleX: 0 }}
         animate={phase < 2 ? { scaleX: 1 } : { scaleX: 0 }}
@@ -115,7 +124,7 @@ function SweepOverlay({ pageName, onComplete }) {
       {/* ── Page name + spinner centred on overlay ── */}
       <AnimatePresence>
         {phase === 1 && (
-          <motion.div
+          <m.div
             key="label"
             initial={{ opacity: 0, y: 12, scale: 0.92 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -144,12 +153,12 @@ function SweepOverlay({ pageName, onComplete }) {
                 style={{ background: 'rgba(11,12,16,0.25)' }}
               />
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
       {/* ── Diagonal decorative stripe ── */}
-      <motion.div
+      <m.div
         className="absolute top-0 right-0 w-32 h-full"
         initial={{ opacity: 0 }}
         animate={{ opacity: phase === 1 ? 1 : 0 }}
@@ -159,7 +168,7 @@ function SweepOverlay({ pageName, onComplete }) {
           pointerEvents: 'none',
         }}
       />
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -186,7 +195,7 @@ export default function PageTransition({ children }) {
   return (
     <>
       {/* Instant paint on initial load; fade smoothly on subsequent route changes */}
-      <motion.div
+      <m.div
         key={location.pathname}
         initial={isRouteChange && !prefersReduced ? { opacity: 0 } : false}
         animate={{ opacity: 1 }}
@@ -198,7 +207,7 @@ export default function PageTransition({ children }) {
         }}
       >
         {children}
-      </motion.div>
+      </m.div>
 
       {/* The sweep overlay renders on top */}
       <AnimatePresence>

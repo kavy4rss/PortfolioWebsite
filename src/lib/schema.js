@@ -123,7 +123,10 @@ export function organizationSchema() {
       url: `${SITE_URL}/contact`,
       telephone: PHONE,
       contactType: 'customer support',
-      areaServed: 'Worldwide',
+      areaServed: {
+        '@type': 'Place',
+        name: 'Worldwide',
+      },
       availableLanguage: ['English', 'Hindi'],
     },
     sameAs: [
@@ -472,7 +475,14 @@ export function hubServiceSchema({
       '@id': `${SITE_URL}/#localbusiness`,
     },
     areaServed: areaServed.map((area) => ({
-      '@type': area === 'India' ? 'Country' : area === 'Uttar Pradesh' ? 'State' : 'City',
+      '@type':
+        area === 'India'
+          ? 'Country'
+          : area === 'Uttar Pradesh'
+            ? 'State'
+            : /district|nagar/i.test(area)
+              ? 'AdministrativeArea'
+              : 'City',
       name: area,
     })),
     ...(offers ? { offers } : {}),

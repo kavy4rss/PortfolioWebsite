@@ -351,7 +351,7 @@ export const projects = [
     metaDescription:
       'AarogyaCare is a multi-vertical healthcare web app demo for clinics, hospitals, dentists, and labs featuring appointment booking and localStorage workflows.',
     demoLabel: 'Live Demo (Local Storage)',
-    ogImage: '/og/projects.jpg',
+    ogImage: '/og/project-aarogyacare.jpg',
     ogAlt: 'AarogyaCare Clinic & Diagnostics multi-vertical healthcare web application demo by Kavya Agrawal',
     kind: 'showcase',
     status: 'Showcase',

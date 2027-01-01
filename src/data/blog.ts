@@ -400,7 +400,7 @@ const coreKanpurGuides: BlogPost[] = [
     readTime: '5 min read',
     publishedAt: '2026-12-27',
     updatedAt: '2026-12-27',
-    ogImage: '/og/home.jpg',
+    ogImage: '/og/service-design-kanpur.jpg',
     tags: ['Graphic Design', 'AI Design', 'Logo Cost', 'Kanpur', 'Uttar Pradesh'],
     sections: [
       {

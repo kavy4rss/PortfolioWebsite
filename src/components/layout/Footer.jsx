@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { socialLinks, contactInfo } from '../../data/social';
 import { useCopyrightYear } from '../../hooks/useCopyrightYear';
@@ -111,7 +111,7 @@ export default function Footer() {
               {socialLinks.map(({ name, href, Icon }) => {
                 const isExternal = href.startsWith('http');
                 return (
-                  <motion.a
+                  <m.a
                     key={name}
                     href={href}
                     target={isExternal ? '_blank' : undefined}
@@ -123,7 +123,7 @@ export default function Footer() {
                     style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}
                   >
                     <Icon size={16} style={{ color: '#A0A0AA' }} />
-                  </motion.a>
+                  </m.a>
                 );
               })}
             </div>

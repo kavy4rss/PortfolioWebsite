@@ -469,7 +469,7 @@ export const aiBlogPosts: BlogPost[] = [
     readTime: '4 min read',
     publishedAt: DATE,
     updatedAt: DATE,
-    ogImage: '/og/home.jpg',
+    ogImage: '/og/service-design-kanpur.jpg',
     tags: ['ai graphic design prompt templates', 'AI Design', 'Branding'],
     directAnswer: {
       summary:

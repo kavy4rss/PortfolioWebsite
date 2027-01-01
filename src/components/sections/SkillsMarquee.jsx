@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { skillsMarqueeRow1, skillsMarqueeRow2 } from '../../data/skills';
 import { TechIcon } from '../ui/TechIcons';
 
@@ -37,7 +37,7 @@ export default function SkillsMarquee() {
   return (
     <section className="section-padding" aria-label="Technologies">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -53,7 +53,7 @@ export default function SkillsMarquee() {
           <p className="mt-3 text-sm max-w-lg mx-auto" style={{ color: '#A0A0AA' }}>
             The 28 core technologies I use to build modern, production-grade applications.
           </p>
-        </motion.div>
+        </m.div>
       </div>
 
       {/* Fade edges */}

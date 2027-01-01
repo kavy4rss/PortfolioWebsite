@@ -81,6 +81,46 @@ export const OG_IMAGES = {
     url: `${SITE_URL}/og/service-saas.jpg`,
     alt: 'Custom Software & B2B SaaS Development by Kavya Agrawal',
   },
+  'ecommerce-website-kanpur': {
+    url: `${SITE_URL}/og/service-website-kanpur.jpg`,
+    alt: 'E-Commerce Website Development in Kanpur by Kavya Agrawal',
+  },
+  'android-ios-app-kanpur': {
+    url: `${SITE_URL}/og/service-app-kanpur.jpg`,
+    alt: 'Android & iOS App Development in Kanpur by Kavya Agrawal',
+  },
+  'app-developer-uttar-pradesh': {
+    url: `${SITE_URL}/og/service-app-kanpur.jpg`,
+    alt: 'Mobile App Developer in Uttar Pradesh — Kavya Agrawal',
+  },
+  'school-coaching-app-kanpur': {
+    url: `${SITE_URL}/og/service-app-kanpur.jpg`,
+    alt: 'School & Coaching Institute App Development in Kanpur by Kavya Agrawal',
+  },
+  'custom-software-kanpur': {
+    url: `${SITE_URL}/og/service-saas.jpg`,
+    alt: 'Custom Business Software Development in Kanpur by Kavya Agrawal',
+  },
+  'b2b-saas-development-uttar-pradesh': {
+    url: `${SITE_URL}/og/service-saas.jpg`,
+    alt: 'B2B SaaS Development in Uttar Pradesh — Kavya Agrawal',
+  },
+  'crm-erp-development-kanpur': {
+    url: `${SITE_URL}/og/service-saas.jpg`,
+    alt: 'CRM & ERP Software Development in Kanpur by Kavya Agrawal',
+  },
+  'graphic-designer-kanpur': {
+    url: `${SITE_URL}/og/service-design-kanpur.jpg`,
+    alt: 'AI Graphic Designer & Visual Branding in Kanpur & UP — Kavya Agrawal',
+  },
+  blog: {
+    url: `${SITE_URL}/og/blog.jpg`,
+    alt: 'Web, App, SaaS & SEO Interactive Guides for Kanpur & UP — Kavya Agrawal',
+  },
+  aarogyacare: {
+    url: `${SITE_URL}/og/project-aarogyacare.jpg`,
+    alt: 'AarogyaCare Clinic & Diagnostics Healthcare SaaS Demo by Kavya Agrawal',
+  },
   privacy: {
     url: `${SITE_URL}/og/home.jpg`,
     alt: 'Privacy Policy — Kavya Agrawal Portfolio',

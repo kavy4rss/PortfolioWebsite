@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
@@ -26,7 +26,7 @@ export default function Card({ children, className = '', tilt = false, glow = fa
   };
 
   return (
-    <motion.div
+    <m.div
       ref={cardRef}
       className={`glass-card ${glow ? 'hover:glow-yellow' : ''} transition-shadow duration-300 ${className}`}
       style={{
@@ -38,6 +38,6 @@ export default function Card({ children, className = '', tilt = false, glow = fa
       onMouseLeave={handleMouseLeave}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

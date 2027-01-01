@@ -28,14 +28,23 @@ export default function BlogPost() {
   const ogImg = post.ogImage ? `${SITE_URL}${post.ogImage}` : OG_IMAGES.home.url;
 
   const relatedPosts = (() => {
+    const postIdx = blogPosts.findIndex((p) => p.slug === post.slug);
     const picked = (post.relatedSlugs ?? [])
       .map((s) => getBlogPostBySlug(s))
       .filter((p): p is NonNullable<typeof p> => Boolean(p) && p!.slug !== post.slug);
-    if (picked.length >= 2) return picked.slice(0, 4);
-    const samePillar = blogPosts.filter(
-      (p) => p.slug !== post.slug && !picked.some((x) => x.slug === p.slug) && p.pillar === post.pillar
-    );
-    return [...picked, ...samePillar].slice(0, 4);
+    const ring: typeof blogPosts = [];
+    for (let offset = 1; offset <= 3; offset++) {
+      const candidate = blogPosts[(postIdx + offset) % blogPosts.length];
+      if (
+        candidate &&
+        candidate.slug !== post.slug &&
+        !picked.some((x) => x.slug === candidate.slug) &&
+        !ring.some((x) => x.slug === candidate.slug)
+      ) {
+        ring.push(candidate);
+      }
+    }
+    return [...picked, ...ring].slice(0, 4);
   })();
 
   return (

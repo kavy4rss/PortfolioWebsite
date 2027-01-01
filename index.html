@@ -123,7 +123,7 @@
             "url": "https://kavyagrawal.vercel.app/contact",
             "telephone": "+91-8467078545",
             "contactType": "customer support",
-            "areaServed": "Worldwide",
+            "areaServed": { "@type": "Place", "name": "Worldwide" },
             "availableLanguage": ["English", "Hindi"]
           },
           "sameAs": [
@@ -162,6 +162,14 @@
             { "@type": "State", "name": "Uttar Pradesh" },
             { "@type": "Country", "name": "India" },
             { "@type": "Place", "name": "Worldwide" }
+          ],
+          "openingHoursSpecification": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+              "opens": "09:00",
+              "closes": "20:00"
+            }
           ],
           "founder": { "@id": "https://kavyagrawal.vercel.app/#person" },
           "sameAs": [

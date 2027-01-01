@@ -1,6 +1,9 @@
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
+import { LazyMotion } from 'framer-motion';
 import { Analytics } from '@vercel/analytics/react';
+
+const loadMotionFeatures = () => import('./lib/motionFeatures').then((mod) => mod.default);
 
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
@@ -199,13 +202,15 @@ export default function App() {
 
   return (
     <HelmetProvider>
-      <div className="noise-overlay min-h-screen relative" style={{ background: '#0B0C10' }}>
-        <BackgroundGrid />
-        <div className="relative z-10">
-          <AppRoutes />
+      <LazyMotion features={loadMotionFeatures}>
+        <div className="noise-overlay min-h-screen relative" style={{ background: '#0B0C10' }}>
+          <BackgroundGrid />
+          <div className="relative z-10">
+            <AppRoutes />
+          </div>
+          <Analytics />
         </div>
-        <Analytics />
-      </div>
+      </LazyMotion>
     </HelmetProvider>
   );
 }

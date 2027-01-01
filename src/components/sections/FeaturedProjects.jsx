@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ExternalLink, Github, ArrowRight } from 'lucide-react';
 import { projects } from '../../data/projects';
@@ -18,7 +18,7 @@ const tagColors = {
 
 function ProjectCard({ project, index, reducedMotion }) {
   return (
-    <motion.div
+    <m.div
       initial={reducedMotion ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
@@ -105,7 +105,7 @@ function ProjectCard({ project, index, reducedMotion }) {
           </div>
         </div>
       </Card>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -116,7 +116,7 @@ export default function FeaturedProjects() {
     <section className="section-padding" aria-labelledby="featured-projects-heading">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <motion.div
+        <m.div
           initial={reducedMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -138,7 +138,7 @@ export default function FeaturedProjects() {
           >
             View all projects <ArrowRight size={14} aria-hidden="true" />
           </Link>
-        </motion.div>
+        </m.div>
 
         {/* Balanced 2x2 Grid on desktop/tablet (eliminates orphan 4th card) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

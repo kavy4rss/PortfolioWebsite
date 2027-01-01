@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
@@ -282,7 +282,7 @@ function NavDesktopDropdown({ id, label, items, isActive, reducedMotion }) {
           className={`transition-transform duration-200 ${open ? 'rotate-180 text-[#F5C518]' : ''}`}
         />
         {isActive && (
-          <motion.span
+          <m.span
             layoutId="nav-underline"
             className="absolute -bottom-1 left-0 right-0 h-[2px] rounded-full"
             style={{ background: 'linear-gradient(90deg, #F5C518, #FFFFFF)' }}
@@ -292,7 +292,7 @@ function NavDesktopDropdown({ id, label, items, isActive, reducedMotion }) {
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             id={`${id}-desktop-menu`}
             role="menu"
             aria-label={`${label} submenu`}
@@ -349,7 +349,7 @@ function NavDesktopDropdown({ id, label, items, isActive, reducedMotion }) {
                 }}
               </NavLink>
             ))}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>
@@ -412,7 +412,7 @@ function DesktopNav({ reducedMotion }) {
                 <>
                   {item.label}
                   {finalActive && (
-                    <motion.span
+                    <m.span
                       layoutId="nav-underline"
                       className="absolute -bottom-1 left-0 right-0 h-[2px] rounded-full"
                       style={{ background: 'linear-gradient(90deg, #F5C518, #FFFFFF)' }}
@@ -495,7 +495,7 @@ function MobileDrawer({ open, onClose, reducedMotion }) {
       {open && (
         <>
           {/* Backdrop */}
-          <motion.div
+          <m.div
             key="backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -506,7 +506,7 @@ function MobileDrawer({ open, onClose, reducedMotion }) {
           />
 
           {/* Drawer */}
-          <motion.div
+          <m.div
             key="drawer"
             role="dialog"
             aria-modal="true"
@@ -567,7 +567,7 @@ function MobileDrawer({ open, onClose, reducedMotion }) {
 
                       <AnimatePresence initial={false}>
                         {isOpen && (
-                          <motion.div
+                          <m.div
                             id={`mobile-${item.id}-accordion`}
                             initial={reducedMotion ? { opacity: 1 } : { height: 0, opacity: 0 }}
                             animate={{ height: 'auto', opacity: 1 }}
@@ -594,7 +594,7 @@ function MobileDrawer({ open, onClose, reducedMotion }) {
                                 </Link>
                               );
                             })}
-                          </motion.div>
+                          </m.div>
                         )}
                       </AnimatePresence>
                     </div>
@@ -640,7 +640,7 @@ function MobileDrawer({ open, onClose, reducedMotion }) {
                 Let&apos;s Talk
               </Link>
             </div>
-          </motion.div>
+          </m.div>
         </>
       )}
     </AnimatePresence>
@@ -660,7 +660,7 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.header
+      <m.header
         initial={false}
         animate={{ y: 0, opacity: 1 }}
         className={`fixed top-0 left-0 right-0 z-30 transition-all duration-300 ${
@@ -683,7 +683,7 @@ export default function Navbar() {
             <Menu size={22} className="text-[#E5E5EA]" />
           </button>
         </div>
-      </motion.header>
+      </m.header>
 
       <MobileDrawer open={mobileOpen} onClose={() => setMobileOpen(false)} reducedMotion={reducedMotion} />
     </>
