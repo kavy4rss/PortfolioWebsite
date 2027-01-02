@@ -121,6 +121,10 @@ export const OG_IMAGES = {
     url: `${SITE_URL}/og/project-aarogyacare.jpg`,
     alt: 'AarogyaCare Clinic & Diagnostics Healthcare SaaS Demo by Kavya Agrawal',
   },
+  'aurelia-academy': {
+    url: `${SITE_URL}/og/project-aurelia-academy.jpg`,
+    alt: 'Aurelia Modern Academy (Scholaris OS) Education Website Showcase Demo by Kavya Agrawal',
+  },
   privacy: {
     url: `${SITE_URL}/og/home.jpg`,
     alt: 'Privacy Policy — Kavya Agrawal Portfolio',

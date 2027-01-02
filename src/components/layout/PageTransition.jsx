@@ -22,6 +22,7 @@ const PAGE_NAMES = {
   '/services/app-development-kanpur': 'App Development',
   '/services/saas-development': 'SaaS Development',
   '/services/ecommerce-website-kanpur': 'E-Commerce',
+  '/projects/aurelia-academy': 'Aurelia Academy',
 };
 
 function getPageName(pathname) {

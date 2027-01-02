@@ -147,6 +147,21 @@ export const portfolio = {
       showOnResume: true,
     },
     {
+      slug: 'aurelia-academy',
+      title: 'Aurelia Modern Academy (Scholaris OS)',
+      category: 'Web Application / Education Showcase',
+      status: 'Live Demo',
+      statusNote: 'School Showcase Demo',
+      summary: 'Fictional K-12 school website demo built with Next.js App Router for Kanpur.',
+      resumeLines: [
+        'Next.js App Router school showcase with EN/HI bilingual toggle, fee calculator, circulars feed, and quick admission inquiry.',
+        'Includes Scholaris Hybrid LMS preview, Demo Visitor role switcher, DPDP child-safe notice, and structured parent resources.',
+      ],
+      tech: ['Next.js App Router', 'React', 'Bilingual UI (EN/HI)', 'Fee Calculator', 'Hybrid LMS Preview'],
+      url: 'https://schoolwebsiteproject-eight.vercel.app/',
+      showOnResume: true,
+    },
+    {
       slug: 'vectorcyb',
       title: 'VectorCyb',
       category: 'SaaS / AI',

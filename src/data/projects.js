@@ -395,6 +395,60 @@ export const projects = [
     featured: false,
     comingSoon: false,
   },
+  {
+    id: 10,
+    slug: 'aurelia-academy',
+    title: 'Aurelia Modern Academy (Scholaris OS)',
+    metaTitle: 'Aurelia Modern Academy Demo — Kavya Agrawal Portfolio',
+    metaDescription:
+      'Aurelia Modern Academy is a Next.js App Router K-12 school website demo built for Kanpur with bilingual EN/HI UI, fee calculator, and hybrid LMS preview.',
+    demoLabel: 'Live Demo (School Showcase)',
+    ogImage: '/og/project-aurelia-academy.jpg',
+    ogAlt: 'Aurelia Modern Academy (Scholaris OS) K-12 school website showcase demo by Kavya Agrawal',
+    kind: 'showcase',
+    status: 'Showcase',
+    datePublished: '2027-01-02T00:00:00+05:30',
+    dateModified: '2027-01-02T00:00:00+05:30',
+    tagline:
+      'Fictional K-12 school website demo built with Next.js App Router featuring bilingual EN/HI toggle, fee calculator, circulars feed, and hybrid LMS preview',
+    category: 'Web Application / Education Website Showcase',
+    tags: ['Web'],
+    cardTags: ['Next.js', 'Bilingual EN/HI', 'Fee Calculator', 'LMS Preview'],
+    tech: ['Next.js App Router', 'React', 'Bilingual UI (EN/HI)', 'Fee Calculator', 'Hybrid LMS Preview', 'Role Switcher'],
+    thumbnail: '/projects/school-website-preview.webp',
+    thumbnailSrcSet: '/projects/school-website-preview-640.webp 640w, /projects/school-website-preview.webp 1200w',
+    thumbnailAlt:
+      'Aurelia Modern Academy (Scholaris OS) live homepage showing admissions announcement bar, bilingual EN/HI switcher, campus tour and fee calculator CTAs, and Demo Visitor role pill',
+    screenshot: 'https://kavyagrawal.vercel.app/projects/school-website-preview.webp',
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Web Browser',
+    whatItIs:
+      'Aurelia Modern Academy (Scholaris OS) is a fictional K-12 school website and admissions portal showcase built with Next.js App Router for Kanpur (Kalyanpur, 208026). All school statistics, circulars, and roles inside the app are illustrative demo content.',
+    whoItsFor:
+      'Created as a portfolio showcase for school owners, principals, and educational institutions evaluating modern bilingual websites with fee estimators, admission inquiries, and parent-friendly navigation.',
+    measurableCapability:
+      'Next.js App Router live demo featuring an EN | हिं bilingual toggle, interactive Fee Calculator, announcement/circular feed, Scholaris Hybrid LMS preview, Quick Admission Enquiry form, and Demo Visitor role switcher.',
+    description:
+      'A portfolio showcase / fictional K-12 school website built with Next.js App Router to demonstrate how a modern CBSE-style academy portal serves parents and students. It pairs an announcement bar and bilingual EN | हिं switcher with About, Academics, Admissions, Campus Life, Updates, Fee Calculator, and Apply Now flows, alongside a Scholaris Hybrid LMS preview, DPDP child-safe notice, and a Demo Visitor role switcher. Note: school details and sample figures shown on the live site are fictional demo content, not real client metrics.',
+    problem:
+      'Many school and coaching websites bury admissions steps, fee breakdowns, and notices inside cluttered PDFs that frustrate parents on mobile devices.',
+    solution:
+      'Designed and built a structured Next.js App Router showcase separating core parent journeys—Mandatory Public Disclosure, bilingual EN/HI navigation, interactive Fee Calculator, live circular feed, Quick Admission Enquiry, and hybrid LMS preview—inside a single responsive interface.',
+    role: 'Full-Stack Web Developer & UI Designer',
+    features: [
+      'Bilingual EN | हिं interface toggle with admissions announcement bar and Mandatory Public Disclosure link',
+      'Core navigation covering About, Academics, Admissions, Campus Life, Updates, Fee Calculator, and Apply Now',
+      'Book a Campus Tour, Calculate Annual Fees, and Quick Admission Enquiry conversion flows',
+      'Latest News & Announcements circular feed (with urgent tags) and Upcoming Events schedule',
+      'Scholaris Hybrid LMS preview, Portal Login entry, and interactive Demo Visitor role switcher',
+      'Footer architecture linking Faculty Directory, Transport Routes, Download Centre (PDF), Academic Calendar (.ics), FAQs, and Statutory & Privacy notices',
+    ],
+    color: '#E07A5F',
+    liveUrl: 'https://schoolwebsiteproject-eight.vercel.app/',
+    githubUrl: '#',
+    featured: false,
+    comingSoon: false,
+  },
 ];
 
 export const projectCategories = ['All', 'SaaS', 'Productivity', 'Inventory', 'Web', 'App', 'AI'];

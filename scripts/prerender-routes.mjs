@@ -29,7 +29,7 @@ function loadModule(relPath) {
 const ROUTE_LASTMOD = {
   '/': '2026-12-23',
   '/about': '2026-12-28',
-  '/projects': '2026-12-30',
+  '/projects': '2027-01-02',
   '/client-concepts': '2026-12-23',
   '/clients': '2026-12-23',
   '/contact': '2026-12-28',
@@ -68,6 +68,7 @@ const ROUTE_LASTMOD = {
   '/projects/funnelfixpro': '2026-12-23',
   '/projects/craftstockmanager': '2026-12-19',
   '/projects/aarogyacare': '2026-12-30',
+  '/projects/aurelia-academy': '2027-01-02',
   '/projects/vyoamax': '2026-12-23',
   '/projects/safeguard': '2026-12-23',
   '/projects/karma-navigator': '2026-12-23',
@@ -346,7 +347,7 @@ const routeConfigs = [
     routePath: '/projects',
     title: 'Projects | SaaS & Web App Showcases — Kavya Agrawal',
     description:
-      'Explore live showcase web apps built by Kavya Agrawal in Kanpur—FreelanceCRM, Craft Stock Manager, and AarogyaCare Clinic & Diagnostics demo.',
+      'Explore live showcase web apps built by Kavya Agrawal in Kanpur—FreelanceCRM, Craft Stock Manager, AarogyaCare, and Aurelia Modern Academy.',
     ogImage: OG_IMAGES.projects.url,
     ogImageAlt: OG_IMAGES.projects.alt,
     priority: '0.9',

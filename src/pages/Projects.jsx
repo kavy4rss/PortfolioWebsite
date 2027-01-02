@@ -66,7 +66,7 @@ export default function Projects() {
 
   const pageTitle = 'Projects | SaaS & Web App Showcases — Kavya Agrawal';
   const pageDesc =
-    'Explore live showcase web apps built by Kavya Agrawal in Kanpur—FreelanceCRM, Craft Stock Manager, and AarogyaCare Clinic & Diagnostics demo.';
+    'Explore live showcase web apps built by Kavya Agrawal in Kanpur—FreelanceCRM, Craft Stock Manager, AarogyaCare, and Aurelia Modern Academy.';
 
   return (
     <>

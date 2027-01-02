@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://kavyagrawal.vercel.app/projects</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -507,6 +507,12 @@
   <url>
     <loc>https://kavyagrawal.vercel.app/projects/aarogyacare</loc>
     <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kavyagrawal.vercel.app/projects/aurelia-academy</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>

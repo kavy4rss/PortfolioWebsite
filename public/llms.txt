@@ -10,7 +10,7 @@ Kavya Agrawal designs and ships fast business websites, custom software, multi-t
 - **Base Location:** Kalyanpur, Kanpur, Uttar Pradesh 208026, India
 - **Service Area:** Kanpur Nagar, Uttar Pradesh (Lucknow, Noida, Agra, Prayagraj, Varanasi, Ghaziabad, Meerut, Jhansi, Gorakhpur, Unnao), India & remote worldwide
 - **Contact:** Phone / WhatsApp +91 84670 78545 · Inquiry form: https://kavyagrawal.vercel.app/contact
-- **Canonical Site:** https://kavyagrawal.vercel.app (85 prerendered HTML routes, clean URLs, zero trailing slashes)
+- **Canonical Site:** https://kavyagrawal.vercel.app (86 prerendered HTML routes, clean URLs, zero trailing slashes)
 - **Typical Starting Ranges (INR):** Websites ₹8,000–₹85,000 · Mobile Apps ₹35,000–₹2,80,000+ · Custom Software / B2B SaaS ₹45,000–₹3,80,000+ · AI & Graphic Design ₹1,500–₹28,000 (or ₹5,000–₹15,000/mo retainer)
 - **Ownership:** 100% client ownership of domain, hosting, store accounts, and source code (no vendor lock-in)
 
@@ -56,6 +56,7 @@ Kavya Agrawal designs and ships fast business websites, custom software, multi-t
 - [Funnel Fix Pro](https://kavyagrawal.vercel.app/projects/funnelfixpro): AI-driven lead qualification and revenue operations platform built with React 18, TypeScript, and Zod.
 - [Craft Stock Manager](https://kavyagrawal.vercel.app/projects/craftstockmanager): Offline-first inventory and stock tracker demo for small craft businesses using LocalStorage ([Live](https://craftstockmanager.vercel.app/)).
 - [AarogyaCare Clinic & Diagnostics](https://kavyagrawal.vercel.app/projects/aarogyacare): Multi-vertical healthcare demo for hospitals, clinics, dentists, and diagnostic labs using client-side localStorage workflows ([Live](https://healthcare-website-project.vercel.app/)).
+- [Aurelia Modern Academy (Scholaris OS)](https://kavyagrawal.vercel.app/projects/aurelia-academy): Fictional Next.js App Router K-12 school website demo for Kanpur with bilingual EN/HI UI, fee calculator, circulars feed, and hybrid LMS preview ([Live](https://schoolwebsiteproject-eight.vercel.app/)).
 - [SafeGuard AI](https://kavyagrawal.vercel.app/projects/safeguard): Cross-platform Flutter security app detecting SMS phishing and scams using Aho-Corasick matching and Gemini 1.5 Flash.
 
 ## Client Concepts

@@ -98,6 +98,7 @@ Intent separation:
 - **FreelanceCRM** (`/projects/freelancer-crm`) — *Live Demo (Auth Required)* (`https://freelancercrm-ten.vercel.app/`).
 - **Craft Stock Manager** (`/projects/craftstockmanager`) — *Live Demo (LocalStorage)* (`https://craftstockmanager.vercel.app/`).
 - **AarogyaCare Clinic & Diagnostics** (`/projects/aarogyacare`) — *Live Demo (Local Storage)* (`https://healthcare-website-project.vercel.app/`). Multi-vertical healthcare demo for clinics, hospitals, dentists, and diagnostic labs with appointment booking, lab test discovery, simulated OTP, PDF reports, RBAC, and privacy-aware UX.
+- **Aurelia Modern Academy (Scholaris OS)** (`/projects/aurelia-academy`) — *Live Demo (School Showcase)* (`https://schoolwebsiteproject-eight.vercel.app/`). Fictional Next.js App Router K-12 school website demo for Kanpur with bilingual EN/HI toggle, fee calculator, circulars feed, Quick Admission Enquiry, and hybrid LMS preview.
 - **VectorCyb** (`/projects/vectorcyb`) — *Concept / Prototype* technical build breakdown.
 - **Signal Scout** (`/projects/signal-scout`) — *Prototype* Manifest V3 Chrome extension using Gemini Nano.
 - **Funnel Fix Pro** (`/projects/funnelfixpro`) — *Interactive Demo (Mock Audit)* (`https://funnelfixpro.vercel.app/`).
@@ -135,7 +136,7 @@ Intent separation:
 
 ### Static Discovery Endpoints
 - `/robots.txt`: Crawler permissions referencing `sitemap.xml`.
-- `/sitemap.xml`: 85 canonical HTML routes mapped 1:1 to `dist/*.html` (`index.html` + 84 prerendered flat route files).
+- `/sitemap.xml`: 86 canonical HTML routes mapped 1:1 to `dist/*.html` (`index.html` + 85 prerendered flat route files).
 - `/llms.txt`: Concise plain-text context summary.
 - `/llms-full.txt`: This full technical & service reference document.
 - `/resume.pdf`: Auto-generated ATS-readable resume built from `src/data/portfolio.ts`.
